@@ -1,0 +1,69 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Setup: backend (venv + pip install)",
+      "type": "shell",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "command": "python -m venv .venv && .venv/bin/pip install -r requirements.txt",
+      "windows": { "command": "py -m venv .venv; .venv\\Scripts\\pip install -r requirements.txt" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Setup: frontend (npm install)",
+      "type": "shell",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "command": "npm install",
+      "problemMatcher": []
+    },
+    {
+      "label": "Setup: all",
+      "dependsOn": ["Setup: backend (venv + pip install)", "Setup: frontend (npm install)"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Run: backend (FastAPI :8000)",
+      "type": "shell",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "command": "${command:python.interpreterPath} -m uvicorn app.main:app --reload --port 8000",
+      "isBackground": true,
+      "problemMatcher": { "pattern": { "regexp": "^x^" }, "background": { "activesBegin": ".", "beginsPattern": "Will watch|Started reloader", "endsPattern": "Application startup complete" } }
+    },
+    {
+      "label": "Run: frontend (Vite :5173)",
+      "type": "shell",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "command": "npm run dev",
+      "isBackground": true,
+      "problemMatcher": { "pattern": { "regexp": "^x^" }, "background": { "activesBegin": ".", "beginsPattern": "VITE", "endsPattern": "Local:" } }
+    },
+    {
+      "label": "Run: full app",
+      "dependsOn": ["Run: backend (FastAPI :8000)", "Run: frontend (Vite :5173)"],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Test: backend (pytest)",
+      "type": "shell",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "command": "${command:python.interpreterPath} -m pytest -q",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build: frontend (production)",
+      "type": "shell",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "command": "npm run build",
+      "problemMatcher": ["$tsc"]
+    },
+    {
+      "label": "Generate sample PDFs",
+      "type": "shell",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "command": "${command:python.interpreterPath} scripts/make_sample_pdf.py",
+      "problemMatcher": []
+    }
+  ]
+}
