@@ -14,56 +14,72 @@ negative marking, and get a personalised analysis from a **local AI model** (no 
 
 ---
 
-## 1. Install the prerequisites (once)
+## Run it locally
 
-| Tool | Windows | macOS | Ubuntu/Debian |
-|---|---|---|---|
-| Python 3.11+ | [python.org](https://www.python.org/downloads/) (tick "Add to PATH") | `brew install python` | `sudo apt install python3 python3-venv` |
-| Node.js 20+ | [nodejs.org](https://nodejs.org) | `brew install node` | [nodejs.org](https://nodejs.org) |
-| Tesseract OCR *(for scanned PDFs)* | [UB-Mannheim installer](https://github.com/UB-Mannheim/tesseract/wiki) | `brew install tesseract` | `sudo apt install tesseract-ocr` |
-| Ollama *(for AI analysis)* | [ollama.com/download](https://ollama.com/download) | same | `curl -fsSL https://ollama.com/install.sh \| sh` |
+### Quick start – macOS / Linux (one command)
 
-Then download the AI model (about 2 GB, once):
+You need **Python 3.10+**, **Node.js 20+** and **Git**.
+On macOS install them with [Homebrew](https://brew.sh): `brew install python node tesseract`
+(Tesseract is optional – it is only needed for scanned PDFs).
+
+```bash
+git clone https://github.com/bfchdhj/ssb-mock-test.git
+cd ssb-mock-test
+./start.sh
+```
+
+`start.sh` creates the Python environment, installs all packages, builds the web app,
+starts the server and opens **http://localhost:8000** in your browser.
+The first run takes a few minutes; later runs start in seconds. Press **Ctrl+C** to stop.
+Use another port with `PORT=9000 ./start.sh`.
+
+### Windows
+
+Install [Python 3.11+](https://www.python.org/downloads/) (tick **"Add python.exe to PATH"**),
+[Node.js 20+](https://nodejs.org) and [Git](https://git-scm.com/download/win), then in **PowerShell**:
+
+```powershell
+git clone https://github.com/bfchdhj/ssb-mock-test.git
+cd ssb-mock-test\frontend
+npm install
+npm run build
+cd ..\backend
+py -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+copy .env.example .env
+.venv\Scripts\python -m uvicorn app.main:app --port 8000
+```
+
+Open **http://localhost:8000**. Next time, only the last command is needed (run it from the `backend` folder).
+For scanned PDFs install [Tesseract for Windows](https://github.com/UB-Mannheim/tesseract/wiki) and set
+`TESSERACT_CMD=C:\Program Files\Tesseract-OCR\tesseract.exe` in `backend\.env`.
+
+### Optional: local AI analysis (Ollama)
+
+Without Ollama the app still works and uses a built-in rule-based analysis. For AI-written
+analysis, install [Ollama](https://ollama.com/download) (macOS: `brew install --cask ollama`),
+start it, and download the model once (about 2 GB, fine for 8 GB RAM with no GPU):
 
 ```bash
 ollama pull llama3.2:3b
 ```
 
-Tesseract and Ollama are optional: without Tesseract only text-based PDFs can be read;
-without Ollama the analysis falls back to a built-in rule-based mode.
+Then press **Regenerate** on any result page.
 
-## 2. Open in VS Code
+### Before sharing the app
 
-1. **File → Open Folder…** and choose `ssb-mock-test`.
-2. Accept the **recommended extensions** prompt (Python, Tailwind CSS, …).
-3. **Terminal → Run Task… → `Setup: all`** – creates `backend/.venv` and runs `npm install`.
-4. **Ctrl+Shift+P → "Python: Select Interpreter"** → pick `backend/.venv`.
-5. Copy `backend/.env.example` to `backend/.env` and set your own `ADMIN_TOKEN`.
-   (Windows: also set `TESSERACT_CMD=C:\Program Files\Tesseract-OCR\tesseract.exe` if Tesseract is not on PATH.)
+The admin password is `change-me` by default. Change `ADMIN_TOKEN` in `backend/.env`
+(created on first run) before anyone else can reach your server.
 
-## 3. Run it
+### Developing in VS Code
 
-* **Ctrl+Shift+B** (task `Run: full app`) starts both servers, **or**
-* **F5** with *"Full app (backend + frontend)"* to run with the debugger.
+1. **File → Open Folder…** → `ssb-mock-test`, and accept the recommended extensions.
+2. **Terminal → Run Task… → `Setup: all`** (skip if you already ran `./start.sh`).
+3. **Cmd/Ctrl+Shift+P → "Python: Select Interpreter"** → `backend/.venv`.
+4. **Cmd/Ctrl+Shift+B** starts the backend and the Vite dev server with live reload on
+   **http://localhost:5173**; **F5** → *"Full app (backend + frontend)"* runs them with the debugger.
 
-Open **http://localhost:5173**.
-
-Manual alternative (two terminals):
-
-```bash
-cd backend
-python -m venv .venv
-.venv/bin/pip install -r requirements.txt        # Windows: .venv\Scripts\pip install -r requirements.txt
-.venv/bin/python -m uvicorn app.main:app --reload --port 8000
-```
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-## 4. Try it with the sample paper
+## Try it with the sample paper
 
 1. Go to **Admin**, sign in with your `ADMIN_TOKEN` (default `change-me`).
 2. Upload `backend/samples/sample_paper.pdf` (or `sample_paper_scanned.pdf` to test OCR).
