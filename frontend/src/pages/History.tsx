@@ -2,7 +2,8 @@ import { Fragment, useCallback, useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { api, fmt, formatDate, formatHMS, type HistoryRow } from '../api'
 import { ScoreTrendChart } from '../components/charts'
-import { ErrorBox, Spinner, StatTile } from '../components/ui'
+import { EmptyState, ErrorBox, PageHeader, Spinner, StatTile } from '../components/ui'
+import { IconChart, IconFile, IconTarget, IconUser } from '../components/icons'
 import { NAME_KEY } from './Welcome'
 
 export default function History() {
@@ -40,9 +41,9 @@ export default function History() {
   const cmp = (rows ?? []).filter((r) => compare.includes(r.id))
 
   return (
-    <main className="mx-auto max-w-6xl space-y-6 px-4 py-6">
-      <h1 className="text-2xl font-bold">Test history</h1>
-      <form onSubmit={search} className="card flex flex-wrap items-end gap-3 p-4">
+    <main className="mx-auto max-w-6xl animate-fade-up space-y-6 px-4 py-8">
+      <PageHeader eyebrow="Progress" title="Test history" subtitle="Track your scores over time, compare tests and revisit your AI recommendations." />
+      <form onSubmit={search} className="card flex flex-wrap items-end gap-3 p-5">
         <div className="min-w-60 flex-1">
           <label className="label" htmlFor="hname">Candidate name</label>
           <input id="hname" className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="Enter the name you used for your tests" />
@@ -52,27 +53,27 @@ export default function History() {
 
       {loading && <Spinner />}
       {error && <ErrorBox message={error} />}
-      {rows && rows.length === 0 && !loading && <p className="text-slate-600">No submitted tests found for this name.</p>}
+      {rows && rows.length === 0 && !loading && <EmptyState icon={<IconUser className="h-6 w-6" />} title="No tests yet">No submitted tests were found for this name. Take a test from the home page and it will appear here.</EmptyState>}
 
       {rows && rows.length > 0 && (
         <>
-          <section className="grid gap-3 sm:grid-cols-4">
-            <StatTile label="Tests taken" value={rows.length} />
-            <StatTile label="Latest" value={`${rows[rows.length - 1].percentage}%`} sub={rows[rows.length - 1].paper_title} />
-            <StatTile label="Best" value={`${best}%`} />
-            <StatTile label="Average" value={`${avg.toFixed(1)}%`} />
+          <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            <StatTile icon={<IconFile className="h-5 w-5" />} tone="blue" label="Tests taken" value={rows.length} />
+            <StatTile icon={<IconChart className="h-5 w-5" />} tone="violet" label="Latest" value={`${rows[rows.length - 1].percentage}%`} sub={rows[rows.length - 1].paper_title} />
+            <StatTile icon={<IconTarget className="h-5 w-5" />} tone="green" label="Best" value={`${best}%`} />
+            <StatTile icon={<IconChart className="h-5 w-5" />} tone="gold" label="Average" value={`${avg.toFixed(1)}%`} />
           </section>
 
           {rows.length > 1 && (
             <section className="card p-5">
-              <h2 className="mb-1 font-semibold">Score trend</h2>
+              <h2 className="mb-1 text-lg font-bold">Score trend</h2>
               <p className="mb-3 text-sm text-slate-500">Percentage of maximum marks in each test, oldest first.</p>
               <ScoreTrendChart data={trend} />
             </section>
           )}
 
           <section className="card overflow-x-auto p-5">
-            <h2 className="mb-1 font-semibold">All attempts</h2>
+            <h2 className="mb-1 text-lg font-bold">All attempts</h2>
             <p className="mb-3 text-sm text-slate-500">Tick two tests to compare them side by side.</p>
             <table className="w-full min-w-[720px] text-left text-sm">
               <thead className="text-xs text-slate-500 uppercase">
@@ -140,7 +141,7 @@ function Comparison({ a, b }: { a: HistoryRow; b: HistoryRow }) {
   )
   return (
     <section className="card overflow-x-auto p-5">
-      <h2 className="mb-3 font-semibold">Comparison</h2>
+      <h2 className="mb-3 text-lg font-bold">Comparison</h2>
       <table className="w-full min-w-[520px] text-left text-sm">
         <thead className="text-xs text-slate-500 uppercase">
           <tr><th className="py-1.5">Metric</th><th className="text-right">{a.paper_title}<br /><span className="normal-case">{formatDate(a.submitted_at)}</span></th><th className="text-right">{b.paper_title}<br /><span className="normal-case">{formatDate(b.submitted_at)}</span></th><th className="text-right">Change</th></tr>

@@ -9,8 +9,8 @@ const priorityCls: Record<string, string> = {
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="card p-5">
-      <h3 className="mb-3 font-semibold text-brand-800">{title}</h3>
+    <section className="card p-5 sm:p-6">
+      <h3 className="mb-3 font-bold text-navy-900">{title}</h3>
       {children}
     </section>
   )
@@ -21,7 +21,7 @@ export default function AnalysisView({ analysis }: { analysis: Analysis }) {
   return (
     <div className="space-y-4">
       <Section title="Performance summary">
-        <p className="leading-relaxed text-slate-700">{analysis.summary}</p>
+        <p className="text-[15px] leading-relaxed text-slate-700">{analysis.summary}</p>
         {analysis.exam_strategy?.length > 0 && (
           <>
             <h4 className="mt-4 mb-1 text-sm font-semibold">Exam strategy</h4>
@@ -90,8 +90,8 @@ export default function AnalysisView({ analysis }: { analysis: Analysis }) {
       <Section title="Personalised 7-day study plan">
         <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {analysis.study_plan.map((d, i) => (
-            <li key={i} className="rounded-lg border border-slate-200 p-3">
-              <div className="text-xs font-bold tracking-wide text-brand-600 uppercase">{d.day}</div>
+            <li key={i} className="rounded-xl border border-slate-200 bg-gradient-to-b from-slate-50 to-white p-4">
+              <div className="chip mb-2 bg-navy-900 font-bold text-gold-300">{d.day}</div>
               <div className="mb-1 font-medium">{d.focus}</div>
               <ul className="list-disc space-y-0.5 pl-4 text-xs text-slate-600">{d.tasks?.map((t, j) => <li key={j}>{t}</li>)}</ul>
             </li>
@@ -103,7 +103,7 @@ export default function AnalysisView({ analysis }: { analysis: Analysis }) {
         <Section title="Additional practice questions">
           <ol className="space-y-4">
             {analysis.practice_questions.map((q, i) => (
-              <li key={i} className="rounded-lg border border-slate-200 p-3 text-sm">
+              <li key={i} className="rounded-xl border border-slate-200 p-4 text-sm">
                 <div className="mb-1 flex flex-wrap gap-2 text-xs text-slate-500">
                   {q.topic && <span className="rounded bg-slate-100 px-1.5 py-0.5">{q.topic}</span>}
                   {q.source && <span className="rounded bg-brand-50 px-1.5 py-0.5 text-brand-700">{q.source}</span>}

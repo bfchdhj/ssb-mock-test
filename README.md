@@ -10,7 +10,11 @@ negative marking, and get a personalised analysis from a **local AI model** (no 
 | PDF / OCR | PyMuPDF, Tesseract (via pytesseract) |
 | Local AI | Ollama (default model `llama3.2:3b`, runs on 8 GB RAM, CPU only) |
 
-![Exam screen](docs/screenshots/4-exam-last-page.png)
+![Home](docs/screenshots/1-home.png)
+
+| Exam | Result |
+|---|---|
+| ![Exam](docs/screenshots/2-exam.png) | ![Result](docs/screenshots/4-result.png) |
 
 ---
 

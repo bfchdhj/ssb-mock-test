@@ -18,6 +18,22 @@
   --color-accent-50:       #fff9e6;
   --color-accent-orange:   #ff8a3d;
 
+  /* Navy + gold (compat for admin pages) */
+  --color-navy-950: #070f24;
+  --color-navy-900: #14143a;
+  --color-gold-300:  #f3d98b;
+  --color-gold-400:  #ffc21a;
+  --color-gold-500:  #d4a72c;
+
+  --shadow-card: 0 1px 3px rgba(20,20,58,.06), 0 4px 16px rgba(20,20,58,.05);
+  --shadow-lift: 0 2px 4px rgba(20,20,58,.05), 0 16px 40px -12px rgba(20,20,58,.22);
+
+  --animate-fade-up: fade-up 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+
   --color-good:        #10b981;
   --color-good-text:   #047857;
   --color-critical:    #ef4444;
@@ -35,6 +51,7 @@
   }
   a { color: #2036d6; }
   a:hover { color: #14143a; }
+  h1, h2, h3, .font-display { font-family: 'Unbounded', 'Arial Black', sans-serif; letter-spacing: -0.015em; }
 }
 
 /* ── Design-system utilities ──────────────────────────────── */
@@ -94,6 +111,25 @@
 @utility label {
   @apply block mb-1.5 text-sm font-semibold;
   color: #4d5078;
+}
+
+/* ── Compat utilities for admin/history pages ────────────── */
+
+@utility btn-ghost {
+  @apply btn text-brand-900 hover:bg-brand-50;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 22px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+@utility chip {
+  @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium;
+}
+
+@utility eyebrow {
+  @apply text-xs font-semibold tracking-widest uppercase;
 }
 
 /* ── Print ────────────────────────────────────────────────── */
