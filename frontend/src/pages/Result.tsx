@@ -3,7 +3,6 @@ import { Link, useParams } from 'react-router-dom'
 import { api, fmt, formatDate, formatHMS, LETTERS, type Result } from '../api'
 import AnalysisView from '../components/AnalysisView'
 import { SubjectBreakdownChart } from '../components/charts'
-import { COLORS } from '../components/colors'
 import { ErrorBox, Spinner, StatTile } from '../components/ui'
 
 type Filter = 'all' | 'correct' | 'wrong' | 'unanswered' | 'marked'
@@ -44,53 +43,97 @@ export default function ResultPage() {
   const fromOllama = result.analysis_source?.startsWith('ollama')
 
   return (
-    <main className="mx-auto max-w-6xl space-y-6 px-4 py-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
+    <main className="mx-auto max-w-5xl px-6 py-10 space-y-8">
+
+      {/* ── Header ──────────────────────────────────────── */}
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-sm text-slate-500">Result · {result.paper.title}</p>
-          <h1 className="text-2xl font-bold">{result.candidate_name}</h1>
-          <p className="text-sm text-slate-500">
+          <div className="text-sm font-semibold mb-1" style={{ color: '#4d5078' }}>
+            Result · {result.paper.title}
+          </div>
+          <h1
+            className="m-0"
+            style={{ fontFamily: "'Unbounded','Arial Black',sans-serif", fontWeight: 800, fontSize: 'clamp(28px,3.5vw,42px)', color: '#14143a', letterSpacing: '-0.02em' }}
+          >
+            {result.candidate_name}
+          </h1>
+          <p className="mt-1 text-sm" style={{ color: '#4d5078' }}>
             Submitted {formatDate(result.submitted_at)}{result.auto_submitted && ' · auto-submitted when time expired'}
           </p>
         </div>
-        <div className="no-print flex gap-2">
-          <button className="btn-secondary" onClick={() => window.print()}>Download / Print</button>
+        <div className="no-print flex flex-wrap gap-2">
+          <button className="btn-secondary" onClick={() => window.print()}>Print / Save PDF</button>
           <Link className="btn-secondary" to={`/history?name=${encodeURIComponent(result.candidate_name)}`}>My history</Link>
-          <Link className="btn-primary" to="/">New test</Link>
+          <Link
+            className="inline-flex items-center gap-2 font-semibold"
+            to="/"
+            style={{ minHeight: 44, padding: '0 20px', borderRadius: 22, background: '#2036d6', color: '#fff', textDecoration: 'none', fontSize: 15 }}
+          >
+            New test →
+          </Link>
         </div>
       </div>
 
-      {/* Hero number + tiles */}
+      {/* ── Score hero + stat tiles ───────────────────── */}
       <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="card bg-brand-800 p-5 text-white sm:col-span-2 lg:col-span-1 lg:row-span-2">
-          <div className="text-xs font-medium tracking-wide text-brand-100 uppercase">Final score</div>
-          <div className="mt-1 text-5xl font-bold tabular-nums">{fmt(result.score)}<span className="text-2xl text-brand-100"> / {result.max_score}</span></div>
-          <div className="mt-2 text-sm text-brand-100">{result.percentage}% of maximum marks</div>
-          <div className="mt-4 text-xs text-brand-100">Correct − (Wrong × 0.5) = {result.correct} − ({result.wrong} × 0.5)</div>
+        {/* Big score card */}
+        <div
+          className="p-7 sm:col-span-2 lg:col-span-1 lg:row-span-2"
+          style={{ borderRadius: 24, background: '#14143a', color: '#fff' }}
+        >
+          <div className="text-xs font-bold tracking-widest uppercase" style={{ color: '#ffc21a', fontFamily: "'Figtree',sans-serif" }}>Final Score</div>
+          <div
+            className="mt-3 tabular-nums leading-none"
+            style={{ fontFamily: "'Unbounded','Arial Black',sans-serif", fontWeight: 800, fontSize: 'clamp(48px,5vw,64px)', color: '#ffc21a' }}
+          >
+            {fmt(result.score)}
+            <span style={{ fontSize: '0.42em', fontWeight: 600, color: 'rgba(255,255,255,.5)' }}> / {result.max_score}</span>
+          </div>
+          <div className="mt-3 text-sm font-semibold" style={{ color: 'rgba(255,255,255,.65)' }}>{result.percentage}% of maximum marks</div>
+          <div
+            className="mt-5 px-4 py-3 text-xs font-mono"
+            style={{ borderRadius: 14, background: 'rgba(255,255,255,.08)', color: 'rgba(255,255,255,.5)' }}
+          >
+            {result.correct} correct − ({result.wrong} × 0.5)
+          </div>
         </div>
+
         <StatTile label="Total questions" value={result.total_questions} />
-        <StatTile label="Correct" value={<span className="text-good-text">{result.correct}</span>} sub={`+${result.correct} marks`} />
-        <StatTile label="Wrong" value={<span className="text-red-700">{result.wrong}</span>} sub={`−${fmt(result.wrong * 0.5)} marks`} />
-        <StatTile label="Unanswered" value={result.unanswered} sub="0 marks" />
-        <StatTile label="Accuracy" value={`${result.accuracy}%`} sub="correct ÷ attempted" />
+        <StatTile label="Correct"    value={<span style={{ color: '#059669' }}>{result.correct}</span>}  sub={`+${result.correct} marks`} />
+        <StatTile label="Wrong"      value={<span style={{ color: '#dc2626' }}>{result.wrong}</span>}    sub={`−${fmt(result.wrong * 0.5)} marks`} />
+        <StatTile label="Unanswered" value={result.unanswered}  sub="0 marks" />
+        <StatTile label="Accuracy"   value={`${result.accuracy}%`} sub="correct ÷ attempted" />
         <StatTile label="Time taken" value={formatHMS(result.time_taken_seconds)} sub={`of ${formatHMS(result.paper.duration_minutes * 60)}`} />
       </section>
 
-      {/* Performance chart + table view */}
-      <section className="card p-5">
-        <h2 className="mb-1 font-semibold">Subject-wise performance</h2>
-        <p className="mb-3 text-sm text-slate-500">Questions per subject, split by outcome.</p>
+      {/* ── Chart ─────────────────────────────────────── */}
+      <section className="card p-7">
+        <h2 className="m-0 mb-1 font-bold" style={{ fontFamily: "'Unbounded',sans-serif", fontWeight: 600, fontSize: 20, color: '#14143a' }}>
+          Subject-wise performance
+        </h2>
+        <p className="mb-5 text-sm" style={{ color: '#4d5078' }}>Questions per subject, split by outcome.</p>
         <SubjectBreakdownChart subjects={result.subjects} />
-        <details className="mt-3">
-          <summary className="cursor-pointer text-sm font-medium text-brand-600">Show as table</summary>
-          <div className="mt-2 overflow-x-auto">
+        <details className="mt-4">
+          <summary className="cursor-pointer text-sm font-semibold select-none" style={{ color: '#2036d6' }}>Show as table ↓</summary>
+          <div className="mt-3 overflow-x-auto" style={{ borderRadius: 16, border: '1px solid #e2e5f7' }}>
             <table className="w-full text-left text-sm">
-              <thead className="text-xs text-slate-500 uppercase"><tr><th className="py-1.5">Subject</th><th className="text-right">Qs</th><th className="text-right">Correct</th><th className="text-right">Wrong</th><th className="text-right">Unanswered</th><th className="text-right">Score</th><th className="text-right">Accuracy</th></tr></thead>
+              <thead style={{ background: '#f7f8fd' }}>
+                <tr>
+                  {['Subject','Qs','Correct','Wrong','Unanswered','Score','Accuracy'].map((h, i) => (
+                    <th key={h} className="py-3 text-xs font-bold tracking-wider uppercase" style={{ padding: '12px 16px', color: '#4d5078', textAlign: i === 0 ? 'left' : 'right' }}>{h}</th>
+                  ))}
+                </tr>
+              </thead>
               <tbody>
                 {result.subjects.map((s) => (
-                  <tr key={s.subject} className="border-t border-slate-100 tabular-nums">
-                    <td className="py-1.5 font-medium">{s.subject}</td><td className="text-right">{s.total}</td><td className="text-right">{s.correct}</td>
-                    <td className="text-right">{s.wrong}</td><td className="text-right">{s.unanswered}</td><td className="text-right">{fmt(s.score)}</td><td className="text-right">{s.accuracy}%</td>
+                  <tr key={s.subject} style={{ borderTop: '1px solid #e2e5f7' }}>
+                    <td className="font-semibold" style={{ padding: '12px 16px', color: '#14143a' }}>{s.subject}</td>
+                    <td style={{ padding: '12px 16px', textAlign: 'right', color: '#4d5078' }}>{s.total}</td>
+                    <td style={{ padding: '12px 16px', textAlign: 'right', color: '#059669', fontWeight: 600 }}>{s.correct}</td>
+                    <td style={{ padding: '12px 16px', textAlign: 'right', color: '#dc2626', fontWeight: 600 }}>{s.wrong}</td>
+                    <td style={{ padding: '12px 16px', textAlign: 'right', color: '#4d5078' }}>{s.unanswered}</td>
+                    <td style={{ padding: '12px 16px', textAlign: 'right', fontWeight: 700, color: '#14143a' }}>{fmt(s.score)}</td>
+                    <td style={{ padding: '12px 16px', textAlign: 'right', color: '#2036d6', fontWeight: 700 }}>{s.accuracy}%</td>
                   </tr>
                 ))}
               </tbody>
@@ -99,17 +142,35 @@ export default function ResultPage() {
         </details>
       </section>
 
-      {/* AI analysis */}
-      <section className="space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-xl font-bold">AI performance analysis</h2>
-          <div className="no-print flex items-center gap-2 text-xs text-slate-500">
+      {/* ── AI analysis ───────────────────────────────── */}
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2
+            className="m-0"
+            style={{ fontFamily: "'Unbounded',sans-serif", fontWeight: 600, fontSize: 22, color: '#14143a' }}
+          >
+            AI analysis
+          </h2>
+          <div className="no-print flex items-center gap-2">
             {result.analysis_source && (
-              <span className={`rounded-full px-2 py-0.5 ${fromOllama ? 'bg-brand-50 text-brand-700' : 'bg-slate-100'}`}>
-                {fromOllama ? `Local AI · ${result.analysis_source.replace('ollama:', '')}` : 'Offline rule-based analysis (Ollama not running)'}
+              <span
+                className="text-xs font-semibold px-3 py-1"
+                style={{
+                  borderRadius: 20,
+                  border: '1px solid',
+                  borderColor: fromOllama ? '#b2bcee' : '#c6cbe6',
+                  background: fromOllama ? '#eef1fb' : '#f7f8fd',
+                  color: fromOllama ? '#2036d6' : '#4d5078',
+                }}
+              >
+                {fromOllama ? `✦ Local AI · ${result.analysis_source.replace('ollama:', '')}` : 'Rule-based analysis'}
               </span>
             )}
-            {result.analysis && <button className="btn-secondary py-1 text-xs" disabled={analysing} onClick={() => runAnalysis(true)}>Regenerate</button>}
+            {result.analysis && (
+              <button className="btn-secondary" style={{ minHeight: 36, padding: '0 16px', borderRadius: 18, fontSize: 13 }} disabled={analysing} onClick={() => runAnalysis(true)}>
+                Regenerate ↺
+              </button>
+            )}
           </div>
         </div>
         {analysing && <div className="card"><Spinner label="The local AI is analysing your answers… this can take up to a minute on a CPU." /></div>}
@@ -117,38 +178,69 @@ export default function ResultPage() {
         {result.analysis && !analysing && <AnalysisView analysis={result.analysis} />}
       </section>
 
-      {/* Answer review */}
-      <section className="card p-5">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-semibold">Answer review</h2>
-          <div className="no-print flex flex-wrap gap-1" role="tablist">
+      {/* ── Answer review ─────────────────────────────── */}
+      <section className="card p-7">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <h2 className="m-0 font-bold" style={{ fontFamily: "'Unbounded',sans-serif", fontWeight: 600, fontSize: 20, color: '#14143a' }}>
+            Answer review
+          </h2>
+          <div className="no-print flex flex-wrap gap-1.5" role="tablist">
             {(['all', 'correct', 'wrong', 'unanswered', 'marked'] as Filter[]).map((f) => (
-              <button key={f} role="tab" aria-selected={filter === f} onClick={() => setFilter(f)}
-                className={`rounded-md px-2.5 py-1 text-xs font-semibold capitalize ${filter === f ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}>
-                {f === 'marked' ? 'Marked for review' : f}
+              <button
+                key={f}
+                role="tab"
+                aria-selected={filter === f}
+                onClick={() => setFilter(f)}
+                className="text-xs font-semibold capitalize px-3 py-1.5 transition-all duration-150"
+                style={{
+                  borderRadius: 20,
+                  border: '2px solid',
+                  borderColor: filter === f ? '#14143a' : '#c6cbe6',
+                  background: filter === f ? '#14143a' : 'transparent',
+                  color: filter === f ? '#ffc21a' : '#4d5078',
+                }}
+              >
+                {f === 'marked' ? 'Marked' : f}
               </button>
             ))}
           </div>
         </div>
-        {rows.length === 0 && <p className="text-sm text-slate-500">No questions in this category.</p>}
+        {rows.length === 0 && <p className="text-sm py-6 text-center" style={{ color: '#4d5078' }}>No questions in this category.</p>}
         <ol className="space-y-3">
           {rows.map((r) => (
-            <li key={r.question_id} className="rounded-lg border border-slate-200 p-3 text-sm">
-              <div className="mb-1 flex flex-wrap items-center gap-2">
+            <li key={r.question_id} className="p-5 text-sm" style={{ borderRadius: 18, border: '1px solid #e2e5f7' }}>
+              <div className="mb-2 flex flex-wrap items-center gap-2">
                 <Outcome outcome={r.outcome} />
-                <span className="text-xs text-slate-500">{r.subject} · {r.topic}</span>
-                {r.marked && <span className="text-xs text-violet-700">⚑ marked</span>}
-                <span className="ml-auto text-xs font-semibold tabular-nums">{r.marks > 0 ? '+' : ''}{r.marks}</span>
+                <span className="text-xs" style={{ color: '#4d5078' }}>{r.subject} · {r.topic}</span>
+                {r.marked && <span className="text-xs font-semibold" style={{ color: '#c05000' }}>⚑ marked</span>}
+                <span
+                  className="ml-auto text-xs font-black tabular-nums"
+                  style={{ color: r.marks > 0 ? '#059669' : r.marks < 0 ? '#dc2626' : '#4d5078', fontFamily: "'Unbounded',sans-serif" }}
+                >
+                  {r.marks > 0 ? '+' : ''}{r.marks}
+                </span>
               </div>
-              <p className="font-medium whitespace-pre-line">{r.number}. {r.text}</p>
-              <ul className="mt-2 grid gap-1 sm:grid-cols-2">
+              <p className="font-semibold whitespace-pre-line" style={{ color: '#14143a', fontSize: 15 }}>{r.number}. {r.text}</p>
+              <ul className="mt-3 grid gap-1.5 sm:grid-cols-2">
                 {r.options.map((o, i) => {
                   const L = LETTERS[i]
                   const isCorrect = L === r.correct_option
-                  const isChosen = L === r.selected
+                  const isChosen  = L === r.selected
                   return (
-                    <li key={L} className={`rounded px-2 py-1 ${isCorrect ? 'bg-green-50 text-green-900' : isChosen ? 'bg-red-50 text-red-900' : ''}`}>
-                      <b>{L}.</b> {o} {isCorrect && '✓ correct'} {isChosen && !isCorrect && '✗ your answer'} {isChosen && isCorrect && '(your answer)'}
+                    <li
+                      key={L}
+                      className="px-3 py-2 text-sm"
+                      style={{
+                        borderRadius: 12,
+                        border: `2px solid ${isCorrect ? '#6ee7b7' : isChosen ? '#fca5a5' : '#e2e5f7'}`,
+                        background: isCorrect ? '#ecfdf5' : isChosen ? '#fef2f2' : '#fafbff',
+                        color: isCorrect ? '#065f46' : isChosen ? '#991b1b' : '#4d5078',
+                      }}
+                    >
+                      <b>{L}.</b> {o}{' '}
+                      {isCorrect && <span className="font-bold">✓ correct</span>}
+                      {isChosen && !isCorrect && <span className="font-bold">✗ your answer</span>}
+                      {isChosen && isCorrect && <span className="font-semibold">(your answer)</span>}
                     </li>
                   )
                 })}
@@ -163,12 +255,15 @@ export default function ResultPage() {
 
 function Outcome({ outcome }: { outcome: 'correct' | 'wrong' | 'unanswered' }) {
   const map = {
-    correct: { icon: '✓', label: 'Correct', color: COLORS.correct },
-    wrong: { icon: '✗', label: 'Wrong', color: COLORS.wrong },
-    unanswered: { icon: '–', label: 'Unanswered', color: '#666666' },
+    correct:    { icon: '✓', label: 'Correct',    bg: '#ecfdf5', color: '#065f46', border: '#6ee7b7' },
+    wrong:      { icon: '✗', label: 'Wrong',       bg: '#fef2f2', color: '#991b1b', border: '#fca5a5' },
+    unanswered: { icon: '–', label: 'Unanswered',  bg: '#f7f8fd', color: '#4d5078', border: '#c6cbe6' },
   }[outcome]
   return (
-    <span className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-semibold" style={{ borderColor: map.color, color: outcome === 'correct' ? '#006c10' : outcome === 'wrong' ? '#b42324' : '#444' }}>
+    <span
+      className="inline-flex items-center gap-1 px-2.5 py-0.5 text-xs font-bold"
+      style={{ borderRadius: 20, border: `1px solid ${map.border}`, background: map.bg, color: map.color }}
+    >
       {map.icon} {map.label}
     </span>
   )
