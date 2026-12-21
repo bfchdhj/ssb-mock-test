@@ -47,9 +47,9 @@ export function SubjectBreakdownChart({ subjects }: { subjects: SubjectStat[] })
         <Legend verticalAlign="top" align="left" iconType="square" itemSorter={null}
           formatter={(value) => <span style={{ color: COLORS.ink2 }}>{value}</span>}
           wrapperStyle={{ fontSize: 12, paddingBottom: 8 }} />
-        <Bar dataKey="correct" name="Correct" stackId="s" fill={COLORS.correct} stroke="#fff" strokeWidth={2} />
-        <Bar dataKey="wrong" name="Wrong" stackId="s" fill={COLORS.wrong} stroke="#fff" strokeWidth={2} />
-        <Bar dataKey="unanswered" name="Unanswered" stackId="s" fill={COLORS.unanswered} stroke="#fff" strokeWidth={2} radius={[0, 4, 4, 0]} />
+        <Bar isAnimationActive={false} dataKey="correct" name="Correct" stackId="s" fill={COLORS.correct} stroke="#fff" strokeWidth={2} />
+        <Bar isAnimationActive={false} dataKey="wrong" name="Wrong" stackId="s" fill={COLORS.wrong} stroke="#fff" strokeWidth={2} />
+        <Bar isAnimationActive={false} dataKey="unanswered" name="Unanswered" stackId="s" fill={COLORS.unanswered} stroke="#fff" strokeWidth={2} radius={[0, 4, 4, 0]} />
       </BarChart>
     </ResponsiveContainer>
   )

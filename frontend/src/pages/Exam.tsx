@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { ApiError, api, formatHMS, LETTERS, type AttemptState, type Letter } from '../api'
 import Modal from '../components/Modal'
 import { ErrorBox, Spinner } from '../components/ui'
+import { Emblem, IconAlert, IconArrowLeft, IconArrowRight, IconCheck, IconClock, IconFlag, IconGrid, IconX } from '../components/icons'
 
 const PER_PAGE = 8
 const WARNING_SECONDS = 5 * 60
@@ -160,147 +161,168 @@ export default function Exam() {
 
   const lowTime = remaining <= WARNING_SECONDS
   const isLastPage = page === pageCount - 1
+  const progress = questions.length ? (answeredCount / questions.length) * 100 : 0
+
+  const palette = (
+    <Palette
+      questions={questions} answers={answers} marked={marked} page={page}
+      onJump={(p, n) => changePage(p, n)}
+    />
+  )
 
   return (
-    <div className="pb-28">
+    <div className="min-h-screen pb-28 lg:pb-10">
       {/* ------------------------------------------------ sticky header */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-2.5">
-          <div className="min-w-0">
-            <div className="truncate font-semibold">{attempt.paper.title}</div>
-            <div className="truncate text-xs text-slate-500">
-              {attempt.candidate_name} · {answeredCount}/{questions.length} answered ·{' '}
-              <span aria-live="polite">
-                {saveStatus === 'saving' && 'Saving…'}
-                {saveStatus === 'saved' && '✓ Saved'}
-                {saveStatus === 'offline' && <span className="text-amber-700">Offline – saved on this device</span>}
-              </span>
+      <header className="sticky top-0 z-30 bg-navy-900 text-white shadow-lg shadow-navy-950/20">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <Emblem className="hidden h-9 w-9 shrink-0 sm:block" />
+            <div className="min-w-0">
+              <div className="truncate font-display font-bold">{attempt.paper.title}</div>
+              <div className="flex items-center gap-2 truncate text-xs text-slate-300">
+                <span className="truncate">{attempt.candidate_name}</span>
+                <span aria-hidden className="text-slate-500">•</span>
+                <span aria-live="polite" className="shrink-0">
+                  {saveStatus === 'saving' && 'Saving…'}
+                  {saveStatus === 'saved' && <span className="text-emerald-300">✓ Saved</span>}
+                  {saveStatus === 'offline' && <span className="text-amber-300">Offline – saved on this device</span>}
+                  {saveStatus === 'idle' && 'Auto-save on'}
+                </span>
+              </div>
             </div>
           </div>
           <div
-            className={`rounded-lg px-3 py-1.5 text-center font-mono text-xl font-bold tabular-nums sm:text-2xl ${lowTime ? 'animate-pulse bg-red-600 text-white' : 'bg-brand-800 text-white'}`}
+            className={`flex items-center gap-2 rounded-xl px-3 py-1.5 font-mono text-lg font-bold tabular-nums ring-1 sm:text-2xl ${lowTime ? 'bg-red-600 ring-4 ring-red-500/40' : 'bg-white/10 ring-white/15'}`}
             role="timer" aria-label={`Time remaining ${formatHMS(remaining)}`}
           >
+            <IconClock className={`h-5 w-5 ${lowTime ? '' : 'text-gold-300'}`} />
             {formatHMS(remaining)}
           </div>
         </div>
+        <div className="h-1 bg-white/10" aria-hidden>
+          <div className="h-full bg-gradient-to-r from-gold-400 to-gold-500 transition-[width] duration-500" style={{ width: `${progress}%` }} />
+        </div>
         {lowTime && remaining > 0 && (
-          <div className="bg-red-50 py-1 text-center text-sm font-medium text-red-800" role="alert">
-            ⚠ Less than 5 minutes remaining – the test will be submitted automatically at 00:00:00.
+          <div className="flex items-center justify-center gap-2 bg-red-600 px-4 py-1.5 text-center text-sm font-medium" role="alert">
+            <IconAlert className="h-4 w-4" /> Less than 5 minutes left – the test submits automatically at 00:00:00.
           </div>
         )}
       </header>
 
-      {/* ------------------------------------------------------ questions */}
-      <main className="mx-auto max-w-5xl space-y-4 px-4 py-5">
-        <div className="flex items-center justify-between text-sm text-slate-600">
-          <span>Page {page + 1} of {pageCount}</span>
-          <span>Questions {page * PER_PAGE + 1}–{page * PER_PAGE + pageQuestions.length} of {questions.length}</span>
-        </div>
+      <div className="mx-auto grid max-w-7xl gap-6 px-4 py-6 lg:grid-cols-[minmax(0,1fr)_300px]">
+        {/* ---------------------------------------------------- questions */}
+        <main className="space-y-4">
+          <div className="flex items-center justify-between text-sm">
+            <span className="font-semibold text-slate-700">Page {page + 1} <span className="font-normal text-slate-400">of {pageCount}</span></span>
+            <span className="text-slate-500">Questions {page * PER_PAGE + 1}–{page * PER_PAGE + pageQuestions.length} of {questions.length}</span>
+          </div>
 
-        {pageQuestions.map((q) => {
-          const selected = answers[q.id]
-          const isMarked = marked.includes(q.id)
-          return (
-            <fieldset key={q.id} id={`q-${q.number}`} className={`card scroll-mt-28 p-4 sm:p-5 ${isMarked ? 'ring-2 ring-violet-400' : ''}`} disabled={locked}>
-              <legend className="sr-only">Question {q.number}</legend>
-              <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
-                <p className="flex-1 font-medium whitespace-pre-line">
-                  <span className="mr-2 inline-grid h-7 min-w-7 place-items-center rounded-md bg-brand-50 px-1.5 text-sm font-bold text-brand-700">{q.number}</span>
-                  {q.text}
-                </p>
-                <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-600">{q.subject}</span>
-              </div>
-              <div className="grid gap-2 sm:grid-cols-2">
-                {q.options.map((opt, i) => {
-                  const letter = LETTERS[i]
-                  const active = selected === letter
-                  return (
-                    <label key={letter} className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 text-sm transition ${active ? 'border-brand-600 bg-brand-50 ring-1 ring-brand-600' : 'border-slate-200 hover:bg-slate-50'}`}>
-                      <input type="radio" className="sr-only" name={`q-${q.id}`} checked={active} onChange={() => choose(q.id, letter)} />
-                      <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full border text-xs font-bold ${active ? 'border-brand-600 bg-brand-600 text-white' : 'border-slate-300 text-slate-600'}`}>{letter}</span>
-                      <span className="pt-0.5">{opt}</span>
-                    </label>
-                  )
-                })}
-              </div>
-              <div className="mt-3 flex flex-wrap gap-2 text-sm">
-                <button type="button" onClick={() => toggleMark(q.id)} className={`rounded-md border px-3 py-1 ${isMarked ? 'border-violet-500 bg-violet-50 text-violet-800' : 'border-slate-300 text-slate-700 hover:bg-slate-50'}`} aria-pressed={isMarked}>
-                  ⚑ {isMarked ? 'Marked for review' : 'Mark for review'}
-                </button>
-                {selected && (
-                  <button type="button" onClick={() => choose(q.id, null)} className="rounded-md border border-slate-300 px-3 py-1 text-slate-700 hover:bg-slate-50">
-                    Clear response
+          {pageQuestions.map((q) => {
+            const selected = answers[q.id]
+            const isMarked = marked.includes(q.id)
+            return (
+              <fieldset key={q.id} id={`q-${q.number}`} className={`card scroll-mt-32 p-4 transition sm:p-6 ${isMarked ? 'ring-2 ring-violet-400' : ''}`} disabled={locked}>
+                <legend className="sr-only">Question {q.number}</legend>
+                <div className="mb-4 flex items-start gap-3">
+                  <span className={`grid h-9 min-w-9 shrink-0 place-items-center rounded-xl px-2 font-display text-sm font-bold ${selected ? 'bg-navy-900 text-gold-300' : 'bg-slate-100 text-slate-700'}`}>{q.number}</span>
+                  <p className="flex-1 pt-1.5 text-[15px] leading-relaxed font-medium whitespace-pre-line sm:text-base">{q.text}</p>
+                  <span className="chip hidden shrink-0 bg-slate-100 text-slate-600 sm:inline-flex">{q.subject}</span>
+                </div>
+                <div className="grid gap-2.5 sm:grid-cols-2">
+                  {q.options.map((opt, i) => {
+                    const letter = LETTERS[i]
+                    const active = selected === letter
+                    return (
+                      <label key={letter} className={`group flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 text-sm transition ${active ? 'border-brand-500 bg-brand-50 ring-1 ring-brand-500' : 'border-slate-200 hover:border-brand-200 hover:bg-slate-50'}`}>
+                        <input type="radio" className="sr-only" name={`q-${q.id}`} checked={active} onChange={() => choose(q.id, letter)} />
+                        <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg border text-xs font-bold transition ${active ? 'border-brand-600 bg-brand-600 text-white' : 'border-slate-300 text-slate-600 group-hover:border-brand-300'}`}>{letter}</span>
+                        <span className="pt-1">{opt}</span>
+                      </label>
+                    )
+                  })}
+                </div>
+                <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3 text-sm">
+                  <button type="button" onClick={() => toggleMark(q.id)} aria-pressed={isMarked}
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-medium transition ${isMarked ? 'bg-violet-100 text-violet-800' : 'text-slate-600 hover:bg-slate-100'}`}>
+                    <IconFlag className="h-4 w-4" /> {isMarked ? 'Marked for review' : 'Mark for review'}
                   </button>
-                )}
-              </div>
-            </fieldset>
-          )
-        })}
-      </main>
+                  {selected && (
+                    <button type="button" onClick={() => choose(q.id, null)} className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-medium text-slate-600 hover:bg-slate-100">
+                      <IconX className="h-4 w-4" /> Clear response
+                    </button>
+                  )}
+                  <span className="chip ml-auto bg-slate-100 text-slate-500 sm:hidden">{q.subject}</span>
+                </div>
+              </fieldset>
+            )
+          })}
+        </main>
+
+        {/* --------------------------------------------- desktop palette */}
+        <aside className="hidden lg:block">
+          <div className="card sticky top-28 p-5">
+            <div className="mb-3 flex items-center justify-between">
+              <h2 className="font-bold">Question palette</h2>
+              <span className="text-xs text-slate-500">{answeredCount}/{questions.length}</span>
+            </div>
+            {palette}
+          </div>
+        </aside>
+      </div>
 
       {/* ---------------------------------------------------- bottom bar */}
-      <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white" aria-label="Question navigation">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3">
-          <button className="btn-secondary" disabled={page === 0 || locked} onClick={() => changePage(page - 1)}>← Previous</button>
-          <button className="btn-secondary" disabled={locked} onClick={() => setShowPreview(true)}>Preview</button>
+      <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur" aria-label="Question navigation">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3">
+          <button className="btn-secondary" disabled={page === 0 || locked} onClick={() => changePage(page - 1)} aria-label="Previous">
+            <IconArrowLeft className="h-4 w-4" /> <span className="hidden sm:inline">Previous</span>
+          </button>
+          <div className="hidden items-center gap-1.5 md:flex" aria-hidden>
+            {Array.from({ length: pageCount }, (_, p) => (
+              <span key={p} className={`h-1.5 rounded-full transition-all ${p === page ? 'w-6 bg-brand-600' : 'w-1.5 bg-slate-300'}`} />
+            ))}
+          </div>
+          <div className="flex gap-2">
+          <button className="btn-secondary" disabled={locked} onClick={() => setShowPreview(true)}>
+            <IconGrid className="h-4 w-4" /> Preview
+          </button>
           {isLastPage ? (
-            <button className="btn-success" disabled={locked} onClick={() => setShowConfirm(true)}>Submit Test</button>
+            <button className="btn-success whitespace-nowrap" disabled={locked} onClick={() => setShowConfirm(true)}>
+              <IconCheck className="h-4 w-4" /> Submit Test
+            </button>
           ) : (
-            <button className="btn-primary" disabled={locked} onClick={() => changePage(page + 1)}>Next →</button>
+            <button className="btn-primary" disabled={locked} onClick={() => changePage(page + 1)}>
+              <span>Next</span> <IconArrowRight className="h-4 w-4" />
+            </button>
           )}
+          </div>
         </div>
       </nav>
 
       {/* ------------------------------------------------------- preview */}
       <Modal open={showPreview} title="Question overview" onClose={() => setShowPreview(false)} wide>
-        <div className="mb-4 flex flex-wrap gap-3 text-xs text-slate-700">
-          <Legend className="border-green-700 bg-green-700 text-white" label={`Answered (${answeredCount})`} />
-          <Legend className="border-slate-300 bg-white" label={`Not answered (${questions.length - answeredCount})`} />
-          <Legend className="border-violet-500 bg-violet-100 text-violet-900" label={`Marked for review (${marked.length})`} icon />
-        </div>
-        {Array.from({ length: pageCount }, (_, p) => (
-          <div key={p} className="mb-3">
-            <div className="mb-1.5 text-xs font-semibold text-slate-500">Page {p + 1}</div>
-            <div className="grid grid-cols-6 gap-2 sm:grid-cols-8">
-              {questions.slice(p * PER_PAGE, p * PER_PAGE + PER_PAGE).map((q) => {
-                const isAnswered = !!answers[q.id]
-                const isMarked = marked.includes(q.id)
-                const cls = isAnswered ? 'border-green-700 bg-green-700 text-white' : isMarked ? 'border-violet-500 bg-violet-100 text-violet-900' : 'border-slate-300 bg-white text-slate-700'
-                return (
-                  <button
-                    key={q.id}
-                    onClick={() => changePage(p, q.number)}
-                    className={`relative h-10 rounded-md border text-sm font-semibold hover:opacity-80 ${cls} ${isMarked && isAnswered ? 'ring-2 ring-violet-500 ring-offset-1' : ''}`}
-                    aria-label={`Question ${q.number}: ${isAnswered ? 'answered' : 'not answered'}${isMarked ? ', marked for review' : ''}`}
-                  >
-                    {q.number}
-                    {isMarked && <span className="absolute -top-1.5 -right-1.5 text-xs" aria-hidden>⚑</span>}
-                  </button>
-                )
-              })}
-            </div>
-          </div>
-        ))}
-        <p className="mt-2 text-xs text-slate-500">Tip: the Submit Test button is on the last page.</p>
+        {palette}
+        <p className="mt-4 text-xs text-slate-500">Tip: the Submit Test button is on the last page.</p>
       </Modal>
 
       {/* -------------------------------------------------- confirm submit */}
-      <Modal open={showConfirm && !submitting} title="Submit test?" onClose={() => setShowConfirm(false)}>
+      <Modal open={showConfirm && !submitting} title="Submit your test?" onClose={() => setShowConfirm(false)}>
         <dl className="mb-4 grid grid-cols-3 gap-2 text-center">
-          <div className="rounded-lg bg-slate-50 p-2"><dt className="text-xs text-slate-500">Answered</dt><dd className="text-xl font-bold">{answeredCount}</dd></div>
-          <div className="rounded-lg bg-slate-50 p-2"><dt className="text-xs text-slate-500">Unanswered</dt><dd className="text-xl font-bold">{questions.length - answeredCount}</dd></div>
-          <div className="rounded-lg bg-slate-50 p-2"><dt className="text-xs text-slate-500">Marked</dt><dd className="text-xl font-bold">{marked.length}</dd></div>
+          <div className="rounded-xl bg-emerald-50 p-3"><dt className="text-xs text-emerald-700">Answered</dt><dd className="font-display text-2xl font-bold">{answeredCount}</dd></div>
+          <div className="rounded-xl bg-slate-100 p-3"><dt className="text-xs text-slate-600">Unanswered</dt><dd className="font-display text-2xl font-bold">{questions.length - answeredCount}</dd></div>
+          <div className="rounded-xl bg-violet-50 p-3"><dt className="text-xs text-violet-700">Marked</dt><dd className="font-display text-2xl font-bold">{marked.length}</dd></div>
         </dl>
-        <p className="mb-4 text-sm text-slate-600">Once submitted, you cannot change your answers.</p>
+        <p className="mb-5 text-sm text-slate-600">Once submitted, you cannot change your answers.</p>
         <div className="flex justify-end gap-2">
           <button className="btn-secondary" onClick={() => setShowConfirm(false)}>Go back</button>
           <button className="btn-success" onClick={() => { setShowConfirm(false); submit(false) }}>Yes, submit</button>
         </div>
       </Modal>
 
-      <Modal open={showWarning && !submitting} title="⚠ 5 minutes remaining" onClose={() => setShowWarning(false)}>
-        <p className="mb-4 text-sm text-slate-700">Review your marked questions now. The test will be submitted automatically when the timer reaches 00:00:00.</p>
+      <Modal open={showWarning && !submitting} title="5 minutes remaining" onClose={() => setShowWarning(false)}>
+        <div className="mb-5 flex gap-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">
+          <IconAlert className="mt-0.5 h-5 w-5 shrink-0" />
+          Review your marked questions now. The test will be submitted automatically when the timer reaches 00:00:00.
+        </div>
         <div className="flex justify-end"><button className="btn-primary" onClick={() => setShowWarning(false)}>Continue</button></div>
       </Modal>
 
@@ -318,11 +340,54 @@ export default function Exam() {
   )
 }
 
-function Legend({ className, label, icon }: { className: string; label: string; icon?: boolean }) {
+function Palette({ questions, answers, marked, page, onJump }: {
+  questions: AttemptState['questions']; answers: Record<string, Letter>; marked: number[]; page: number
+  onJump: (page: number, questionNumber: number) => void
+}) {
+  const answered = questions.filter((q) => answers[q.id]).length
+  const pageCount = Math.ceil(questions.length / PER_PAGE)
   return (
-    <span className="flex items-center gap-1.5">
-      <span className={`inline-grid h-5 w-5 place-items-center rounded border text-[10px] ${className}`}>{icon ? '⚑' : ''}</span>
-      {label}
+    <div>
+      <div className="mb-4 grid grid-cols-3 gap-2 text-xs">
+        <Legend className="border-emerald-600 bg-emerald-600 text-white" label="Answered" count={answered} />
+        <Legend className="border-slate-300 bg-white" label="Not answered" count={questions.length - answered} />
+        <Legend className="border-violet-500 bg-violet-100 text-violet-900" label="Marked" count={marked.length} icon />
+      </div>
+      <div className="max-h-[52vh] space-y-3 overflow-y-auto pr-1">
+        {Array.from({ length: pageCount }, (_, p) => (
+          <div key={p}>
+            <div className={`mb-1.5 text-[11px] font-semibold tracking-wide uppercase ${p === page ? 'text-brand-600' : 'text-slate-400'}`}>Page {p + 1}</div>
+            <div className="grid grid-cols-8 gap-1.5 lg:grid-cols-4">
+              {questions.slice(p * PER_PAGE, p * PER_PAGE + PER_PAGE).map((q) => {
+                const isAnswered = !!answers[q.id]
+                const isMarked = marked.includes(q.id)
+                const cls = isAnswered ? 'border-emerald-600 bg-emerald-600 text-white' : isMarked ? 'border-violet-500 bg-violet-100 text-violet-900' : 'border-slate-300 bg-white text-slate-700 hover:border-brand-400'
+                return (
+                  <button
+                    key={q.id}
+                    onClick={() => onJump(p, q.number)}
+                    className={`relative h-9 rounded-lg border text-sm font-semibold transition hover:-translate-y-px ${cls} ${isMarked && isAnswered ? 'ring-2 ring-violet-500 ring-offset-1' : ''}`}
+                    aria-label={`Question ${q.number}: ${isAnswered ? 'answered' : 'not answered'}${isMarked ? ', marked for review' : ''}`}
+                  >
+                    {q.number}
+                    {isMarked && <IconFlag className="absolute -top-1.5 -right-1.5 h-3.5 w-3.5 rounded-full bg-violet-600 p-0.5 text-white" />}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function Legend({ className, label, count, icon }: { className: string; label: string; count: number; icon?: boolean }) {
+  return (
+    <span className="flex flex-col items-center gap-1 rounded-lg bg-slate-50 px-1 py-2 text-center text-slate-600">
+      <span className={`inline-grid h-5 w-5 place-items-center rounded border ${className}`}>{icon ? <IconFlag className="h-3 w-3" /> : null}</span>
+      <span className="leading-tight">{label}</span>
+      <span className="font-display text-sm font-bold text-slate-900">{count}</span>
     </span>
   )
 }

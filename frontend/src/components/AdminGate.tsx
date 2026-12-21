@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { adminToken, api, type Health } from '../api'
 import { ErrorBox } from './ui'
+import { Emblem } from './icons'
 
 /** Asks for the admin token (stored for this browser tab only) before showing admin pages. */
 export default function AdminGate({ children }: { children: React.ReactNode }) {
@@ -23,9 +24,10 @@ export default function AdminGate({ children }: { children: React.ReactNode }) {
   if (ok === null) return null
   if (!ok) {
     return (
-      <main className="mx-auto max-w-md px-4 py-10">
-        <form onSubmit={login} className="card space-y-4 p-6">
-          <h1 className="text-xl font-bold">Admin sign-in</h1>
+      <main className="mx-auto max-w-md animate-fade-up px-4 py-14">
+        <form onSubmit={login} className="card space-y-4 p-7 shadow-(--shadow-lift)">
+          <Emblem className="h-12 w-12" />
+          <h1 className="text-2xl font-extrabold">Admin sign-in</h1>
           <p className="text-sm text-slate-600">Enter the admin token configured in <code>backend/.env</code> (<code>ADMIN_TOKEN</code>).</p>
           {health?.default_admin_token && (
             <p className="rounded bg-amber-50 p-2 text-xs text-amber-900">The server is using the default token <code>change-me</code>. Set your own <code>ADMIN_TOKEN</code> before sharing this app.</p>

@@ -1,45 +1,96 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-50: #eef4ff;
-  --color-brand-100: #d9e6ff;
-  --color-brand-600: #1f4fa8;
-  --color-brand-700: #183f88;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Navy command palette */
+  --color-navy-950: #070f24;
+  --color-navy-900: #0b1633;
+  --color-navy-800: #112150;
+  --color-navy-700: #18306f;
+
+  --color-brand-50: #eef3ff;
+  --color-brand-100: #dbe5ff;
+  --color-brand-200: #bccdfd;
+  --color-brand-500: #3a68d8;
+  --color-brand-600: #2453c4;
+  --color-brand-700: #1c43a3;
   --color-brand-800: #13336d;
+
+  /* Insignia gold – accents only */
+  --color-gold-300: #f3d98b;
+  --color-gold-400: #e9c45a;
+  --color-gold-500: #d4a72c;
+  --color-gold-600: #a97f14;
+
+  /* Status (reference palette) */
   --color-good: #0aac23;
   --color-good-text: #006c10;
   --color-critical: #dc3c3d;
   --color-warning: #fbb315;
   --color-neutral-mark: #c2c2c2;
+
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 4px 16px -4px rgb(15 23 42 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(15 23 42 / 0.05), 0 16px 40px -12px rgb(15 23 42 / 0.22);
+
+  --animate-fade-up: fade-up 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
 }
 
 @layer base {
-  body { @apply bg-slate-50 text-slate-900 antialiased; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-slate-50 font-sans text-slate-900 antialiased;
+    background-image:
+      radial-gradient(1200px 400px at 50% -120px, rgb(36 83 196 / 0.07), transparent 70%);
+    background-repeat: no-repeat;
+  }
+  h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.015em; }
+  ::selection { background: var(--color-brand-100); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
 }
 
 @utility card {
-  @apply rounded-xl border border-slate-200 bg-white shadow-sm;
+  @apply rounded-2xl border border-slate-200/80 bg-white shadow-(--shadow-card);
 }
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600;
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition duration-150 select-none active:scale-[0.98] disabled:pointer-events-none disabled:opacity-45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500;
 }
 @utility btn-primary {
-  @apply btn bg-brand-600 text-white hover:bg-brand-700;
+  @apply btn bg-brand-600 text-white shadow-sm shadow-brand-600/30 hover:bg-brand-700 hover:shadow-md hover:shadow-brand-600/30;
 }
 @utility btn-secondary {
-  @apply btn border border-slate-300 bg-white text-slate-800 hover:bg-slate-100;
+  @apply btn border border-slate-300 bg-white text-slate-800 shadow-sm hover:border-slate-400 hover:bg-slate-50;
+}
+@utility btn-ghost {
+  @apply btn text-slate-600 hover:bg-slate-100 hover:text-slate-900;
 }
 @utility btn-danger {
   @apply btn bg-red-600 text-white hover:bg-red-700;
 }
 @utility btn-success {
-  @apply btn bg-green-700 text-white hover:bg-green-800;
+  @apply btn bg-emerald-600 text-white shadow-sm shadow-emerald-600/30 hover:bg-emerald-700;
+}
+@utility btn-gold {
+  @apply btn bg-gold-400 text-navy-950 shadow-sm shadow-gold-500/30 hover:bg-gold-300;
 }
 @utility input {
-  @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-brand-600 focus:ring-2 focus:ring-brand-100 focus:outline-none;
+  @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm shadow-xs transition placeholder:text-slate-400 hover:border-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-100 focus:outline-none disabled:bg-slate-50 disabled:text-slate-500;
 }
 @utility label {
-  @apply mb-1 block text-sm font-medium text-slate-700;
+  @apply mb-1.5 block text-sm font-medium text-slate-700;
+}
+@utility chip {
+  @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium;
+}
+@utility eyebrow {
+  @apply text-xs font-semibold tracking-[0.14em] uppercase;
 }
 
 @media print {

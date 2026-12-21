@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { adminToken, api, formatDate, type Health, type PaperSummary } from '../api'
 import AdminGate from '../components/AdminGate'
-import { ErrorBox, Spinner } from '../components/ui'
+import { EmptyState, ErrorBox, PageHeader, Spinner } from '../components/ui'
+import { IconFile, IconLogout, IconPlus, IconUpload } from '../components/icons'
 
 export default function AdminPapers() {
   return <AdminGate><PapersInner /></AdminGate>
@@ -52,11 +53,9 @@ function PapersInner() {
   }
 
   return (
-    <main className="mx-auto max-w-6xl space-y-6 px-4 py-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Question papers</h1>
-        <button className="btn-secondary text-xs" onClick={() => { adminToken.clear(); location.reload() }}>Sign out</button>
-      </div>
+    <main className="mx-auto max-w-6xl animate-fade-up space-y-6 px-4 py-8">
+      <PageHeader eyebrow="Admin" title="Question papers" subtitle="Upload PDF papers, review the extracted questions and publish tests."
+        actions={<button className="btn-ghost text-xs" onClick={() => { adminToken.clear(); location.reload() }}><IconLogout className="h-4 w-4" /> Sign out</button>} />
 
       {health && (
         <div className="flex flex-wrap gap-2 text-xs">
@@ -72,11 +71,18 @@ function PapersInner() {
       )}
 
       <form onSubmit={upload} className="card grid gap-4 p-5 md:grid-cols-2">
-        <div className="md:col-span-2"><h2 className="font-semibold">Upload a PDF question paper</h2>
+        <div className="md:col-span-2"><h2 className="flex items-center gap-2 text-lg font-bold"><span className="grid h-8 w-8 place-items-center rounded-lg bg-brand-50 text-brand-700"><IconUpload className="h-4 w-4" /></span>Upload a PDF question paper</h2>
           <p className="text-sm text-slate-500">Questions and options are extracted automatically (OCR is used for scanned pages). You can review everything before publishing.</p></div>
         <div>
-          <label className="label" htmlFor="pdf">PDF file (max 20 MB)</label>
-          <input id="pdf" type="file" accept="application/pdf,.pdf" className="input file:mr-3 file:rounded file:border-0 file:bg-brand-50 file:px-3 file:py-1 file:text-brand-700" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+          <span className="label">PDF file (max 20 MB)</span>
+          <label htmlFor="pdf" className={`flex cursor-pointer items-center gap-3 rounded-xl border-2 border-dashed p-4 transition ${file ? 'border-brand-400 bg-brand-50/60' : 'border-slate-300 hover:border-brand-300 hover:bg-slate-50'}`}>
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-brand-600 shadow-sm"><IconFile className="h-5 w-5" /></span>
+            <span className="min-w-0 text-sm">
+              <span className="block truncate font-semibold">{file ? file.name : 'Choose a PDF file'}</span>
+              <span className="text-xs text-slate-500">{file ? `${(file.size / 1024 / 1024).toFixed(2)} MB` : 'Text or scanned PDFs are both supported'}</span>
+            </span>
+          </label>
+          <input id="pdf" type="file" accept="application/pdf,.pdf" className="sr-only" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
         </div>
         <div className="grid grid-cols-3 gap-3">
           <div className="col-span-2"><label className="label" htmlFor="title">Title</label><input id="title" className="input" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. NDA GAT Mock 1" /></div>
@@ -88,8 +94,8 @@ function PapersInner() {
         </div>
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={forceOcr} onChange={(e) => setForceOcr(e.target.checked)} className="accent-brand-600" /> Force OCR on every page (for poor-quality PDFs)</label>
         <div className="flex justify-end gap-2">
-          <button type="button" className="btn-secondary" onClick={createBlank}>Create blank paper</button>
-          <button className="btn-primary" disabled={!file || uploading}>{uploading ? 'Extracting… (OCR can take a while)' : 'Upload & extract'}</button>
+          <button type="button" className="btn-secondary" onClick={createBlank}><IconPlus className="h-4 w-4" /> Blank paper</button>
+          <button className="btn-primary" disabled={!file || uploading}>{uploading ? 'Extracting… (OCR can take a while)' : <><IconUpload className="h-4 w-4" /> Upload & extract</>}</button>
         </div>
       </form>
 
@@ -97,14 +103,14 @@ function PapersInner() {
       {!papers ? <Spinner /> : (
         <section className="card overflow-x-auto">
           <table className="w-full min-w-[720px] text-left text-sm">
-            <thead className="bg-slate-50 text-xs text-slate-500 uppercase">
+            <thead className="bg-slate-50 text-[11px] tracking-wide text-slate-500 uppercase">
               <tr><th className="px-4 py-2">Title</th><th>Status</th><th className="text-right">Questions</th><th className="text-right">No answer</th><th className="text-right">Attempts</th><th>Created</th><th className="px-4 text-right">Actions</th></tr>
             </thead>
             <tbody>
-              {papers.length === 0 && <tr><td colSpan={7} className="px-4 py-6 text-center text-slate-500">No papers yet. Upload a PDF to get started.</td></tr>}
+              {papers.length === 0 && <tr><td colSpan={7} className="p-4"><EmptyState icon={<IconFile className="h-6 w-6" />} title="No papers yet">Upload a PDF question paper above to create your first test.</EmptyState></td></tr>}
               {papers.map((p) => (
                 <tr key={p.id} className="border-t border-slate-100">
-                  <td className="px-4 py-2 font-medium"><Link to={`/admin/papers/${p.id}`} className="hover:underline">{p.title}</Link><div className="text-xs text-slate-500">{p.duration_minutes} min{p.source_filename ? ` · ${p.source_filename}` : ''}</div></td>
+                  <td className="px-4 py-3 font-medium"><Link to={`/admin/papers/${p.id}`} className="hover:underline">{p.title}</Link><div className="text-xs text-slate-500">{p.duration_minutes} min{p.source_filename ? ` · ${p.source_filename}` : ''}</div></td>
                   <td><span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${p.status === 'published' ? 'bg-green-50 text-green-800' : 'bg-slate-100 text-slate-700'}`}>{p.status === 'published' ? '● Published' : '○ Draft'}</span></td>
                   <td className="text-right tabular-nums">{p.question_count}</td>
                   <td className={`text-right tabular-nums ${p.missing_answers ? 'font-semibold text-amber-700' : ''}`}>{p.missing_answers}</td>

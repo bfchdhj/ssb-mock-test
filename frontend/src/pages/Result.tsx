@@ -4,7 +4,8 @@ import { api, fmt, formatDate, formatHMS, LETTERS, type Result } from '../api'
 import AnalysisView from '../components/AnalysisView'
 import { SubjectBreakdownChart } from '../components/charts'
 import { COLORS } from '../components/colors'
-import { ErrorBox, Spinner, StatTile } from '../components/ui'
+import { ErrorBox, PageHeader, ScoreRing, Spinner, StatTile } from '../components/ui'
+import { IconChart, IconCheck, IconClock, IconList, IconMinus, IconPrinter, IconRefresh, IconSparkle, IconTarget, IconX } from '../components/icons'
 
 type Filter = 'all' | 'correct' | 'wrong' | 'unanswered' | 'marked'
 
@@ -42,43 +43,59 @@ export default function ResultPage() {
 
   const rows = result.review.filter((r) => filter === 'all' || (filter === 'marked' ? r.marked : r.outcome === filter))
   const fromOllama = result.analysis_source?.startsWith('ollama')
+  const band =
+    result.percentage >= 75 ? { label: 'Excellent', cls: 'bg-emerald-400/15 text-emerald-200 ring-1 ring-emerald-300/30' }
+    : result.percentage >= 55 ? { label: 'Good', cls: 'bg-sky-400/15 text-sky-200 ring-1 ring-sky-300/30' }
+    : result.percentage >= 35 ? { label: 'Average – keep going', cls: 'bg-amber-400/15 text-amber-200 ring-1 ring-amber-300/30' }
+    : { label: 'Needs work', cls: 'bg-red-400/15 text-red-200 ring-1 ring-red-300/30' }
 
   return (
-    <main className="mx-auto max-w-6xl space-y-6 px-4 py-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="text-sm text-slate-500">Result · {result.paper.title}</p>
-          <h1 className="text-2xl font-bold">{result.candidate_name}</h1>
-          <p className="text-sm text-slate-500">
-            Submitted {formatDate(result.submitted_at)}{result.auto_submitted && ' · auto-submitted when time expired'}
-          </p>
-        </div>
-        <div className="no-print flex gap-2">
-          <button className="btn-secondary" onClick={() => window.print()}>Download / Print</button>
-          <Link className="btn-secondary" to={`/history?name=${encodeURIComponent(result.candidate_name)}`}>My history</Link>
+    <main className="mx-auto max-w-6xl animate-fade-up space-y-6 px-4 py-8">
+      <PageHeader
+        eyebrow={`Result · ${result.paper.title}`}
+        title={result.candidate_name}
+        subtitle={<>Submitted {formatDate(result.submitted_at)}{result.auto_submitted && ' · auto-submitted when time expired'}</>}
+        actions={<>
+          <button className="btn-secondary" onClick={() => window.print()}><IconPrinter className="h-4 w-4" /> Download / Print</button>
+          <Link className="btn-secondary" to={`/history?name=${encodeURIComponent(result.candidate_name)}`}><IconChart className="h-4 w-4" /> My history</Link>
           <Link className="btn-primary" to="/">New test</Link>
-        </div>
-      </div>
+        </>}
+      />
 
-      {/* Hero number + tiles */}
-      <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="card bg-brand-800 p-5 text-white sm:col-span-2 lg:col-span-1 lg:row-span-2">
-          <div className="text-xs font-medium tracking-wide text-brand-100 uppercase">Final score</div>
-          <div className="mt-1 text-5xl font-bold tabular-nums">{fmt(result.score)}<span className="text-2xl text-brand-100"> / {result.max_score}</span></div>
-          <div className="mt-2 text-sm text-brand-100">{result.percentage}% of maximum marks</div>
-          <div className="mt-4 text-xs text-brand-100">Correct − (Wrong × 0.5) = {result.correct} − ({result.wrong} × 0.5)</div>
+      {/* Hero score */}
+      <section className="grid gap-4 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+        <div className="relative overflow-hidden rounded-3xl bg-navy-900 p-6 text-white shadow-(--shadow-lift) sm:p-8">
+          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(500px_260px_at_0%_0%,rgb(58_104_216/0.4),transparent_70%),radial-gradient(400px_200px_at_100%_100%,rgb(212_167_44/0.18),transparent_70%)]" />
+          <div className="relative flex flex-col items-center gap-6 sm:flex-row sm:items-center">
+            <ScoreRing value={result.percentage}>
+              <div>
+                <div className="font-display text-4xl font-extrabold tabular-nums">{fmt(result.score)}</div>
+                <div className="text-xs text-slate-300">out of {result.max_score}</div>
+              </div>
+            </ScoreRing>
+            <div className="text-center sm:text-left">
+              <div className="eyebrow text-gold-300">Final score</div>
+              <div className="mt-1 font-display text-3xl font-extrabold">{result.percentage}%</div>
+              <span className={`chip mt-2 ${band.cls}`}>{band.label}</span>
+              <p className="mt-4 text-sm text-slate-300">
+                Correct − (Wrong × 0.5) = {result.correct} − ({result.wrong} × 0.5) = <b className="text-white">{fmt(result.score)}</b>
+              </p>
+            </div>
+          </div>
         </div>
-        <StatTile label="Total questions" value={result.total_questions} />
-        <StatTile label="Correct" value={<span className="text-good-text">{result.correct}</span>} sub={`+${result.correct} marks`} />
-        <StatTile label="Wrong" value={<span className="text-red-700">{result.wrong}</span>} sub={`−${fmt(result.wrong * 0.5)} marks`} />
-        <StatTile label="Unanswered" value={result.unanswered} sub="0 marks" />
-        <StatTile label="Accuracy" value={`${result.accuracy}%`} sub="correct ÷ attempted" />
-        <StatTile label="Time taken" value={formatHMS(result.time_taken_seconds)} sub={`of ${formatHMS(result.paper.duration_minutes * 60)}`} />
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
+          <StatTile icon={<IconList className="h-5 w-5" />} tone="blue" label="Total questions" value={result.total_questions} />
+          <StatTile icon={<IconCheck className="h-5 w-5" />} tone="green" label="Correct" value={result.correct} sub={`+${result.correct} marks`} />
+          <StatTile icon={<IconX className="h-5 w-5" />} tone="red" label="Wrong" value={result.wrong} sub={`−${fmt(result.wrong * 0.5)} marks`} />
+          <StatTile icon={<IconMinus className="h-5 w-5" />} tone="slate" label="Unanswered" value={result.unanswered} sub="0 marks" />
+          <StatTile icon={<IconTarget className="h-5 w-5" />} tone="gold" label="Accuracy" value={`${result.accuracy}%`} sub="correct ÷ attempted" />
+          <StatTile icon={<IconClock className="h-5 w-5" />} tone="violet" label="Time taken" value={formatHMS(result.time_taken_seconds)} sub={`of ${formatHMS(result.paper.duration_minutes * 60)}`} />
+        </div>
       </section>
 
       {/* Performance chart + table view */}
       <section className="card p-5">
-        <h2 className="mb-1 font-semibold">Subject-wise performance</h2>
+        <h2 className="mb-1 text-lg font-bold">Subject-wise performance</h2>
         <p className="mb-3 text-sm text-slate-500">Questions per subject, split by outcome.</p>
         <SubjectBreakdownChart subjects={result.subjects} />
         <details className="mt-3">
@@ -102,14 +119,14 @@ export default function ResultPage() {
       {/* AI analysis */}
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-xl font-bold">AI performance analysis</h2>
+          <h2 className="flex items-center gap-2 text-xl font-bold"><span className="grid h-8 w-8 place-items-center rounded-lg bg-navy-900 text-gold-300"><IconSparkle className="h-4 w-4" /></span>AI performance analysis</h2>
           <div className="no-print flex items-center gap-2 text-xs text-slate-500">
             {result.analysis_source && (
               <span className={`rounded-full px-2 py-0.5 ${fromOllama ? 'bg-brand-50 text-brand-700' : 'bg-slate-100'}`}>
                 {fromOllama ? `Local AI · ${result.analysis_source.replace('ollama:', '')}` : 'Offline rule-based analysis (Ollama not running)'}
               </span>
             )}
-            {result.analysis && <button className="btn-secondary py-1 text-xs" disabled={analysing} onClick={() => runAnalysis(true)}>Regenerate</button>}
+            {result.analysis && <button className="btn-secondary py-1.5 text-xs" disabled={analysing} onClick={() => runAnalysis(true)}><IconRefresh className="h-3.5 w-3.5" /> Regenerate</button>}
           </div>
         </div>
         {analysing && <div className="card"><Spinner label="The local AI is analysing your answers… this can take up to a minute on a CPU." /></div>}
@@ -120,11 +137,11 @@ export default function ResultPage() {
       {/* Answer review */}
       <section className="card p-5">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-semibold">Answer review</h2>
+          <h2 className="text-lg font-bold">Answer review</h2>
           <div className="no-print flex flex-wrap gap-1" role="tablist">
             {(['all', 'correct', 'wrong', 'unanswered', 'marked'] as Filter[]).map((f) => (
               <button key={f} role="tab" aria-selected={filter === f} onClick={() => setFilter(f)}
-                className={`rounded-md px-2.5 py-1 text-xs font-semibold capitalize ${filter === f ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}>
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold capitalize transition ${filter === f ? 'bg-navy-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}>
                 {f === 'marked' ? 'Marked for review' : f}
               </button>
             ))}
@@ -133,7 +150,7 @@ export default function ResultPage() {
         {rows.length === 0 && <p className="text-sm text-slate-500">No questions in this category.</p>}
         <ol className="space-y-3">
           {rows.map((r) => (
-            <li key={r.question_id} className="rounded-lg border border-slate-200 p-3 text-sm">
+            <li key={r.question_id} className="rounded-xl border border-slate-200 p-4 text-sm">
               <div className="mb-1 flex flex-wrap items-center gap-2">
                 <Outcome outcome={r.outcome} />
                 <span className="text-xs text-slate-500">{r.subject} · {r.topic}</span>
@@ -147,7 +164,7 @@ export default function ResultPage() {
                   const isCorrect = L === r.correct_option
                   const isChosen = L === r.selected
                   return (
-                    <li key={L} className={`rounded px-2 py-1 ${isCorrect ? 'bg-green-50 text-green-900' : isChosen ? 'bg-red-50 text-red-900' : ''}`}>
+                    <li key={L} className={`rounded-lg px-2.5 py-1.5 ${isCorrect ? 'bg-green-50 text-green-900' : isChosen ? 'bg-red-50 text-red-900' : ''}`}>
                       <b>{L}.</b> {o} {isCorrect && '✓ correct'} {isChosen && !isCorrect && '✗ your answer'} {isChosen && isCorrect && '(your answer)'}
                     </li>
                   )
