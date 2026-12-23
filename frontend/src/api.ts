@@ -55,7 +55,7 @@ export interface Result {
 
 export interface HistoryRow {
   id: string; candidate_name: string; paper_id: number; paper_title: string; submitted_at: string
-  total_questions: number; correct: number; wrong: number; unanswered: number; score: number
+  total_questions: number; correct: number; wrong: number; unanswered: number; score: number; max_score: number
   accuracy: number; percentage: number; time_taken_seconds: number; auto_submitted: boolean
   subjects: SubjectStat[]; analysis_summary: string | null
   improvement_topics: Analysis['improvement_topics']; analysis_source: string | null

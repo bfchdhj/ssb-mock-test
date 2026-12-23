@@ -69,3 +69,26 @@ def test_ocr_noise_in_option_markers():
     assert qs[0]["options"] == ["Timid", "Courageous", "Weak", "Fearful"]
     qs, _ = parse_questions("1. Pick one\n(a) x (6b) y (c) z (d) w\n")
     assert qs[0]["options"] == ["x", "y", "z", "w"]
+
+
+def test_instruction_list_before_questions_is_skipped():
+    text = ("1. Do not open this booklet.\n2. Use a black pen.\n3. Mark one answer.\n"
+            "1. First?\n(A) x (B) y\n2. Second?\n(A) p (B) q\n")
+    qs, _ = parse_questions(text)
+    assert [(q["number"], q["text"]) for q in qs] == [(1, "First?"), (2, "Second?")]
+
+
+def test_unreadable_question_number_does_not_stop_parsing():
+    text = "1. A?\n(a) x (b) y\n5 C?\n(a) p (b) q\n3. D?\n(a) p (b) q\n4 The next one is\n(a) m (b) n\n"
+    qs, _ = parse_questions(text)
+    assert [q["number"] for q in qs] == [1, 3, 4]
+
+
+def test_tesseract_is_found_in_program_files(monkeypatch, tmp_path):
+    from app import config
+    exe = tmp_path / "Tesseract-OCR" / "tesseract.exe"
+    exe.parent.mkdir()
+    exe.touch()
+    monkeypatch.setattr(config.shutil, "which", lambda _: None)
+    monkeypatch.setenv("ProgramFiles", str(tmp_path))
+    assert config._find_tesseract() == str(exe)

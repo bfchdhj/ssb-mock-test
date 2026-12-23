@@ -33,7 +33,7 @@ export default function History() {
     setCompare((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c.slice(-1), id]))
 
   const trend = (rows ?? []).map((r, i) => ({
-    label: `#${i + 1}`, percentage: r.percentage, score: r.score, max: r.total_questions,
+    label: `#${i + 1}`, percentage: r.percentage, score: r.score, max: r.max_score,
     title: r.paper_title, date: formatDate(r.submitted_at),
   }))
   const best = rows?.length ? Math.max(...rows.map((r) => r.percentage)) : 0
@@ -87,7 +87,7 @@ export default function History() {
                       <td className="py-2">{i + 1}</td>
                       <td className="font-medium">{r.paper_title}</td>
                       <td className="text-slate-600">{formatDate(r.submitted_at)}</td>
-                      <td className="text-right">{fmt(r.score)} / {r.total_questions}</td>
+                      <td className="text-right">{fmt(r.score)} / {fmt(r.max_score)}</td>
                       <td className="text-right">{r.percentage}%</td>
                       <td className="text-right">{r.accuracy}%</td>
                       <td className="text-right">{formatHMS(r.time_taken_seconds)}</td>

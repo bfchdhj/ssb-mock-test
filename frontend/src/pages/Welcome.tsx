@@ -236,7 +236,7 @@ export default function Welcome() {
             {[
               ['The timer starts', 'The countdown begins only when you click Start Test — take your time filling in the form above.'],
               ['Navigate freely', '8 questions per page. Use Next, Previous and Preview to jump to any question.'],
-              ['Marking scheme', '+1 for a correct answer, −0.5 for a wrong one, 0 for unanswered.'],
+              ['Marking scheme', '+1.5 for a correct answer, −0.5 for a wrong one, 0 for unanswered.'],
               ['Auto-save', 'Your answers are saved every few seconds. A warning appears when 5 minutes remain.'],
               ['Auto-submit', 'The test submits automatically when the timer hits zero.'],
             ].map(([title, body], i) => (

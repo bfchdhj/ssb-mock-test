@@ -11,6 +11,7 @@ from .config import MAX_PDF_PAGES, TESSERACT_CMD
 
 LETTERS = "ABCDE"
 MIN_TEXT_CHARS_PER_PAGE = 40  # fewer extracted characters than this => treat page as scanned
+OCR_WHITE_LEVEL = 165  # greys lighter than this are treated as blank paper before OCR
 
 
 class PDFError(ValueError):
@@ -40,8 +41,11 @@ def _ocr_page(page: "fitz.Page") -> str:
     if TESSERACT_CMD:
         pytesseract.pytesseract.tesseract_cmd = TESSERACT_CMD
     pix = page.get_pixmap(dpi=300, alpha=False)
-    img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
-    return pytesseract.image_to_string(img)
+    img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples).convert("L")
+    # Turn faint show-through from the back of the sheet into white paper.
+    img = img.point(lambda v: 255 if v > OCR_WHITE_LEVEL else v)
+    # psm 6 = one uniform block: keeps question numbers on the same line as their text.
+    return pytesseract.image_to_string(img, config="--psm 6")
 
 
 def extract_text(pdf_bytes: bytes, force_ocr: bool = False) -> ExtractionResult:
@@ -178,6 +182,15 @@ def _find_options(block: str) -> tuple[int, list[str]] | None:
     return best
 
 
+# "5 The second ..." - OCR sometimes loses the full stop after a question number.
+Q_NO_DOT = re.compile(r"^\W*(\d{1,3})\W+([A-Z].*)$")
+MAX_NUMBER_GAP = 3  # unreadable question numbers to skip over before giving up
+
+
+def _has_options(lines: list[str]) -> bool:
+    return _find_options("\n".join(lines).strip()) is not None
+
+
 def _match_question_start(line: str) -> tuple[int, str] | None:
     for rx in (Q_PREFIXED, Q_PAREN, Q_PLAIN):
         m = rx.match(line)
@@ -210,6 +223,21 @@ def parse_questions(text: str) -> tuple[list[dict], dict[int, str]]:
         if start:
             num, rest = start
             if (not blocks and num > 0) or num == last_num + 1:
+                blocks.append((num, [rest]))
+                last_num = num
+                continue
+        # The checks below only apply once the current question has its options,
+        # so numbered statements inside a question are never mistaken for questions.
+        if not start and blocks and (m := Q_NO_DOT.match(line)):
+            start = int(m.group(1)), m.group(2)
+            if start[0] != last_num + 1:
+                start = None
+        if start and blocks:
+            num, rest = start
+            if num == 1 and last_num >= 2 and not any(_has_options(b) for _, b in blocks):
+                blocks, last_num = [(1, [rest])], 1  # what came before was an instructions list
+                continue
+            if last_num < num <= last_num + 1 + MAX_NUMBER_GAP and _has_options(blocks[-1][1]):
                 blocks.append((num, [rest]))
                 last_num = num
                 continue

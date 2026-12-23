@@ -11,7 +11,7 @@ from ..config import SUBMIT_GRACE_SECONDS
 from ..database import get_db
 from ..models import Attempt, Paper, utcnow
 from ..schemas import AnswersIn, StartAttempt, SubmitIn, iso, ms
-from ..scoring import evaluate
+from ..scoring import evaluate, max_score_for, percentage_for, score_for
 
 router = APIRouter(prefix="/api", tags=["exam"])
 
@@ -104,7 +104,7 @@ def published_tests(db: Session = Depends(get_db)):
     ).all()
     return [
         {"id": p.id, "title": p.title, "duration_minutes": p.duration_minutes,
-         "question_count": len(p.questions), "max_marks": len(p.questions)}
+         "question_count": len(p.questions), "max_marks": max_score_for(len(p.questions))}
         for p in papers
     ]
 
@@ -178,9 +178,10 @@ def result(attempt_id: str, db: Session = Depends(get_db)):
         "started_at": iso(attempt.started_at), "submitted_at": iso(attempt.submitted_at),
         "auto_submitted": attempt.auto_submitted,
         "total_questions": attempt.total_questions, "correct": attempt.correct, "wrong": attempt.wrong,
-        "unanswered": attempt.unanswered, "score": attempt.score, "max_score": attempt.total_questions,
+        "unanswered": attempt.unanswered, "score": score_for(attempt.correct, attempt.wrong),
+        "max_score": max_score_for(attempt.total_questions),
         "accuracy": attempt.accuracy,
-        "percentage": round(attempt.score / attempt.total_questions * 100, 1) if attempt.total_questions else 0,
+        "percentage": percentage_for(attempt.correct, attempt.wrong, attempt.total_questions),
         "time_taken_seconds": attempt.time_taken_seconds,
         "subjects": evaluation["subjects"], "topics": evaluation["topics"], "review": evaluation["review"],
         "analysis": attempt.analysis, "analysis_source": attempt.analysis_source,
@@ -216,9 +217,10 @@ def history(name: str = Query(min_length=1, max_length=80), db: Session = Depend
         {
             "id": a.id, "candidate_name": a.candidate_name, "paper_id": a.paper_id, "paper_title": a.paper.title,
             "submitted_at": iso(a.submitted_at), "total_questions": a.total_questions,
-            "correct": a.correct, "wrong": a.wrong, "unanswered": a.unanswered, "score": a.score,
+            "correct": a.correct, "wrong": a.wrong, "unanswered": a.unanswered, "score": score_for(a.correct, a.wrong),
+            "max_score": max_score_for(a.total_questions),
             "accuracy": a.accuracy,
-            "percentage": round(a.score / a.total_questions * 100, 1) if a.total_questions else 0,
+            "percentage": percentage_for(a.correct, a.wrong, a.total_questions),
             "time_taken_seconds": a.time_taken_seconds, "auto_submitted": a.auto_submitted,
             "subjects": (a.breakdown or {}).get("subjects", []),
             "analysis_summary": (a.analysis or {}).get("summary"),

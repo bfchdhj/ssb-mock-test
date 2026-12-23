@@ -79,7 +79,7 @@ def test_full_exam_flow(client):
 
     res = client.get(f"/api/attempts/{aid}/result").json()
     assert (res["correct"], res["wrong"], res["unanswered"]) == (2, 1, 7)
-    assert res["score"] == 1.5
+    assert res["score"] == 2.5
 
     ana = client.post(f"/api/attempts/{aid}/analysis").json()
     assert ana["source"] == "rule-based"  # Ollama not reachable in tests
