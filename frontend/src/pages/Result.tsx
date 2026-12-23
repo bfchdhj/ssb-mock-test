@@ -94,12 +94,12 @@ export default function ResultPage() {
             className="mt-5 px-4 py-3 text-xs font-mono"
             style={{ borderRadius: 14, background: 'rgba(255,255,255,.08)', color: 'rgba(255,255,255,.5)' }}
           >
-            {result.correct} correct − ({result.wrong} × 0.5)
+            ({result.correct} × 1.5) − ({result.wrong} × 0.5)
           </div>
         </div>
 
         <StatTile label="Total questions" value={result.total_questions} />
-        <StatTile label="Correct"    value={<span style={{ color: '#059669' }}>{result.correct}</span>}  sub={`+${result.correct} marks`} />
+        <StatTile label="Correct"    value={<span style={{ color: '#059669' }}>{result.correct}</span>}  sub={`+${fmt(result.correct * 1.5)} marks`} />
         <StatTile label="Wrong"      value={<span style={{ color: '#dc2626' }}>{result.wrong}</span>}    sub={`−${fmt(result.wrong * 0.5)} marks`} />
         <StatTile label="Unanswered" value={result.unanswered}  sub="0 marks" />
         <StatTile label="Accuracy"   value={`${result.accuracy}%`} sub="correct ÷ attempted" />

@@ -1,14 +1,16 @@
 """Performance analysis.
 
 The numbers (strong/weak subjects, most-missed topics) are always computed
-deterministically so they are accurate. A local Ollama model then writes the
-narrative parts: summary, study plan and new practice questions. If Ollama is
-not running, a rule-based plan is produced instead, so the feature never fails.
+deterministically so they are accurate, and so are the study plan and exam
+strategy. A local Ollama model then adds personal advice and a revision tip for
+the weakest topics. Without Ollama the rest still works, so the feature never fails.
 """
 from __future__ import annotations
 
 import json
 import logging
+import re
+import time
 
 import httpx
 
@@ -33,24 +35,98 @@ def ollama_status() -> dict:
         return {"available": False, "model": OLLAMA_MODEL, "model_installed": False, "models": []}
 
 
-def _ollama_json(prompt: str) -> dict | None:
+# Kept short on purpose: a 3B model on a CPU writes only a few words per second,
+# and it is unreliable with numbers. Scores, exam strategy and the study plan
+# therefore come from the rules below; the model adds only personal advice.
+AI_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "summary": {"type": "string"},
+        "topic_tips": {"type": "array", "items": {"type": "string"}, "minItems": 1, "maxItems": 3},
+    },
+    "required": ["summary", "topic_tips"],
+}
+
+# Sentences the model must not add: its own figures, or "attempt everything" advice,
+# which is wrong with negative marking.
+_UNRELIABLE = re.compile(r"\d|\b(?:all|every|each)\b[^.]*\bquestions?\b|\bguess", re.I)
+
+
+def _safe_sentences(text) -> str:
+    if not isinstance(text, str):
+        return ""
+    sentences = re.split(r"(?<=[.!?])\s+", text.strip())
+    return " ".join(x for x in sentences if x and not _UNRELIABLE.search(x))
+
+
+def _parse_partial_json(text: str) -> dict | None:
+    """Parse a JSON object, dropping an unfinished tail if the text was cut off."""
     try:
-        r = httpx.post(
+        value = json.loads(text)
+        return value if isinstance(value, dict) else None
+    except ValueError:
+        pass
+    stack: list[str] = []
+    in_string = escaped = False
+    cuts: list[tuple[int, str]] = []  # (end of a complete value, brackets still to close)
+    for i, ch in enumerate(text):
+        if in_string:
+            if escaped:
+                escaped = False
+            elif ch == "\\":
+                escaped = True
+            elif ch == '"':
+                in_string = False
+                cuts.append((i + 1, "".join(reversed(stack))))
+        elif ch == '"':
+            in_string = True
+        elif ch in "{[":
+            stack.append("}" if ch == "{" else "]")
+        elif ch in "}]" and stack:
+            stack.pop()
+            cuts.append((i + 1, "".join(reversed(stack))))
+    for end, closing in reversed(cuts):
+        try:
+            value = json.loads(text[:end] + closing)
+        except ValueError:
+            continue
+        return value if isinstance(value, dict) and value else None
+    return None
+
+
+def _ollama_json(prompt: str) -> dict | None:
+    """Ask the local model; after OLLAMA_TIMEOUT seconds keep what it has written so far."""
+    deadline = time.monotonic() + OLLAMA_TIMEOUT
+    text = ""
+    try:
+        with httpx.stream(
+            "POST",
             f"{OLLAMA_URL}/api/generate",
             json={
                 "model": OLLAMA_MODEL,
                 "prompt": prompt,
-                "format": "json",
-                "stream": False,
-                "options": {"temperature": 0.3, "num_ctx": 4096},
+                "format": AI_SCHEMA,
+                "stream": True,
+                "keep_alive": "10m",
+                "options": {"temperature": 0.3, "num_ctx": 2048, "num_predict": 350},
             },
-            timeout=OLLAMA_TIMEOUT,
-        )
-        r.raise_for_status()
-        return json.loads(r.json().get("response", ""))
+            timeout=httpx.Timeout(OLLAMA_TIMEOUT, connect=5),
+        ) as r:
+            r.raise_for_status()
+            for line in r.iter_lines():
+                if line.strip():
+                    chunk = json.loads(line)
+                    if chunk.get("error"):
+                        raise RuntimeError(chunk["error"])
+                    text += chunk.get("response", "")
+                    if chunk.get("done"):
+                        break
+                if time.monotonic() > deadline:
+                    log.warning("Ollama reached the time limit; using the part it finished")
+                    break
     except Exception as exc:  # noqa: BLE001
         log.warning("Ollama analysis unavailable: %s", exc)
-        return None
+    return _parse_partial_json(text)
 
 
 # ------------------------------------------------------- deterministic insight
@@ -82,7 +158,7 @@ def _subject_insights(result: dict) -> tuple[list, list, list]:
 def _rule_based(result: dict, strong, weak, mistakes) -> dict:
     total = result["total_questions"] or 1
     attempted = result["correct"] + result["wrong"]
-    pct = result["score"] / total * 100
+    pct = result["score"] / (result["max_score"] or 1) * 100
 
     if pct >= 75:
         level = "Excellent performance - you are well prepared."
@@ -139,7 +215,7 @@ def _rule_based(result: dict, strong, weak, mistakes) -> dict:
     ][:10]
 
     return {
-        "summary": (f"You scored {result['score']:g} out of {result['total_questions']} with "
+        "summary": (f"You scored {result['score']:g} out of {result['max_score']:g} marks with "
                     f"{result['correct']} correct, {result['wrong']} wrong and {result['unanswered']} "
                     f"unanswered (accuracy {result['accuracy']:g}%). {level}"),
         "overall_assessment": level,
@@ -152,43 +228,18 @@ def _rule_based(result: dict, strong, weak, mistakes) -> dict:
 
 # ------------------------------------------------------------------ main entry
 
-def _build_prompt(candidate: str, result: dict, strong, weak, mistakes) -> str:
-    missed = [
-        {"q": r["text"][:220], "topic": r["topic"], "subject": r["subject"],
-         "chosen": r["selected"], "correct": r["correct_option"]}
-        for r in result["review"] if r["outcome"] == "wrong"
-    ][:12]
-    data = {
-        "candidate": candidate,
-        "total_questions": result["total_questions"], "correct": result["correct"],
-        "wrong": result["wrong"], "unanswered": result["unanswered"], "score": result["score"],
-        "marking": "+1 correct, -0.5 wrong, 0 unanswered",
-        "subjects": [{k: s[k] for k in ("subject", "total", "correct", "wrong", "unanswered", "mastery")}
-                     for s in result["subjects"]],
-        "strong_subjects": [s["subject"] for s in strong],
-        "weak_subjects": [s["subject"] for s in weak],
-        "topics_with_most_mistakes": mistakes,
-        "sample_wrong_answers": missed,
-    }
+def _build_prompt(candidate: str, result: dict, strong, weak, mistakes, level: str) -> str:
+    topics = "; ".join(f"{i}. {m['topic']} ({m['subject']})" for i, m in enumerate(mistakes[:3], start=1))
     return (
-        "You are an expert mentor for Indian SSB / NDA / CDS / AFCAT written examinations.\n"
-        "Analyse this candidate's mock test result and respond ONLY with a JSON object with keys:\n"
-        '  "summary": 3-4 sentence personalised analysis,\n'
-        '  "overall_assessment": one sentence,\n'
-        '  "improvement_topics": [{"topic","subject","reason","priority":"High|Medium|Low"}],\n'
-        '  "study_plan": exactly 7 items [{"day":"Day 1","focus","tasks":[3-4 short strings]}],\n'
-        '  "practice_questions": 5 NEW multiple-choice questions on the weakest topics '
-        '[{"topic","question","options":[4 strings],"answer":"A|B|C|D","explanation"}],\n'
-        '  "exam_strategy": [2-4 short tips, consider negative marking].\n'
-        "Be specific, factual and encouraging. Data:\n" + json.dumps(data, ensure_ascii=False)
+        "You are a mentor for Indian competitive written examinations with negative marking.\n"
+        f"Candidate: {candidate}. Result: {level}\n"
+        f"Strong subjects: {', '.join(s['subject'] for s in strong) or 'none yet'}.\n"
+        f"Weak subjects: {', '.join(s['subject'] for s in weak[:5]) or 'none'}.\n"
+        f"Topics to improve: {topics or 'none'}.\n"
+        "Reply as JSON. summary: 2 short, honest and encouraging sentences to the candidate about what to do next. "
+        "topic_tips: one short sentence for each topic above, in the same order, naming what exactly to revise in it.\n"
+        "Do not write any numbers, marks or scores. Do not tell the candidate to attempt every question."
     )
-
-
-def _valid_list(value, keys: tuple[str, ...]) -> list | None:
-    if not isinstance(value, list) or not value:
-        return None
-    cleaned = [v for v in value if isinstance(v, dict) and all(k in v for k in keys)]
-    return cleaned or None
 
 
 def analyse(candidate: str, result: dict, use_ai: bool = True) -> tuple[dict, str]:
@@ -197,25 +248,17 @@ def analyse(candidate: str, result: dict, use_ai: bool = True) -> tuple[dict, st
     source = "rule-based"
 
     if use_ai:
-        ai = _ollama_json(_build_prompt(candidate, result, strong, weak, mistakes))
+        ai = _ollama_json(_build_prompt(
+            candidate, result, strong, weak, mistakes, base["overall_assessment"]))
         if isinstance(ai, dict):
-            source = f"ollama:{OLLAMA_MODEL}"
-            if isinstance(ai.get("summary"), str) and ai["summary"].strip():
-                base["summary"] = ai["summary"].strip()
-            if isinstance(ai.get("overall_assessment"), str) and ai["overall_assessment"].strip():
-                base["overall_assessment"] = ai["overall_assessment"].strip()
-            if (v := _valid_list(ai.get("improvement_topics"), ("topic",))):
-                base["improvement_topics"] = v
-            if (v := _valid_list(ai.get("study_plan"), ("day", "focus"))):
-                for item in v:
-                    item["tasks"] = [str(t) for t in item.get("tasks", []) if t][:6]
-                base["study_plan"] = v
-            if (v := _valid_list(ai.get("practice_questions"), ("question", "options"))):
-                generated = [dict(q, source="AI generated") for q in v
-                             if isinstance(q["options"], list) and len(q["options"]) >= 2]
-                base["practice_questions"] = generated + base["practice_questions"][:5]
-            if isinstance(ai.get("exam_strategy"), list) and ai["exam_strategy"]:
-                base["exam_strategy"] = [str(t) for t in ai["exam_strategy"]][:6]
+            if (advice := _safe_sentences(ai.get("summary"))):
+                base["summary"] += " " + advice
+                source = f"ollama:{OLLAMA_MODEL}"
+            tips = ai.get("topic_tips")
+            for item, tip in zip(base["improvement_topics"], tips if isinstance(tips, list) else []):
+                if (tip := _safe_sentences(tip)):
+                    item["reason"] = f"{item['reason']}. {tip}"
+                    source = f"ollama:{OLLAMA_MODEL}"
 
     base.update({"strong_subjects": strong, "weak_subjects": weak, "top_mistake_topics": mistakes})
     return base, source

@@ -13,7 +13,8 @@ def test_marking_scheme():
     answers = {"1": "A", "2": "B", "3": "A", "4": "C"}  # 2 correct, 2 wrong, 1 unanswered
     r = evaluate(questions, answers)
     assert (r["correct"], r["wrong"], r["unanswered"]) == (2, 2, 1)
-    assert r["score"] == 2 - 2 * 0.5 == 1.0
+    assert r["score"] == 2 * 1.5 - 2 * 0.5 == 2.0
+    assert r["max_score"] == 7.5
     assert r["accuracy"] == 50.0  # correct / attempted
     hist = next(s for s in r["subjects"] if s["subject"] == "History")
     assert (hist["correct"], hist["wrong"], hist["unanswered"], hist["score"]) == (0, 1, 1, -0.5)

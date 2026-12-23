@@ -125,11 +125,11 @@ publishing. Published papers that candidates have taken are locked, so results s
 
 | Answer | Marks |
 |---|---|
-| Correct | +1 |
+| Correct | +1.5 |
 | Wrong | −0.5 |
 | Unanswered | 0 |
 
-`Final score = Correct − (Wrong × 0.5)` · `Accuracy = Correct ÷ Attempted × 100`
+`Final score = (Correct × 1.5) − (Wrong × 0.5)` · `Accuracy = Correct ÷ Attempted × 100`
 
 ### Supported PDF question formats
 
