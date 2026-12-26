@@ -1,0 +1,101 @@
+"""Repeated questions, risks and study rounds. Written by hand from the question papers."""
+# Same or nearly the same words, same answer.
+REPEATED = [
+    ("Common ancestral larva of echinoderms, hemichordates and chordates", "Dipleurula", "A16 P14 L17"),
+    ("Hormone that restarts meiosis in amphibian oocytes", "Progesterone", "A46 E108"),
+    ("Animal called the sea squirt", "Herdmania", "A99 L19"),
+    ("Hypervariable region of an antibody that binds the antigen", "CDR", "A54 L58"),
+    ("Not used for induced breeding of carps", "Methyltestosterone", "P48 L69"),
+    ("Stage at which the mammalian secondary oocyte stops", "Metaphase II", "P56 L71"),
+    ("Not a step of mRNA processing", "RNA silencing", "P72 L34"),
+    ("Histone that seals off the nucleosome", "H1", "P73 L32"),
+    ("Cells that induce the organizer in the amphibian blastula", "Nieuwkoop centre", "P85 L74"),
+    ("Regeneration of the limb in Salamander", "Epimorphosis", "P87 L75"),
+    ("Cells of the inner cell mass of the blastocyst", "Pluripotent", "P83 L76"),
+    ("Single antigenic determinant of the variable region", "Idiotope", "P89 E78"),
+]
+# Same idea, different words or a different answer. (idea, what to learn, questions)
+CONCEPTS = [
+    ("Work of each antibody class", "IgG crosses the placenta and starts complement, IgM has five units, IgE causes allergy", "A50 A56 P81 L55 L56 E86"),
+    ("Control of the cell cycle by Cdk and cyclin", "Cyclin level changes, Cdk becomes active; Cdk2-cyclin E takes the cell into S phase; p21 stops it", "A22 L24 E44 E46 S48"),
+    ("Mendel's ratios and counting gametes", "Types of gametes = 2 to the power of the heterozygous pairs; test cross gives 1 : 1", "A92 P57 E34 E35 S21"),
+    ("What separates in each division, and DNA amount", "Homologous chromosomes in anaphase I, chromatids in mitosis and anaphase II; 4C becomes 2C", "P60 L25 L26 E45 E66"),
+    ("Adaptations of whales to water", "Much myoglobin, retia mirabilia, half of the brain sleeps at a time", "P16 L11 L14 E15"),
+    ("Bacterial cell and its DNA", "Nucleoid, peptidoglycan wall, supercoiled circular DNA", "P44 L39 E41 E53"),
+    ("Larval stages of flukes", "Miracidium, sporocyst, redia, cercaria, metacercaria", "A85 P10 E3"),
+    ("Lung fishes (Dipnoi)", "Gills and lungs in the adult; Lepidosiren is found in South America", "A10 P11 E20"),
+    ("Oxygen and haemoglobin", "A rise in pH shifts the curve to the left; CO2, heat, acid and BPG shift it to the right", "A79 P62 E73"),
+    ("Antigen-presenting cells", "Dendritic cells, macrophages and B cells", "A52 P82 E84"),
+    ("Haptens and carrier proteins", "Too small to cause a response alone; must be joined to a protein", "A51 E79 E95"),
+    ("Aldosterone and salt balance", "Saves sodium in the distal tubule; released when blood potassium rises", "A77 E32 E67"),
+    ("Biological clock", "Suprachiasmatic nucleus of the hypothalamus", "P33 E71 E155"),
+    ("Carriage of carbon dioxide", "Mostly as bicarbonate; chloride shift = Hamburger phenomenon", "L41 E72 E74"),
+    ("Blood calcium hormones", "Parathormone raises it, calcitonin lowers it; lack of parathormone gives tetany", "L53 S22 S65"),
+    ("Larvae of echinoderms", "Bipinnaria: starfish; Auricularia: sea cucumber; Echinopluteus: sea urchin", "P1 E13 E14"),
+    ("Enzyme inhibition, Km and Vmax", "Competitive: Km rises, Vmax same. Non-competitive: Km same, Vmax falls", "A94 P79"),
+    ("Lung volumes", "Vital capacity + residual volume = total lung capacity", "A69 E29"),
+    ("Receptors of protein hormones", "On the cell membrane", "A98 S57"),
+    ("Green glands of the prawn", "Excretory organs, also called antennary glands", "P7 L16"),
+    ("Flight adaptations of birds", "Same question in both papers, but with different options and answers", "P19 L10"),
+    ("Infective stage of Plasmodium", "Sporozoite, injected by the mosquito", "E2 S32"),
+    ("Smooth ER and poisons", "Smooth ER of liver cells makes poisons soluble", "E62 S46"),
+    ("Peroxisomes", "Oxidase and catalase; hydrogen peroxide", "L23 E63"),
+    ("Second messengers", "IP3, DAG and cyclic AMP; phosphatidyl inositol itself is not one", "P68 L54"),
+    ("Thrombin in clotting", "An enzyme that also activates factors V, VIII and XI", "P61 L42"),
+    ("Loop of Henle", "Water leaves in the descending limb; the ascending limb does not let water pass", "P64 E99"),
+    ("Wobble position", "Third base of the codon, first base of the anticodon", "P78 L35"),
+    ("Chaperones", "Heat shock proteins such as Hsp70 help proteins to fold", "P75 S7"),
+    ("Filarial worms", "Live in lymph vessels; spread by the female Culex mosquito", "L3 E6"),
+    ("Keystone species", "A few animals with a very large effect on their community", "P22 S99"),
+    ("Tissue typing before a transplant", "MHC proteins of donor and patient must match", "P88 S79"),
+]
+OUTSIDE_REPEATS = [
+    ("Lectotype and holotype", "P28 L79 S95"), ("Biodiversity hotspots", "L67 E125 S100"), ("Beer-Lambert law and absorbance", "P94 L92 E163"),
+    ("Lysogenic phages", "P45 P47 L37"), ("Formalin as a fixative", "P99 L94"), ("Photochemical smog", "L64 E123"),
+    ("Hardy-Weinberg law", "P35 L63"), ("Dosage compensation of the X chromosome", "E55 S42"),
+]
+# For each LOW topic: (what to do, what can go wrong if it is left)
+LOW = {
+    "Cyclostomes": ("Learn 5 points: no jaws, round sucking mouth, no paired fins, 7 pairs of gill slits in Petromyzon, ammocoete larva.", "Never asked in these five papers, but your syllabus names it, so a first question is possible."),
+    "Pancreas hormones": ("Learn insulin, glucagon and somatostatin with their cells, and diabetes mellitus.", "No question was only about them, but your syllabus names the pancreas. It takes about 15 minutes."),
+    "Antigen-antibody reaction": ("Learn agglutination, precipitation, neutralization and opsonization, one line each.", "Asked once, and that was in your own exam (Q53). Do not leave it out."),
+    "Food chain, food web and trophic levels": ("Learn the trophic levels, the 10% law and the three pyramids.", "Your syllabus gives it a full line and your last paper did not ask it. It can come back, and it is easy marks."),
+    "Sycon and other sponges": ("Learn the canal system, cell types and gemmules.", "Your own paper asked 1 question on it (Q2). Leaving it out risks 1.5 marks."),
+    "Leech and other annelids": ("Learn the segments, genital openings, nephridia and suckers.", "Your own paper asked 1 question on it (Q4), about an exact number. Leaving it out risks 1.5 marks."),
+    "Pila and other molluscs": ("Learn the radula, osphradium, lung sac and organ of Bojanus.", "Your own paper asked 1 question on it (Q86), about an exact number. Leaving it out risks 1.5 marks."),
+    "Aurelia and other coelenterates": ("Learn the order Semaeostomae and the larval stages.", "Your own paper asked 1 question on it (Q3). Leaving it out risks 1.5 marks."),
+    "Antigens and haptens": ("Learn antigen, epitope, hapten, carrier and adjuvant.", "Haptens came in your own paper and twice in 2018. Learn them together with antibodies."),
+    "Thyroid and parathyroid": ("Learn thyroxine, calcitonin, parathormone, goitre, cretinism, myxoedema and Graves' disease.", "The syllabus names the thyroid, and Q83 of your own paper matched hormone diseases such as Gull's disease."),
+    "Amphibia": ("Learn the two occipital condyles, ten cranial nerves and moist skin.", "Asked in three papers, once in your own (Q11). It also helps with frog development."),
+    "General chordate characters": ("Learn notochord, dorsal nerve cord, gill slits and tail behind the anus.", "Only in 2018 and 2021, but it is the base for the whole of Chordata, which gave 12 questions in your paper."),
+    "Pearl oyster": ("Read once: Pinctada, nacreous layer, Cliona.", "Not named in your syllabus. It came in three other papers, never in yours. The line 'economically important aquatic animals' could cover it."),
+    "Microscopes": ("Read once: phase contrast for living cells, electron microscope for organelles.", "Not named in your syllabus, but your own paper asked one question (Q21)."),
+}
+OUTSIDE_RISK = "These areas filled 174 of the 465 questions in the PGT and lecturer papers, but none of the 100 questions in your own paper. Your syllabus does not name them. The risk is small, not zero: read the short list of repeated ones once."
+ROUNDS = [
+    ("Round 1", "Days 1 to 12", "HIGH topics", "Study these fully, one block at a time, and take 50 practice questions after each block.", [
+        ("Days 1-4", "Biochemistry", ["Proteins and amino acids", "Carbohydrates", "Enzymes and coenzymes", "DNA structure", "RNA and protein synthesis"]),
+        ("Days 5-6", "Cytology", ["Cell organelles and membrane", "Mitosis, meiosis and cell cycle"]),
+        ("Day 7", "Immunology", ["Antibodies"]),
+        ("Day 8", "Embryology", ["Sperm, egg and fertilization"]),
+        ("Day 9", "Chordata and Economic Zoology", ["Protochordates and the dipleurula larva", "Fish and prawn culture"]),
+        ("Days 10-12", "Physiology and hormones", ["Heart and blood", "Respiration and gas transport", "Brain and nerves", "How hormones work, other hormones"]),
+    ]),
+    ("Round 2", "Days 13 to 15", "The nine animals", "Your own paper asked exactly one question on each, 9 questions in all (13.5 marks). Three animals a day, with the Diagrams page. This includes four LOW topics, because they are short.", [
+        ("Day 13", "Paramecium, Sycon, Aurelia", ["Paramecium and other protozoans", "Sycon and other sponges", "Aurelia and other coelenterates"]),
+        ("Day 14", "Fasciola, Ascaris, leech", ["Fasciola and other flatworms", "Ascaris and other roundworms", "Leech and other annelids"]),
+        ("Day 15", "Prawn, Pila, starfish", ["Prawn and other arthropods", "Pila and other molluscs", "Starfish and other echinoderms"]),
+    ]),
+    ("Round 3", "Days 16 to 21", "Other MEDIUM topics", "Learn the main facts and the repeated ideas. Topics that your syllabus does not name come last.", [
+        ("Days 16-17", "Chordata", ["Fishes", "Mammalia", "Reptilia", "Aves (birds)"]),
+        ("Day 18", "Economic Zoology and Embryology", ["Honey bee and honey", "Silk moth and sericulture", "Cleavage and development of frog"]),
+        ("Day 19", "Physiology and hormones", ["Digestion", "Kidney", "Adrenal", "Pituitary and hypothalamus"]),
+        ("Day 20", "Genetics, Ecology, Lipids, bacteria", ["Mendel's laws and ratios", "Ecosystem, its parts and types", "Light and temperature", "Lipids", "Prokaryotic and eukaryotic cells"]),
+        ("Day 21", "Not named in the syllabus: read once", ["Immune cells, vaccines and transplants", "Stem cells, regeneration and germ layers", "Populations, species and conservation", "Linkage, sex-linked genes and blood groups"]),
+    ]),
+    ("Round 4", "Days 22 to 23", "Remaining LOW topics", "Short notes only, about 15 minutes for each topic.", [
+        ("Day 22", "Named in your syllabus", ["Food chain, food web and trophic levels", "Antigen-antibody reaction", "Antigens and haptens", "Pancreas hormones", "Thyroid and parathyroid", "Cyclostomes"]),
+        ("Day 23", "The rest", ["Amphibia", "General chordate characters", "Pearl oyster", "Microscopes"]),
+    ]),
+    ("Round 5", "Days 24 to 28", "Repeated questions and full tests", "Take one full test a day. Then read only your mistakes and the repeated questions on this page.", []),
+]

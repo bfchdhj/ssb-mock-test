@@ -1,7 +1,10 @@
 import re
 from datetime import datetime
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import AfterValidator, BaseModel, Field, field_validator
+
+from .config import EXAMS
 
 NAME_RE = re.compile(r"^[A-Za-z][A-Za-z .'\-]{1,59}$")
 OPTION_LETTER = re.compile(r"^[A-E]$")
@@ -23,6 +26,8 @@ class QuestionIn(BaseModel):
     correct_option: str | None = None
     subject: str = Field(default="General Knowledge", max_length=80)
     topic: str = Field(default="General", max_length=120)
+    explanation: str = Field(default="", max_length=3000)
+    difficulty: Literal["", "E", "M", "H"] = ""
 
     @field_validator("options")
     @classmethod
@@ -45,6 +50,19 @@ class QuestionIn(BaseModel):
         return v
 
 
+def _known_exam(v: str) -> str:
+    if v not in EXAMS:
+        raise ValueError(f"Exam must be one of: {', '.join(EXAMS)}")
+    return v
+
+
+ExamName = Annotated[str, AfterValidator(_known_exam)]
+
+
+class ExamIn(BaseModel):
+    exam: ExamName
+
+
 class PaperUpdate(BaseModel):
     title: str = Field(min_length=1, max_length=200)
     duration_minutes: int = Field(ge=1, le=600)
@@ -54,14 +72,14 @@ class PaperUpdate(BaseModel):
 class PaperCreate(BaseModel):
     title: str = Field(min_length=1, max_length=200)
     duration_minutes: int = Field(default=60, ge=1, le=600)
+    exam: ExamName = EXAMS[0]
 
 
 class AnswerKeyText(BaseModel):
     text: str = Field(min_length=1, max_length=50000)
 
 
-class StartAttempt(BaseModel):
-    paper_id: int
+class Candidate(BaseModel):
     candidate_name: str
 
     @field_validator("candidate_name")
@@ -73,9 +91,23 @@ class StartAttempt(BaseModel):
         return v
 
 
+class StartAttempt(Candidate):
+    paper_id: int
+
+
+class StartDaily(Candidate):
+    another: bool = False  # make one more test although today's is finished
+
+
+class StartPractice(Candidate):
+    unit: str | None = Field(default=None, max_length=80)  # None = the weakest chapters
+    whole_syllabus: bool = False  # a mix of all chapters
+
+
 class AnswersIn(BaseModel):
     answers: dict[str, str | None] = Field(default_factory=dict)
     marked: list[int] = Field(default_factory=list)
+    times: dict[str, float] = Field(default_factory=dict)  # seconds spent on each question
 
 
 class SubmitIn(AnswersIn):

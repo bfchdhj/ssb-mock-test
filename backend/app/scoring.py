@@ -53,6 +53,7 @@ def evaluate(questions, answers: dict) -> dict:
             "question_id": q.id, "number": q.number, "text": q.text, "options": q.options,
             "selected": selected, "correct_option": q.correct_option, "outcome": outcome,
             "marks": marks, "subject": q.subject, "topic": q.topic,
+            "explanation": getattr(q, "explanation", "") or "", "explained_by": getattr(q, "explained_by", "") or "", "difficulty": getattr(q, "difficulty", "") or "",
         })
 
     totals = _finish(totals)

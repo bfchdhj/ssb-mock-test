@@ -51,5 +51,12 @@ CORS_ORIGINS = [
     if o.strip()
 ]
 
+# Exams that papers are grouped by. To add one, add its name to this list.
+# Papers uploaded before exams existed belong to the first one.
+LAB_ASSISTANT_ZOOLOGY = "SSB-Lab Assistant Zoology"
+EXAMS = [LAB_ASSISTANT_ZOOLOGY, "SSB-TGT", "Sample Test"]
+# Old name -> new name; papers saved under an old name are moved when the app starts.
+RENAMED_EXAMS = {"SSB-Lab Assistant": LAB_ASSISTANT_ZOOLOGY}
+
 MARK_CORRECT = 1.5
 MARK_WRONG = -0.5

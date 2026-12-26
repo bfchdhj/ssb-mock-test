@@ -1,0 +1,420 @@
+@Protozoa|Paramecium: general characters|M|In Paramecium, the main job of the {x} is:|Which structure of Paramecium is mainly concerned with {y}?
+trichocysts|defence and anchorage
+contractile vacuoles|osmoregulation
+cilia|locomotion
+micronucleus|heredity and sexual reproduction
+macronucleus|control of vegetative (metabolic) activities
+cytopyge|throwing out undigested food
+cytostome|taking food into the cell
+#Protozoa|Paramecium: general characters|Paramecium
++ It is commonly called the slipper animalcule
++ Its body is covered by a firm but flexible pellicle
++ It has two contractile vacuoles, one near each end of the body
++ Its food vacuoles move along a fixed path by cyclosis
++ It exchanges gases through the general body surface
++ Paramecium caudatum has one macronucleus and one micronucleus
++ It feeds mainly on bacteria
++ Ammonia is its main nitrogenous waste
+- It moves with the help of pseudopodia ~ Paramecium moves by beating its cilia; pseudopodia are found in Amoeba.
+- Its contractile vacuoles digest the food ~ Contractile vacuoles remove excess water; food is digested in food vacuoles.
+- It is a multicellular animal ~ Paramecium is a single-celled ciliate.
+- Its pellicle is made of chitin ~ The pellicle is a living, flexible covering, not a chitin shell.
+- It lives only in sea water ~ Paramecium lives in fresh water rich in decaying matter.
+- Its cilia are absent around the oral groove ~ The oral groove is lined with cilia that sweep food inwards.
+#Protozoa|Paramecium: nuclei and reproduction|reproduction in Paramecium
++ Binary fission is transverse
++ The micronucleus divides by mitosis during binary fission
++ The macronucleus divides by amitosis during binary fission
++ Conjugation is a temporary union of two individuals
++ The old macronucleus breaks up and disappears during conjugation
++ Micronuclei take part in the exchange during conjugation
+- Binary fission is longitudinal ~ Binary fission in Paramecium is transverse; it is longitudinal in Euglena.
+- Conjugation is a permanent fusion of two cells ~ The two conjugants separate after exchanging nuclear material.
+- Macronuclei are exchanged during conjugation ~ Migratory pronuclei formed from the micronuclei are exchanged.
+- Conjugation takes place between members of the same clone ~ Conjugation needs individuals of different mating types.
+- Autogamy needs two individuals ~ Autogamy is self-fertilization inside a single individual.
+=Protozoa|Paramecium: osmoregulation, respiration and excretion|M|If Paramecium is moved from fresh water to a slightly salty isotonic solution, its contractile vacuoles will:|Work more slowly|Work faster|Burst at once|Turn into food vacuoles|Less water enters the cell in an isotonic solution, so there is less water to pump out.
+=Protozoa|Paramecium: pellicle, cilia and movement|M|Each cilium of Paramecium arises from a:|Basal body (kinetosome)|Trichocyst|Food vacuole|Micronucleus|Cilia grow from basal bodies (kinetosomes) lying just below the pellicle.
+=Protozoa|Paramecium: nutrition|E|Undigested food leaves the body of Paramecium through the:|Cytopyge|Cytostome|Contractile vacuole|Micropyle|The cytopyge, or cell anus, is a fixed point behind the oral groove.
+=Protozoa|Paramecium: pellicle, cilia and movement|H|While swimming forward, Paramecium:|Rotates on its long axis in a spiral path|Moves in a straight line without turning|Creeps with its ventral surface|Jumps by contracting its body|The oblique beat of the cilia makes the body rotate and follow a spiral path.
+@Porifera|Sycon|M|In sponges, the {x} are cells mainly concerned with:|Which sponge cells are mainly concerned with {y}?
+choanocytes|making water currents and catching food
+archaeocytes|giving rise to other types of cells
+scleroblasts|secreting spicules
+myocytes|opening and closing the osculum
+pinacocytes|covering the outer surface
+thesocytes|storing reserve food
+#Porifera|Sycon|Sycon
++ It belongs to the class Calcarea
++ Its spicules are made of calcium carbonate
++ Its radial canals are lined by choanocytes
++ Water leaves its body through the osculum
++ It is a marine sponge
++ Its free-swimming larva is the amphiblastula
++ It is hermaphrodite
++ Its digestion is intracellular
+- Its spongocoel is lined by choanocytes ~ In Sycon the choanocytes line the radial canals; the spongocoel is lined by flat cells.
+- Its spicules are made of silica ~ Sycon is a calcareous sponge, so its spicules are calcium carbonate.
+- Water enters through the osculum ~ Water enters through tiny dermal ostia and leaves through the osculum.
+- It has a simple network of true nerve cells ~ Sponges have no nervous system.
+- Its larva is the planula ~ The planula belongs to coelenterates; Sycon has an amphiblastula larva.
+- It has an asconoid canal system ~ Sycon has the syconoid type of canal system.
+- It has tissues arranged into organs ~ Sponges are at the cellular level of organization.
+=Porifera|Sycon|H|The correct path of water in Sycon is:|Ostium - incurrent canal - radial canal - spongocoel - osculum|Osculum - spongocoel - radial canal - incurrent canal - ostium|Ostium - spongocoel - radial canal - incurrent canal - osculum|Ostium - radial canal - incurrent canal - spongocoel - osculum|Water enters the incurrent canals, crosses the prosopyles into the radial canals, and leaves through the spongocoel and osculum.
+=Porifera|Sycon|M|In the canal system of Sycon, incurrent canals open into radial canals through:|Prosopyles|Apopyles|Oscula|Micropyles|Prosopyles join incurrent and radial canals; apopyles join radial canals to the spongocoel.
+=Porifera|Sycon|M|Gemmules of sponges are formed for:|Asexual reproduction in unfavourable conditions|Filtering water|Producing spicules|Sexual reproduction|Gemmules are internal buds that survive cold or dry conditions and later grow into new sponges.
+@Coelenterata|Aurelia|M|In the life cycle of Aurelia, the {x} is the:|In the life cycle of Aurelia, the {y} is called the:
+planula|ciliated free-swimming larva
+scyphistoma|small attached polyp stage
+strobila|polyp that is dividing transversely
+ephyra|young medusa set free from the polyp
+!adult jellyfish with gonads
+!medusa
+@Coelenterata|Aurelia|M|In Aurelia, the {x} are mainly concerned with:|Which structures of Aurelia are mainly concerned with {y}?
+rhopalia|sensing light and balance
+nematocysts|stinging the prey
+oral arms|carrying food to the mouth
+gonads|producing gametes
+#Coelenterata|Aurelia|Aurelia
++ It is commonly called the moon jelly
++ It belongs to the class Scyphozoa
++ It is a diploblastic animal
++ It has eight marginal sense organs called rhopalia
++ Its sexes are separate
++ Its gastrovascular cavity has a single opening
++ Its adult body shows radial symmetry
++ Its thick mesogloea helps it to float
+- It is triploblastic ~ Coelenterates have two germ layers, ectoderm and endoderm.
+- It belongs to the class Hydrozoa ~ Aurelia is a true jellyfish of the class Scyphozoa.
+- Its gut has both a mouth and an anus ~ The gastrovascular cavity has only one opening, the mouth.
+- The polyp is its dominant stage ~ In Aurelia the medusa is the dominant stage and the polyp is small.
+- It lives in fresh water ponds ~ Aurelia is marine.
+- It has flame cells for excretion ~ Coelenterates have no excretory organs; wastes diffuse out.
+=Coelenterata|Aurelia|M|The process by which a scyphistoma of Aurelia forms ephyrae is:|Strobilation|Gemmulation|Conjugation|Regeneration|The polyp divides transversely; each saucer-like piece breaks off as an ephyra.
+=Coelenterata|Aurelia|E|The stinging cells found in Aurelia are called:|Cnidoblasts|Choanocytes|Pinacocytes|Flame cells|Cnidoblasts contain nematocysts and give the phylum its name Cnidaria.
+@Platyhelminthes|Fasciola|M|In the life cycle of Fasciola, the {x} is the:|In the life cycle of Fasciola, the {y} is called the:
+miracidium|ciliated larva that hatches from the egg
+sporocyst|sac-like stage formed from the miracidium in the snail
+redia|larva with a muscular collar and pharynx
+cercaria|tailed larva that leaves the snail
+metacercaria|encysted stage that infects sheep
+#Platyhelminthes|Fasciola|Fasciola hepatica
++ It lives in the bile passages of the sheep liver
++ Its intermediate host is a fresh water snail
++ It is hermaphrodite
++ It has an oral sucker and a ventral sucker
++ It excretes with the help of flame cells
++ It is an acoelomate animal
++ It belongs to the class Trematoda
++ It causes liver rot in sheep
+- Its infective stage for sheep is the miracidium ~ The miracidium infects the snail; the metacercaria infects sheep.
+- It has a complete gut with an anus ~ The gut of Fasciola is incomplete and has no anus.
+- Its intermediate host is the pig ~ The intermediate host is a snail such as Limnaea.
+- Its sexes are separate ~ Fasciola is hermaphrodite; Schistosoma has separate sexes.
+- It belongs to the class Cestoda ~ Cestoda are tapeworms; Fasciola is a trematode (fluke).
+- It has a true coelom ~ Flatworms have no body cavity.
+- Its cercaria has no tail ~ The cercaria swims with a simple tail.
+=Platyhelminthes|Fasciola|M|The correct order of larval stages in Fasciola is:|Miracidium - sporocyst - redia - cercaria - metacercaria|Miracidium - redia - sporocyst - cercaria - metacercaria|Sporocyst - miracidium - cercaria - redia - metacercaria|Redia - miracidium - sporocyst - metacercaria - cercaria|This order has been asked before; the metacercaria is the infective stage for the sheep.
+=Platyhelminthes|Fasciola|H|Sheep are infected by Fasciola when they:|Eat plants carrying metacercariae|Are bitten by a snail|Eat infected meat|Drink water containing eggs|Cercariae encyst on water plants as metacercariae and are swallowed with the plants.
+@Nemathelminthes|Ascaris|M|The disease caused by {x} is:|Which roundworm causes {y}?
+Ascaris lumbricoides|ascariasis
+Wuchereria bancrofti|filariasis (elephantiasis)
+Ancylostoma duodenale|hookworm disease with anaemia
+Trichinella spiralis|trichinosis
+Dracunculus medinensis|guinea worm disease
+Enterobius vermicularis|pinworm infection
+#Nemathelminthes|Ascaris|Ascaris lumbricoides
++ It lives in the small intestine of man
++ Its sexes are separate
++ The male is smaller than the female
++ The tail of the male is curved
++ It is a pseudocoelomate animal
++ Man is infected by swallowing embryonated eggs
++ It completes its life cycle in one host
++ Its larvae pass through the lungs of the host
++ Its mouth is surrounded by three lips
++ Its body is covered by a tough cuticle
+- It is spread by the bite of a mosquito ~ Ascaris spreads through food and water containing its embryonated eggs.
+- It has a true coelom ~ Its body cavity is a pseudocoel.
+- The female is smaller than the male ~ The female is longer and has a straight tail.
+- It needs a snail as intermediate host ~ Ascaris has no intermediate host.
+- It is hermaphrodite ~ Male and female worms are separate.
+- Its body wall has well developed circular muscles ~ Nematodes have only longitudinal muscles in the body wall.
+- It excretes by flame cells ~ Flame cells are found in flatworms; Ascaris has an H-shaped excretory system.
+=Nemathelminthes|Ascaris|H|After hatching in the intestine, the larvae of Ascaris travel in the order:|Liver - heart - lungs - trachea - pharynx - intestine|Lungs - liver - heart - pharynx - intestine|Heart - liver - trachea - lungs - intestine|Kidney - heart - lungs - liver - intestine|The larvae go by blood to the liver and heart, moult in the lungs, climb the trachea and are swallowed again.
+=Nemathelminthes|Ascaris|M|Copulatory (penial) setae of Ascaris are found in:|The male only|The female only|Both sexes|The larva only|The male has two chitinous penial setae in the cloaca that help in copulation.
+@Annelida|Leech|M|In the Indian cattle leech (Hirudinaria), the number of {x} is:|
+body segments|33
+pairs of nephridia|17
+pairs of testis sacs|11
+pairs of eyes|5
+jaws|3
+pairs of chambers in the crop|10
+#Annelida|Leech|the cattle leech (Hirudinaria)
++ It is a sanguivorous (blood-sucking) animal
++ Its saliva contains the anticoagulant hirudin
++ It is hermaphrodite
++ Its three jaws make a Y-shaped wound
++ It has suckers at both ends of the body
++ It has no setae
++ Its coelom is filled with botryoidal tissue
++ It excretes through nephridia
+- It has setae for locomotion ~ Leeches have no setae or parapodia; they move with suckers and muscles.
+- Its body has 100 to 120 segments ~ That is the earthworm; the leech has 33 segments.
+- Its sexes are separate ~ The leech is hermaphrodite.
+- It belongs to the class Polychaeta ~ The leech belongs to the class Hirudinea.
+- It has parapodia ~ Parapodia are found in Nereis.
+- Its saliva contains heparin ~ The anticoagulant in leech saliva is hirudin.
+=Annelida|Leech|E|The class of phylum Annelida to which the leech belongs is:|Hirudinea|Oligochaeta|Polychaeta|Archiannelida|Leeches are Hirudinea; earthworms are Oligochaeta and Nereis is a polychaete.
+=Annelida|Leech|M|The external rings seen on each segment of a leech are called:|Annuli|Metameres|Setae|Ostia|Each segment is divided on the surface into rings called annuli, usually five in the middle region.
+=Annelida|Leech|H|The haemocoelomic fluid of the leech is red because haemoglobin is:|Dissolved in the plasma|Packed in red blood cells|Present in the muscles only|Present in the botryoidal cells only|In annelids such as the leech, haemoglobin is dissolved in the fluid, not held in cells.
+@Arthropoda|Prawn|M|In the prawn (Palaemon), the {x} are mainly used for:|Which appendages of the prawn (Palaemon) are mainly used for {y}?
+mandibles|crushing food
+second maxillae|driving water over the gills
+chelate legs|catching and holding food
+pleopods|swimming
+uropods|steering and springing backwards
+antennae|feeling the surroundings
+@Arthropoda|Prawn|M|In the prawn (Palaemon), the number of {x} is:|
+pairs of appendages|19
+pairs of walking legs|5
+abdominal segments|6
+pairs of gills|8
+pairs of maxillipeds|3
+#Arthropoda|Prawn|the prawn (Palaemon)
++ Its body is divided into cephalothorax and abdomen
++ Its body cavity is a haemocoel
++ Its excretory organs are the green (antennary) glands
++ Its exoskeleton contains chitin and calcium carbonate
++ Its balancing organs, the statocysts, lie in the antennules
++ Its blood contains haemocyanin
++ Its compound eyes are stalked
++ Its circulatory system is of the open type
+- It excretes through Malpighian tubules ~ Malpighian tubules are found in insects; the prawn uses green glands.
+- It breathes through tracheae ~ The prawn breathes with gills covered by the branchiostegite.
+- Its statocysts lie in the uropods ~ In Palaemon the statocysts lie at the base of the antennules.
+- Its blood is red due to haemoglobin ~ Prawn blood contains haemocyanin, a copper pigment.
+- It has three pairs of walking legs ~ It has five pairs; three pairs is an insect character.
+- Its heart is ventral ~ The heart is dorsal and lies in a pericardial sinus.
+=Arthropoda|Prawn|M|The respiratory pigment haemocyanin, found in the prawn, contains:|Copper|Iron|Magnesium|Zinc|Haemocyanin is a copper-containing pigment that turns bluish when it carries oxygen.
+=Arthropoda|Prawn|E|The hard cover that protects the gills of the prawn is the:|Branchiostegite|Operculum|Pellicle|Rostrum|The sides of the carapace, called branchiostegites, cover the gill chambers.
+=Arthropoda|Prawn|H|The kind of vision formed by the compound eyes of a prawn is called:|Mosaic vision|Binocular vision|Telescopic vision|Stereoscopic vision|Each ommatidium forms its own part of the picture, giving a mosaic image.
+@Mollusca|Pila|M|In Pila, the main function of the {x} is:|Which structure of Pila is concerned with {y}?
+radula|rasping food
+ctenidium|breathing in water
+pulmonary sac|breathing in air
+osphradium|testing the quality of water
+operculum|closing the mouth of the shell
+mantle|secreting the shell
+foot|creeping
+statocyst|balance
+@Mollusca|Pila|M|{x} belongs to the molluscan class:|Which of the following belongs to the class {y}?
+Pila|Gastropoda
+Unio|Bivalvia
+Octopus|Cephalopoda
+Dentalium|Scaphopoda
+Chiton|Polyplacophora
+Neopilina|Monoplacophora
+#Mollusca|Pila|Pila globosa
++ It is commonly called the apple snail
++ It can breathe both in water and in air
++ Its visceral mass is coiled and asymmetrical
++ Its sexes are separate
++ Its shell is a single coiled piece
++ Its blood contains haemocyanin
++ Its nervous system is twisted because of torsion
+- It has a shell of two valves ~ Pila is a gastropod with a single coiled shell.
+- It is hermaphrodite ~ The sexes of Pila are separate.
+- It breathes only through gills ~ Pila has a ctenidium for water and a pulmonary sac for air.
+- Its radula is a breathing organ ~ The radula is a toothed ribbon for rasping food.
+- It belongs to the class Cephalopoda ~ Pila belongs to the class Gastropoda.
+- Its operculum is used to grind food ~ The operculum closes the shell mouth.
+=Mollusca|Pila|M|Torsion in Pila means:|Turning of the visceral mass through 180 degrees|Coiling of the shell only|Folding of the foot|Loss of the mantle|During development the visceral mass turns through about 180 degrees on the foot.
+=Mollusca|Pila|H|The innermost shining layer of a molluscan shell is the:|Nacreous layer|Periostracum|Prismatic layer|Operculum|The nacreous layer, or mother of pearl, lies next to the mantle.
+@Echinodermata|Starfish|M|In the starfish, the main function of the {x} is:|Which structure of the starfish is concerned with {y}?
+madreporite|letting water into the water vascular system
+tube feet|locomotion
+pedicellariae|keeping the body surface clean
+ampullae|pushing fluid into the tube feet
+dermal papulae|respiration
+pyloric caeca|making digestive enzymes
+@Echinodermata|Starfish|M|The larva found in the development of the {x} is:|The {y} larva is found in the development of the:
+starfish|bipinnaria
+sea urchin|echinopluteus
+brittle star|ophiopluteus
+sea cucumber|auricularia
+sea lily|doliolaria
+#Echinodermata|Starfish|the starfish (Asterias)
++ It lives only in the sea
++ Its adult is radially symmetrical but its larva is bilateral
++ It is a deuterostome
++ Its mouth is on the oral (lower) surface
++ Its madreporite is on the aboral surface
++ It can regrow a lost arm
++ It has no special excretory organs
++ It can push its stomach out to feed
+- It is found in fresh water lakes ~ Echinoderms are exclusively marine.
+- Its larva is radially symmetrical ~ The larva is bilateral; the adult is radial.
+- It is a protostome ~ Echinoderms, like chordates, are deuterostomes.
+- It has a well developed brain ~ It has a nerve ring and radial nerves but no brain.
+- Its madreporite is on the oral surface ~ The madreporite lies on the aboral surface.
+- It excretes through nephridia ~ Starfish have no excretory organs; papulae and tube feet help.
+=Echinodermata|Starfish|M|The water vascular system of the starfish is derived from the:|Coelom|Blastocoel|Archenteron wall only|Ectoderm|It develops from a part of the coelom, which is why its canals are ciliated.
+=Echinodermata|Starfish|M|Water passes in the water vascular system of a starfish in the order:|Madreporite - stone canal - ring canal - radial canal - tube feet|Madreporite - ring canal - stone canal - radial canal - tube feet|Stone canal - madreporite - radial canal - ring canal - tube feet|Radial canal - madreporite - stone canal - ring canal - tube feet|Sea water enters the madreporite and passes down the stone canal to the ring canal.
+@Chordata|Protochordates and cyclostomes|E|{x} is commonly known as the:|Which animal is commonly known as the {y}?
+Branchiostoma|lancelet
+Balanoglossus|acorn worm
+Herdmania|sea squirt
+Petromyzon|lamprey
+Myxine|hagfish
+@Chordata|Fishes|E|{x} is commonly known as the:|Which fish is commonly known as the {y}?
+Scoliodon|dogfish
+Torpedo|electric ray
+Pristis|sawfish
+Hippocampus|sea horse
+Exocoetus|flying fish
+Chimaera|rat fish
+@Chordata|Protochordates and cyclostomes|M|{x} belongs to:|Which of the following belongs to {y}?
+Herdmania|Urochordata
+Branchiostoma|Cephalochordata
+Balanoglossus|Hemichordata
+Petromyzon|Cyclostomata
+Scoliodon|Chondrichthyes
+Labeo|Osteichthyes
+Salamandra|Amphibia
+Chelone|Reptilia
+@Chordata|Amphibia and Reptilia|M|The reptilian order to which the {x} belongs is:|Which of the following belongs to the order {y}?
+turtle|Chelonia
+snake|Squamata
+crocodile|Crocodilia
+Sphenodon|Rhynchocephalia
+@Chordata|Aves and Mammalia|M|The {x} belongs to the mammalian order:|Which mammal belongs to the order {y}?
+bat|Chiroptera
+whale|Cetacea
+elephant|Proboscidea
+rat|Rodentia
+cow|Artiodactyla
+horse|Perissodactyla
+rabbit|Lagomorpha
+platypus|Monotremata
+kangaroo|Marsupialia
+tiger|Carnivora
+@Chordata|Aves and Mammalia|M|In birds, {x} are the:|In birds, the {y} are called:
+remiges|flight feathers of the wing
+rectrices|large feathers of the tail
+contour feathers|feathers that cover the body and give it shape
+filoplumes|hair-like feathers
+down feathers|soft feathers that keep young birds warm
+@Chordata|Fishes|M|{x} scales are typical of:|Which type of scale is typical of {y}?
+Placoid|sharks and rays
+Cycloid|carps such as Labeo
+Ctenoid|perches
+Ganoid|sturgeons and gars
+@Chordata|Fishes|M|{x} is naturally found in:|Which living fossil fish is naturally found in {y}?
+Protopterus|Africa
+Lepidosiren|South America
+Neoceratodus|Australia
+Latimeria|the Indian Ocean
+@Chordata|Protochordates and cyclostomes|M|The larva of {x} is called the:|The {y} is the larva of:
+Balanoglossus|tornaria
+Petromyzon|ammocoete
+Herdmania|ascidian tadpole
+Ambystoma|axolotl
+eel|leptocephalus
+@Chordata|Amphibia and Reptilia|H|{x} is regarded as a connecting link between:|Which animal is regarded as a connecting link between {y}?
+Archaeopteryx|reptiles and birds
+Seymouria|amphibians and reptiles
+Ichthyostega|fishes and amphibians
+Platypus|reptiles and mammals
+Balanoglossus|non-chordates and chordates
+@Chordata|Aves and Mammalia|H|The typical vertebra (centrum) of {x} is:|A typical {y} vertebra is found in:
+birds|heterocoelous
+frogs|procoelous
+most fishes|amphicoelous
+mammals|amphiplatyan
+#Chordata|Protochordates and cyclostomes|chordates
++ All chordates have a notochord at some stage of life
++ Their nerve cord is dorsal and hollow
++ They have pharyngeal gill slits at some stage of life
++ They have a post-anal tail at some stage of life
++ Their heart is ventral
++ They are deuterostomes
+- Their nerve cord is ventral and solid ~ A ventral solid nerve cord is a non-chordate character; in chordates it is dorsal and hollow.
+- All chordates have a vertebral column ~ Protochordates have no vertebral column.
+- Their heart is dorsal ~ The heart of chordates is ventral.
+- Their notochord lies below the gut ~ The notochord lies above the gut and below the nerve cord.
+#Chordata|Protochordates and cyclostomes|protochordates and cyclostomes
++ In Urochordata the notochord is present only in the larval tail
++ In Cephalochordata the notochord extends up to the head
++ Cyclostomes have a round mouth without jaws
++ Cyclostomes have no paired fins
++ Herdmania shows retrogressive metamorphosis
++ Branchiostoma has no heart
+- Adult Herdmania has a well developed notochord ~ The notochord is lost with the larval tail.
+- Cyclostomes have two jaws ~ Cyclostomes are jawless vertebrates (Agnatha).
+- Petromyzon has paired fins ~ Lampreys have only median fins.
+- Branchiostoma has a three-chambered heart ~ Branchiostoma has no heart; its vessels contract.
+- Cyclostomes are covered with placoid scales ~ The skin of cyclostomes is smooth and scaleless.
+#Chordata|Fishes|fishes
++ Cartilaginous fishes have no swim bladder
++ Male sharks have claspers
++ The heart of a fish has two chambers
++ Bony fishes have gills covered by an operculum
++ The tail fin of sharks is heterocercal
++ The lateral line detects vibrations in water
++ Fishes have ten pairs of cranial nerves
+- Sharks have an operculum over the gills ~ Gill slits of sharks open separately; the operculum is found in bony fishes.
+- Bony fishes have placoid scales ~ Placoid scales are found in cartilaginous fishes.
+- The heart of a fish has three chambers ~ It has one auricle and one ventricle.
+- The mouth of a shark is terminal ~ The mouth of a shark is ventral.
+- Fishes are homeothermic ~ Fishes are cold-blooded (poikilothermic).
+#Chordata|Amphibia and Reptilia|amphibians
++ Their heart has three chambers
++ Their skull has two occipital condyles
++ They have ten pairs of cranial nerves
++ Their skin is moist and glandular
++ Frogs can breathe through the skin
++ Limbless amphibians belong to the order Apoda
+- Their skin is covered with horny scales ~ Horny scales are found in reptiles; amphibian skin is moist and glandular.
+- Their skull has one occipital condyle ~ Amphibians are dicondylic; reptiles and birds have one condyle.
+- Their eggs have a hard shell ~ Amphibian eggs are covered by jelly and laid in water.
+- They have twelve pairs of cranial nerves ~ Amphibians have ten pairs.
+#Chordata|Amphibia and Reptilia|reptiles
++ Their skin is dry and covered with horny scales
++ They have one occipital condyle
++ They have twelve pairs of cranial nerves
++ Crocodiles have a four-chambered heart
++ They lay shelled eggs on land
++ Krait and cobra venom acts mainly on the nerves
++ Viper venom acts mainly on the blood and vessels
+- All reptiles have a four-chambered heart ~ Only crocodiles do; other reptiles have an incompletely divided ventricle.
+- Their skin is moist and used for breathing ~ That is an amphibian character.
+- Poisonous sea snakes have a rounded tail ~ Sea snakes have a flat, oar-like tail.
+- Reptiles are homeothermic ~ Reptiles are cold-blooded.
+#Chordata|Aves and Mammalia|birds
++ Their forelimbs are modified into wings
++ Their long bones are hollow and pneumatic
++ They have a single functional left ovary in most species
++ Their voice box is the syrinx
++ Their right aortic arch persists in the adult
++ They have no urinary bladder
++ They excrete mainly uric acid
+- Their left aortic arch persists in the adult ~ Birds keep the right arch; mammals keep the left arch.
+- Their red blood cells have no nucleus ~ Bird red cells are oval and nucleated.
+- They have a well developed urinary bladder ~ Birds have none, which reduces weight.
+- Their skull has two occipital condyles ~ Birds have one occipital condyle.
+#Chordata|Aves and Mammalia|mammals
++ They have mammary glands
++ Their left aortic arch persists in the adult
++ Their mature red blood cells have no nucleus
++ They have a muscular diaphragm
++ They have seven cervical vertebrae in most species
++ Their skull has two occipital condyles
++ Monotremes lay eggs
+- All mammals give birth to young ones ~ Monotremes such as the platypus lay eggs.
+- Their right aortic arch persists in the adult ~ That is true of birds; mammals keep the left arch.
+- Their lower jaw has several bones on each side ~ Each half of the lower jaw is a single bone, the dentary.
+- Their skull has one occipital condyle ~ Mammals are dicondylic.
+=Chordata|Aves and Mammalia|M|A character found in both birds and mammals is:|Four-chambered heart|Pneumatic bones|Diaphragm|Feathers|Both have two auricles and two ventricles, so oxygenated and deoxygenated blood do not mix.
+=Chordata|Amphibia and Reptilia|M|Which snake is non-poisonous?|Python|Krait|Cobra|Russell's viper|The python kills its prey by squeezing; the other three are poisonous.
+=Chordata|Fishes|H|The type of tail fin found in most bony fishes is:|Homocercal|Heterocercal|Diphycercal|Hypocercal|In homocercal tails the two lobes look equal from outside; sharks have heterocercal tails.

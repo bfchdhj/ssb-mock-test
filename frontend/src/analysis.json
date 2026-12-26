@@ -1,0 +1,4824 @@
+{
+"papers": [
+{
+"id": "S",
+"year": 2016,
+"name": "Lecturer 2016",
+"post": "Lecturers, Non-Govt. Aided Colleges",
+"questions": 100,
+"marks": 100,
+"each": 1,
+"wrong": 0.25,
+"key": "Worked out, not official"
+},
+{
+"id": "E",
+"year": 2018,
+"name": "Lecturer 2018",
+"post": "Lecturers, Non-Govt. Aided Colleges",
+"questions": 165,
+"marks": 165,
+"each": 1,
+"wrong": 0.25,
+"key": "Worked out, not official"
+},
+{
+"id": "L",
+"year": 2021,
+"name": "Lecturer 2021",
+"post": "Lecturers, Non-Govt. Aided Colleges",
+"questions": 100,
+"marks": 150,
+"each": 1.5,
+"wrong": 0.5,
+"key": "Worked out, not official"
+},
+{
+"id": "P",
+"year": 2023,
+"name": "PGT 2023",
+"post": "Post Graduate Teachers, Higher Secondary Schools",
+"questions": 100,
+"marks": 150,
+"each": 1.5,
+"wrong": 0.5,
+"key": "Official"
+},
+{
+"id": "A",
+"year": 2024,
+"name": "Lab Assistant 2024",
+"post": "Lab. Asst.-cum-Storekeeper (your exam)",
+"questions": 100,
+"marks": 150,
+"each": 1.5,
+"wrong": 0.5,
+"key": "Provisional key of the Board"
+}
+],
+"topics": [
+{
+"chapter": "Cytology",
+"name": "Cell organelles and membrane",
+"named": true,
+"by": {
+"S": 6,
+"E": 7,
+"L": 3,
+"P": 3,
+"A": 3
+},
+"total": 22,
+"papers": 5,
+"marks": 26.5,
+"list": [
+{
+"p": "A",
+"n": 18,
+"q": "Which part of mitochondria is responsible for the degradation of many enzymes?",
+"a": "Outer membrane"
+},
+{
+"p": "A",
+"n": 19,
+"q": "Human mitochondrial DNA encode for how many polypeptides?",
+"a": "13"
+},
+{
+"p": "A",
+"n": 20,
+"q": "Which type of glycosylation takes place in the Golgi complex?",
+"a": "O-linked glycosylation"
+},
+{
+"p": "P",
+"n": 51,
+"q": "Cytoskeleton that bears compression as well as tension is known as:",
+"a": "microtubule"
+},
+{
+"p": "P",
+"n": 54,
+"q": "Symporters are cotransporters that transport across cell membrane. Select the correct answer for the symporter transport across the cell membrane.",
+"a": "Glucose against its concentration gradient"
+},
+{
+"p": "P",
+"n": 71,
+"q": "What is the effect of 2,4-Dinitrophenol on mitochondria?",
+"a": "It blocks ATP synthesis without inhibiting electron transport by dissipating the proton gradient"
+},
+{
+"p": "L",
+"n": 21,
+"q": "Which junction tethers cytoskeletal filaments inside the cell?",
+"a": "Anchoring junctions"
+},
+{
+"p": "L",
+"n": 22,
+"q": "Among the following cell structure - function pairs, identify the correctly paired one:",
+"a": "Cytoskeleton - cell migration"
+},
+{
+"p": "L",
+"n": 23,
+"q": "The organelles that function to get rid the cell of toxic substances such as hydrogen peroxide or other metabolites are known as:",
+"a": "Peroxisomes"
+},
+{
+"p": "E",
+"n": 42,
+"q": "A feature common to all transmembrane proteins is:",
+"a": "An alpha helical region of about 20 to 25 hydrophobic amino acids"
+},
+{
+"p": "E",
+"n": 43,
+"q": "A protein that has not been synthesized by membrane free ribosomes in cytosol: P = Most likely synthesized in smooth endoplasmic reticulum; Q = Most likely synthesized by ribosomes attached with rough endoplasmic reticulum; R = Enters through the trans face of endoplasmic reticulum; S = Enters into the Golgi complex from cis face",
+"a": "Q and S"
+},
+{
+"p": "E",
+"n": 61,
+"q": "Which of the following correctly lists the order in which cellular components will be found in the pellet when homogenized cells are treated with increasingly rapid spins in a centrifuge?",
+"a": "Nucleus, mitochondria, ribosomes"
+},
+{
+"p": "E",
+"n": 62,
+"q": "The liver is involved in detoxification of many poisons and drugs. Which of the following structures is primarily involved in this process and therefore abundant in liver cells?",
+"a": "Smooth ER"
+},
+{
+"p": "E",
+"n": 63,
+"q": "Which of the following contains enzymes that transfer hydrogen from various substrates to oxygen?",
+"a": "Peroxisome"
+},
+{
+"p": "E",
+"n": 64,
+"q": "Which of the following contain the 9 + 2 arrangement of microtubules?",
+"a": "Cilia and Flagella only"
+},
+{
+"p": "E",
+"n": 65,
+"q": "Which of the following factors would tend to increase membrane fluidity?",
+"a": "A greater proportion of unsaturated phospholipids"
+},
+{
+"p": "S",
+"n": 1,
+"q": "Spectrin of erythrocytes and cytochrome-c of mitochondria are examples of:",
+"a": "Extrinsic protein"
+},
+{
+"p": "S",
+"n": 2,
+"q": "Intermediate filaments are made up of:",
+"a": "Non-contractile proteins"
+},
+{
+"p": "S",
+"n": 3,
+"q": "Among the following which is not present in smaller subunit of ribosome?",
+"a": "Peptidyl transferase"
+},
+{
+"p": "S",
+"n": 26,
+"q": "The structure formed where two adjacent membranes are thickened with disc shaped adhesive material in between and tonofibrils radiating out from adhesive region is:",
+"a": "Desmosomes"
+},
+{
+"p": "S",
+"n": 46,
+"q": "When isolated liver cells are combined with nonpolar toxins, initial processing in the ______ increases the solubility of these compounds as an initial step in their excretion.",
+"a": "Smooth ER"
+},
+{
+"p": "S",
+"n": 72,
+"q": "The reason urine does not seep out of the bladder is due to the role of:",
+"a": "Tight junctions"
+}
+],
+"score": 31.0,
+"priority": "HIGH",
+"expected": 4.4,
+"importance": "Very high"
+},
+{
+"chapter": "Biochemistry and Molecular Biology",
+"name": "Proteins and amino acids",
+"named": true,
+"by": {
+"S": 4,
+"E": 8,
+"L": 3,
+"P": 1,
+"A": 4
+},
+"total": 20,
+"papers": 5,
+"marks": 24.0,
+"list": [
+{
+"p": "A",
+"n": 32,
+"q": "For a protein with 100 amino acids, how many possible sequences are there?",
+"a": "20^100"
+},
+{
+"p": "A",
+"n": 33,
+"q": "Amino acids with hydroxyl groups are:",
+"a": "Serine and Threonine"
+},
+{
+"p": "A",
+"n": 41,
+"q": "The Keratin of hair and other exoskeletons show the following structure:",
+"a": "alpha-helix"
+},
+{
+"p": "A",
+"n": 74,
+"q": "Find out the incorrect statement from the following:",
+"a": "Insulin is a heteropolymer"
+},
+{
+"p": "P",
+"n": 75,
+"q": "Which of the following heat shock proteins prevent the misfolding of protein and maintain polypeptide chain in the unfolded state?",
+"a": "Hsp 70"
+},
+{
+"p": "L",
+"n": 46,
+"q": "Which one of the following amino acid change (mutation) would most adversely affect the structure of an alpha-helix?",
+"a": "A methionine residue changed to a proline residue"
+},
+{
+"p": "L",
+"n": 47,
+"q": "Which of the following is an example of storage protein?",
+"a": "Myoglobin"
+},
+{
+"p": "L",
+"n": 48,
+"q": "Which of the following pair of amino acids are both glucogenic and ketogenic in nature?",
+"a": "Tyrosine and Tryptophan"
+},
+{
+"p": "E",
+"n": 59,
+"q": "What is the chemical mechanism by which cells make polymers from monomers?",
+"a": "Dehydration reactions"
+},
+{
+"p": "E",
+"n": 68,
+"q": "In proteins, N-linked oligosaccharides are attached to:",
+"a": "Asparagine"
+},
+{
+"p": "E",
+"n": 85,
+"q": "Which of the following is NOT INVOLVED in the quaternary association of haemoglobin molecules?",
+"a": "Disulphide bond"
+},
+{
+"p": "E",
+"n": 89,
+"q": "Which of the following amino acid side chain is most frequently used for binding metal ion by protein molecules?",
+"a": "Aspartic Acid"
+},
+{
+"p": "E",
+"n": 94,
+"q": "The set of amino acid residues that can be phosphorylated in proteins is:",
+"a": "Histidine, serine, threonine"
+},
+{
+"p": "E",
+"n": 140,
+"q": "An alpha-helical conformation of a globular protein in solution is best determined by which of the following?",
+"a": "Circular dichroism"
+},
+{
+"p": "E",
+"n": 141,
+"q": "The tertiary structure of protein is detected by:",
+"a": "X-ray diffraction/crystallography"
+},
+{
+"p": "E",
+"n": 156,
+"q": "N-terminal amino acids are usually determined by Sanger's method using:",
+"a": "2,4 dinitrobenzene"
+},
+{
+"p": "S",
+"n": 7,
+"q": "Molecular chaperones:",
+"a": "Help new proteins fold correctly and repair incorrectly folded proteins"
+},
+{
+"p": "S",
+"n": 17,
+"q": "A protein having both structural and enzymatic traits is:",
+"a": "Myosin"
+},
+{
+"p": "S",
+"n": 41,
+"q": "Protein folding is mainly driven by all of the following except:",
+"a": "Covalent bonds"
+},
+{
+"p": "S",
+"n": 82,
+"q": "4-Hydroxylation of specific prolyl residues during collagen synthesis requires all of the following except:",
+"a": "Succinate"
+}
+],
+"score": 30.0,
+"priority": "HIGH",
+"expected": 4.6,
+"importance": "Very high"
+},
+{
+"chapter": "Immunology",
+"name": "Antibodies",
+"named": true,
+"by": {
+"S": 0,
+"E": 2,
+"L": 3,
+"P": 2,
+"A": 5
+},
+"total": 12,
+"papers": 4,
+"marks": 17.0,
+"list": [
+{
+"p": "A",
+"n": 49,
+"q": "Who discovered the structure of immunoglobulin by treating it with beta-mercaptoethanol?",
+"a": "Edelman"
+},
+{
+"p": "A",
+"n": 50,
+"q": "Name the class of immunoglobulin which takes part in hypersensitivity reaction:",
+"a": "Ig E"
+},
+{
+"p": "A",
+"n": 54,
+"q": "Hypervariable immunoglobin domains that confine specific antibody binding is known as:",
+"a": "CDR"
+},
+{
+"p": "A",
+"n": 55,
+"q": "What is the clinical application of monoclonal antibodies?",
+"a": "Purification of drugs"
+},
+{
+"p": "A",
+"n": 56,
+"q": "The most effective and efficient immunoglobin is:",
+"a": "Ig M"
+},
+{
+"p": "P",
+"n": 81,
+"q": "Which of the following antibodies can provide naturally acquired passive immunity for the new born baby?",
+"a": "IgG"
+},
+{
+"p": "P",
+"n": 89,
+"q": "Each individual antigenic determinant of the variable region of antibody is referred to as:",
+"a": "Idiotope"
+},
+{
+"p": "L",
+"n": 55,
+"q": "Which one of the following human serum immunoglobulins takes part in classical complement fixation pathway?",
+"a": "IgG"
+},
+{
+"p": "L",
+"n": 56,
+"q": "Which of the following class of immunoglobulin is pentameric in structure?",
+"a": "IgM"
+},
+{
+"p": "L",
+"n": 58,
+"q": "Which one of the following is responsible for imparting diversity of antibodies?",
+"a": "CDR"
+},
+{
+"p": "E",
+"n": 78,
+"q": "Each individual antigenic determinant of the variable region of the antibody is referred to as:",
+"a": "Idiotope"
+},
+{
+"p": "E",
+"n": 86,
+"q": "The immunoglobulin that can be transported across the placenta to confer immunity to the foetus in mammals is:",
+"a": "IgG"
+}
+],
+"score": 24.5,
+"priority": "HIGH",
+"expected": 4.0,
+"importance": "Very high"
+},
+{
+"chapter": "Biochemistry and Molecular Biology",
+"name": "Enzymes and coenzymes",
+"named": true,
+"by": {
+"S": 1,
+"E": 1,
+"L": 0,
+"P": 2,
+"A": 6
+},
+"total": 10,
+"papers": 4,
+"marks": 14.0,
+"list": [
+{
+"p": "A",
+"n": 37,
+"q": "The first enzyme extracted from yeast cells in 1897 by Buchner is:",
+"a": "Zymase"
+},
+{
+"p": "A",
+"n": 38,
+"q": "Succinate thiokinase is example of which class of enzyme?",
+"a": "Ligases"
+},
+{
+"p": "A",
+"n": 39,
+"q": "A person eating high carbohydrate diet than one consuming fat and protein, requires more:",
+"a": "Thiamine"
+},
+{
+"p": "A",
+"n": 68,
+"q": "The enzyme which operates through a particular type of ping-pong mechanism called covalent hydrolysis:",
+"a": "Chymotrypsin"
+},
+{
+"p": "A",
+"n": 90,
+"q": "Fritz Lipmann shared the 1953 Nobel Prize for his discovery of:",
+"a": "Coenzyme A"
+},
+{
+"p": "A",
+"n": 94,
+"q": "The enzyme inhibition in which Km increase and Vmax remains constant is",
+"a": "Competitive"
+},
+{
+"p": "P",
+"n": 74,
+"q": "What is the effect of sudden increase in the levels of ATP and Citrate on an erythrocyte undergoing glycolysis?",
+"a": "It inhibits glycolysis"
+},
+{
+"p": "P",
+"n": 79,
+"q": "The kinetic pattern of an enzyme, in the presence of increasing concentration of an inhibitor shows no change in Km but declined Vmax value. Identify the nature of the inhibitor used:",
+"a": "Non-competitive"
+},
+{
+"p": "E",
+"n": 91,
+"q": "Number of nucleotide present in FMN is:",
+"a": "One"
+},
+{
+"p": "S",
+"n": 83,
+"q": "In all enzymes the active site:",
+"a": "Contains the amino acid side chains involved in catalyzing the reaction"
+}
+],
+"score": 23.0,
+"priority": "HIGH",
+"expected": 4.1,
+"importance": "Very high"
+},
+{
+"chapter": "Biochemistry and Molecular Biology",
+"name": "Carbohydrates",
+"named": true,
+"by": {
+"S": 1,
+"E": 2,
+"L": 3,
+"P": 0,
+"A": 5
+},
+"total": 11,
+"papers": 4,
+"marks": 15.0,
+"list": [
+{
+"p": "A",
+"n": 34,
+"q": "Find out the incorrect statement regarding the structural components of starch:",
+"a": "Amylose and amylopectin contains both alpha-1,4-glycosidic and alpha-1,6-glycosidic linkage"
+},
+{
+"p": "A",
+"n": 35,
+"q": "The only carbohydrate which does not have any chiral carbon atom is:",
+"a": "Dihydroxyacetone"
+},
+{
+"p": "A",
+"n": 71,
+"q": "What gives reddish brown colour with iodine?",
+"a": "Glycogen"
+},
+{
+"p": "A",
+"n": 88,
+"q": "Which of the following is called an invert sugar?",
+"a": "Sucrose"
+},
+{
+"p": "A",
+"n": 100,
+"q": "Insect exoskeletons are made of a carbohydrate known as:",
+"a": "Chitin"
+},
+{
+"p": "L",
+"n": 49,
+"q": "Which one of the following mucopolysaccharides does not contain glucuronic acid?",
+"a": "Keratan sulfate"
+},
+{
+"p": "L",
+"n": 50,
+"q": "The first step in glycogen breakdown releases glucose units as:",
+"a": "Glucose-1-phosphate"
+},
+{
+"p": "L",
+"n": 51,
+"q": "The energy-rich fuel molecules produced in the citric acid cycle are:",
+"a": "1 GTP, 3 NADH and 1 FADH2"
+},
+{
+"p": "E",
+"n": 60,
+"q": "Which of the following is true of cellulose?",
+"a": "It is a major structural component of plant cell walls"
+},
+{
+"p": "E",
+"n": 88,
+"q": "Which test is commonly used to identify a reducing sugar?",
+"a": "Benedict's test"
+},
+{
+"p": "S",
+"n": 71,
+"q": "Which is the correct order from least to most complex?",
+"a": "Glucuronate, hyaluronate, GAG chains, proteoglycans"
+}
+],
+"score": 22.5,
+"priority": "HIGH",
+"expected": 3.8,
+"importance": "Very high"
+},
+{
+"chapter": "Cytology",
+"name": "Mitosis, meiosis and cell cycle",
+"named": true,
+"by": {
+"S": 3,
+"E": 4,
+"L": 3,
+"P": 2,
+"A": 2
+},
+"total": 14,
+"papers": 5,
+"marks": 17.5,
+"list": [
+{
+"p": "A",
+"n": 17,
+"q": "The word meiosis had been coined by:",
+"a": "Farmer and Moore"
+},
+{
+"p": "A",
+"n": 22,
+"q": "Progression across G1 / S boundary followed by entry into S-phase is promoted by the activation of which one of the following protein complexes:",
+"a": "Cdk2 / Cyclin E"
+},
+{
+"p": "P",
+"n": 52,
+"q": "Which of the following is the most likely explanation for a high percentage of crossing over between two genes?",
+"a": "Genes are located far apart from each other on the same chromosome"
+},
+{
+"p": "P",
+"n": 60,
+"q": "In which phase of cell cycle DNA becomes 2C from 4C?",
+"a": "Anaphase"
+},
+{
+"p": "L",
+"n": 24,
+"q": "Mitotic cyclin - CDK activity peaks in M phase. This is because:",
+"a": "The kinase subunit is activated by dephosphorylation only in M phase"
+},
+{
+"p": "L",
+"n": 25,
+"q": "Which one of the following statements about meiosis is not true?",
+"a": "Kinetochores of sister chromatids attach to the opposite poles in meiosis - I"
+},
+{
+"p": "L",
+"n": 26,
+"q": "In male Drosophila melanogaster, homologous chromosomes pair and segregate during meiosis but crossing over does not occur. At which stage of meiosis does segregation of two alleles of a gene take place in these flies?",
+"a": "Anaphase - I"
+},
+{
+"p": "E",
+"n": 44,
+"q": "The p21 protein: P = Is a cyclin dependent kinase inhibitor (CKI); Q = Regulates cell cycle progression at G1; R = Synthesis is controlled by p53 protein; S = Is a cyclin dependent kinase",
+"a": "P, Q and R"
+},
+{
+"p": "E",
+"n": 45,
+"q": "Most human cells are diploid with total DNA content of 2C. The DNA content increases to 4C before the onset of mitosis. At anaphase, the DNA content of each cluster will be:",
+"a": "2C"
+},
+{
+"p": "E",
+"n": 46,
+"q": "Cell cycle is controlled by: P = Change in the concentration of CDKs; Q = Change in the concentration of cyclins; R = Change in the concentration of cyclins and CDKs; S = Change in activity of CDKs",
+"a": "Q and S"
+},
+{
+"p": "E",
+"n": 66,
+"q": "Chromatids are separated from each other:",
+"a": "The statement is true for mitosis and meiosis II"
+},
+{
+"p": "S",
+"n": 12,
+"q": "Holliday junction is observed during:",
+"a": "Recombination"
+},
+{
+"p": "S",
+"n": 48,
+"q": "Progression through the eukaryotic cell cycle is regulated by:",
+"a": "Cyclin-dependent kinases"
+},
+{
+"p": "S",
+"n": 66,
+"q": "During crossing over, exchange of genetic material takes place between:",
+"a": "The non-sister chromatids of the paired chromosomes"
+}
+],
+"score": 20.5,
+"priority": "HIGH",
+"expected": 2.8,
+"importance": "High"
+},
+{
+"chapter": "Embryology",
+"name": "Sperm, egg and fertilization",
+"named": true,
+"by": {
+"S": 0,
+"E": 4,
+"L": 2,
+"P": 1,
+"A": 4
+},
+"total": 11,
+"papers": 4,
+"marks": 14.5,
+"list": [
+{
+"p": "A",
+"n": 42,
+"q": "Nebenkern represents:",
+"a": "Mitochondrial spiral of sperm"
+},
+{
+"p": "A",
+"n": 44,
+"q": "The membrane surrounding the secondary mammalian oocyte is:",
+"a": "Zona pellucida"
+},
+{
+"p": "A",
+"n": 45,
+"q": "Which of the following protein is an amphibian chemoattractant?",
+"a": "Allurin"
+},
+{
+"p": "A",
+"n": 46,
+"q": "Amphibian oocytes remain for years in the diplotene stage of meiotic prophase. Resumption of meiosis is initiated by:",
+"a": "Progesterone"
+},
+{
+"p": "P",
+"n": 56,
+"q": "At which stage of cell division, the mammalian secondary Oocyte gets arrested prior to the entry of sperm?",
+"a": "Metaphase of Meiosis - II"
+},
+{
+"p": "L",
+"n": 71,
+"q": "At which stage of cell division, the mammalian secondary oocyte gets arrested prior to the entry of sperm?",
+"a": "Metaphase of meiosis - II"
+},
+{
+"p": "L",
+"n": 72,
+"q": "Which of the following substance is released by the human sperm to dissolve the egg membrane and aids the penetration of sperm into the layers surrounding the egg, thus allowing fertilization?",
+"a": "Hyaluronidase"
+},
+{
+"p": "E",
+"n": 75,
+"q": "The correct sequence for sperm migration after its production in testes is:",
+"a": "Seminiferous tubule - epididymis - vas deferens - urethra"
+},
+{
+"p": "E",
+"n": 105,
+"q": "The cytoplasm surrounding the mitochondria found in the middle piece of the sperm is called:",
+"a": "Manchette"
+},
+{
+"p": "E",
+"n": 106,
+"q": "Correct sequence of cell stage in spermatogenesis:",
+"a": "Spermatogonia - spermatocytes - spermatids - spermatozoa"
+},
+{
+"p": "E",
+"n": 108,
+"q": "Amphibian oocytes remain for years in the diplotene stage of meiotic prophase. Resumption of meiosis is initiated by:",
+"a": "Progesterone"
+}
+],
+"score": 20.5,
+"priority": "HIGH",
+"expected": 3.4,
+"importance": "High"
+},
+{
+"chapter": "Chordata",
+"name": "Protochordates and the dipleurula larva",
+"named": true,
+"by": {
+"S": 0,
+"E": 1,
+"L": 3,
+"P": 2,
+"A": 4
+},
+"total": 10,
+"papers": 4,
+"marks": 14.5,
+"list": [
+{
+"p": "A",
+"n": 7,
+"q": "A series of sinuses present at the base of proboscis in acorn worms are called:",
+"a": "Glomerulus"
+},
+{
+"p": "A",
+"n": 8,
+"q": "Heart is absent in:",
+"a": "Branchiostoma"
+},
+{
+"p": "A",
+"n": 16,
+"q": "The larva as common ancestral form of echinoderms, hemichordates and chordates is:",
+"a": "Dipleurula"
+},
+{
+"p": "A",
+"n": 99,
+"q": "Sea squirt is the common name of:",
+"a": "Herdmania"
+},
+{
+"p": "P",
+"n": 14,
+"q": "Which of the following larva is a common ancestral form among the echinoderms, hemichordates and chordates?",
+"a": "Dipleurula"
+},
+{
+"p": "P",
+"n": 18,
+"q": "Which of the following organisms possesses 'Wheel organ'?",
+"a": "Branchiostoma"
+},
+{
+"p": "L",
+"n": 8,
+"q": "Animals belonging to the sub-phyla urochordata and cephalochordata are closer to phylum Echinodermata than other invertebrate phyla. Which one of the following reasons can account for this relatedness?",
+"a": "Deuterostomic development"
+},
+{
+"p": "L",
+"n": 17,
+"q": "Which of the following is the common ancestral larval form of echinoderms, hemichordates and chordates?",
+"a": "Dipleurula"
+},
+{
+"p": "L",
+"n": 19,
+"q": "Which of the following is called as \"sea squirt\"?",
+"a": "Herdmania"
+},
+{
+"p": "E",
+"n": 10,
+"q": "Which of the following organisms neither have notochord nor vertebral column in the adult stage?",
+"a": "Herdmania"
+}
+],
+"score": 20.5,
+"priority": "HIGH",
+"expected": 3.2,
+"importance": "High"
+},
+{
+"chapter": "Economic Zoology",
+"name": "Fish and prawn culture",
+"named": true,
+"by": {
+"S": 0,
+"E": 1,
+"L": 1,
+"P": 1,
+"A": 5
+},
+"total": 8,
+"papers": 4,
+"marks": 11.5,
+"list": [
+{
+"p": "A",
+"n": 57,
+"q": "Which of the following is a surface feeder?",
+"a": "Catla Catla"
+},
+{
+"p": "A",
+"n": 58,
+"q": "The salinity tolerance of Macrobrachium rosenbergii is:",
+"a": "0-25 ppt"
+},
+{
+"p": "A",
+"n": 59,
+"q": "Headquarter of the National Fisheries Development Board is located at:",
+"a": "Hyderabad"
+},
+{
+"p": "A",
+"n": 64,
+"q": "Which of the following is cat fish?",
+"a": "Wallago attu"
+},
+{
+"p": "A",
+"n": 65,
+"q": "Which of the following is suitable for fish farming?",
+"a": "Tilapias"
+},
+{
+"p": "P",
+"n": 48,
+"q": "Which of the following is not used for induced breeding in carps?",
+"a": "Methyltestosterone"
+},
+{
+"p": "L",
+"n": 69,
+"q": "Which one of the following is not used for induced breeding in Carps?",
+"a": "Methyltestosterone"
+},
+{
+"p": "E",
+"n": 126,
+"q": "Induced breeding technique is used in:",
+"a": "Culture fishery"
+}
+],
+"score": 19.0,
+"priority": "HIGH",
+"expected": 3.4,
+"importance": "High"
+},
+{
+"chapter": "Biochemistry and Molecular Biology",
+"name": "RNA and protein synthesis",
+"named": true,
+"by": {
+"S": 1,
+"E": 6,
+"L": 2,
+"P": 3,
+"A": 1
+},
+"total": 13,
+"papers": 5,
+"marks": 16.0,
+"list": [
+{
+"p": "A",
+"n": 36,
+"q": "RNA as genetic material was first described by the virologist:",
+"a": "Fraenkel-Conrat"
+},
+{
+"p": "P",
+"n": 72,
+"q": "Which of the following steps is not involved in mRNA processing?",
+"a": "RNA silencing"
+},
+{
+"p": "P",
+"n": 77,
+"q": "Which of the following factors is responsible for final detachment of polypeptide chain from Ribosome during translation termination?",
+"a": "RF3"
+},
+{
+"p": "P",
+"n": 78,
+"q": "In the 'Genetic Code' which of the following is considered to be the 'Wobble base'?",
+"a": "3rd base of the Codon"
+},
+{
+"p": "L",
+"n": 34,
+"q": "Which of the following is not the step involved during mRNA processing?",
+"a": "RNA silencing"
+},
+{
+"p": "L",
+"n": 35,
+"q": "In which of the following cases the first base of anticodon can not pair with two codons coding for same amino acid?",
+"a": "When the first base of anticodon is A"
+},
+{
+"p": "E",
+"n": 36,
+"q": "A particular triplet of bases in the template strand of DNA is 5' AGT 3'. The corresponding codon for the mRNA transcribed is:",
+"a": "3' UCA 5'"
+},
+{
+"p": "E",
+"n": 50,
+"q": "Which of the following events does not occur during pre tRNA processing?",
+"a": "Addition of poly A site"
+},
+{
+"p": "E",
+"n": 51,
+"q": "Approximate molecular weight (KDa) of the product after translation of 390 bases mRNA will be:",
+"a": "14"
+},
+{
+"p": "E",
+"n": 57,
+"q": "A leader sequence in an mRNA of eukaryotes can be found:",
+"a": "Between transcriptional start site and translational start site"
+},
+{
+"p": "E",
+"n": 77,
+"q": "The first amino acid in polypeptide chain is:",
+"a": "Methionine"
+},
+{
+"p": "E",
+"n": 82,
+"q": "Which one of the following reagents can be used to distinguish between single-stranded DNA and single-stranded RNA in solution?",
+"a": "Potassium hydroxide"
+},
+{
+"p": "S",
+"n": 86,
+"q": "The RNA in the cell with the greatest sequence diversity is:",
+"a": "Messenger RNA"
+}
+],
+"score": 17.5,
+"priority": "HIGH",
+"expected": 2.2,
+"importance": "High"
+},
+{
+"chapter": "Physiology",
+"name": "Heart and blood",
+"named": true,
+"by": {
+"S": 7,
+"E": 0,
+"L": 2,
+"P": 1,
+"A": 2
+},
+"total": 12,
+"papers": 4,
+"marks": 14.5,
+"list": [
+{
+"p": "A",
+"n": 75,
+"q": "An irregularity or loss of rhythm of the heart beat is called:",
+"a": "Arrhythmia"
+},
+{
+"p": "A",
+"n": 96,
+"q": "A bean shaped nucleus is characteristic of:",
+"a": "Monocytes"
+},
+{
+"p": "P",
+"n": 61,
+"q": "Which of the following functions as an enzyme as well as a procoagulant in blood coagulation?",
+"a": "Thrombin"
+},
+{
+"p": "L",
+"n": 20,
+"q": "Which one of the following statements about the heart is false?",
+"a": "Blood travels through the bicuspid valve to the left atrium"
+},
+{
+"p": "L",
+"n": 42,
+"q": "During the process of blood coagulation which of the following factors are activated by thrombin?",
+"a": "Factors XI, VIII and V"
+},
+{
+"p": "S",
+"n": 18,
+"q": "Calcium plays an important role in ______.",
+"a": "All of the above"
+},
+{
+"p": "S",
+"n": 85,
+"q": "The liquid part of blood after the fibrinogen is removed is:",
+"a": "Serum"
+},
+{
+"p": "S",
+"n": 87,
+"q": "The heartbeat begins with the depolarization of the:",
+"a": "Sinoatrial node"
+},
+{
+"p": "S",
+"n": 89,
+"q": "Atria contract:",
+"a": "During diastole"
+},
+{
+"p": "S",
+"n": 90,
+"q": "The tissue layer common to all blood vessels is the:",
+"a": "Endothelium"
+},
+{
+"p": "S",
+"n": 94,
+"q": "Which of the following is the most muscular chamber in a bird's heart or a mammal's heart?",
+"a": "The left ventricle"
+},
+{
+"p": "S",
+"n": 98,
+"q": "In which type of heart is there mixing of oxygenated and deoxygenated blood?",
+"a": "Frog"
+}
+],
+"score": 17.5,
+"priority": "HIGH",
+"expected": 2.6,
+"importance": "High"
+},
+{
+"chapter": "Biochemistry and Molecular Biology",
+"name": "DNA structure",
+"named": true,
+"by": {
+"S": 2,
+"E": 2,
+"L": 3,
+"P": 1,
+"A": 2
+},
+"total": 10,
+"papers": 5,
+"marks": 13.0,
+"list": [
+{
+"p": "A",
+"n": 89,
+"q": "Name the type of linkage between nitrogenous base and pentose sugar in a nucleotide:",
+"a": "Glycosidic bond"
+},
+{
+"p": "A",
+"n": 93,
+"q": "Who proved that DNA is the basic genetic material?",
+"a": "Harshey and Chase"
+},
+{
+"p": "P",
+"n": 73,
+"q": "In eukaryotic chromatin organization, which one of the histones seals off the nucleosome at the location at which linker DNA enters and leaves the nucleosome?",
+"a": "H1"
+},
+{
+"p": "L",
+"n": 31,
+"q": "Chirality of DNA is due to:",
+"a": "Deoxyribose"
+},
+{
+"p": "L",
+"n": 32,
+"q": "In eukaryotic chromatin organization, which one of the histones seals off the nucleosome at the location at which linker DNA enters and leaves the nucleosome?",
+"a": "H1"
+},
+{
+"p": "L",
+"n": 52,
+"q": "Which of the following acts as the starting material for purine biosynthesis?",
+"a": "Phosphoribosyl pyrophosphate (PRPP)"
+},
+{
+"p": "E",
+"n": 92,
+"q": "The conformation of nucleotide in DNA is affected by rotation about how many bonds?",
+"a": "7"
+},
+{
+"p": "E",
+"n": 96,
+"q": "The carbon and nitrogen atoms in the pyrimidine ring system are derived from:",
+"a": "Aspartate and carbamoyl phosphate"
+},
+{
+"p": "S",
+"n": 27,
+"q": "Chargaff found that for DNA:",
+"a": "The ratio of A to T is close to 1 : 1 and the ratio of G to C is close to 1 : 1"
+},
+{
+"p": "S",
+"n": 93,
+"q": "If total concentration of A + T is 56%, what will be the concentration (%) of cytosine in genome?",
+"a": "22"
+}
+],
+"score": 16.0,
+"priority": "HIGH",
+"expected": 2.3,
+"importance": "High"
+},
+{
+"chapter": "Physiology",
+"name": "Respiration and gas transport",
+"named": true,
+"by": {
+"S": 0,
+"E": 4,
+"L": 1,
+"P": 1,
+"A": 3
+},
+"total": 9,
+"papers": 4,
+"marks": 11.5,
+"list": [
+{
+"p": "A",
+"n": 69,
+"q": "Vital Capacity (VC) of human lungs is:",
+"a": "IC + ERV"
+},
+{
+"p": "A",
+"n": 78,
+"q": "Which muscles are active during inhalation and serve to move the ribs forwards and outwards, so enlarging the thorax?",
+"a": "External intercostal"
+},
+{
+"p": "A",
+"n": 79,
+"q": "Oxygen dissociation curve shifts to right by all of the following except:",
+"a": "Increase in pH of blood"
+},
+{
+"p": "P",
+"n": 62,
+"q": "Which one of the following does not decrease the affinity between the oxygen and hemoglobin?",
+"a": "Rise in Blood pH"
+},
+{
+"p": "L",
+"n": 41,
+"q": "During the transport of carbon dioxide in the blood, bicarbonate (HCO3-) diffuses from erythrocytes to plasma and in turn affects the ionic equilibrium momentarily. In order to keep the ionic balance, an equal number of chloride ions pass into the erythrocytes from plasma. This process is known as:",
+"a": "Hamburger phenomenon"
+},
+{
+"p": "E",
+"n": 29,
+"q": "A person with a tidal volume of 450 mL, a vital capacity of 4,000 mL and a residual volume of 1,000 mL would have a potential total lung capacity of:",
+"a": "5,000 mL"
+},
+{
+"p": "E",
+"n": 72,
+"q": "Compared with systemic arterial blood, pulmonary arterial blood has a higher:",
+"a": "Bicarbonate ion concentration"
+},
+{
+"p": "E",
+"n": 73,
+"q": "Which moiety of haemoglobin molecule binds 2,3-BPG at pH 7.00?",
+"a": "Amino terminal"
+},
+{
+"p": "E",
+"n": 74,
+"q": "Most of the CO2 that is transported in blood:",
+"a": "Is in bicarbonate ion"
+}
+],
+"score": 16.0,
+"priority": "HIGH",
+"expected": 2.6,
+"importance": "High"
+},
+{
+"chapter": "Physiology",
+"name": "Brain and nerves",
+"named": true,
+"by": {
+"S": 0,
+"E": 5,
+"L": 2,
+"P": 2,
+"A": 1
+},
+"total": 10,
+"papers": 4,
+"marks": 12.5,
+"list": [
+{
+"p": "A",
+"n": 76,
+"q": "The Visual processing hub of our brain is:",
+"a": "Occipital lobe"
+},
+{
+"p": "P",
+"n": 33,
+"q": "The 'Biological clock' in higher vertebrates is regulated by:",
+"a": "Supra-chiasmatic nucleus in hypothalamus"
+},
+{
+"p": "P",
+"n": 63,
+"q": "Which of the following neurotransmitters would you expect to find in the synapse during fast inhibitory synaptic transmission?",
+"a": "GABA"
+},
+{
+"p": "L",
+"n": 44,
+"q": "The opening of axon membrane voltage-gated potassium channels is responsible for which part of the action potential?",
+"a": "Repolarisation of the membrane"
+},
+{
+"p": "L",
+"n": 45,
+"q": "Which one of the following neurotransmitters is secreted by the preganglionic neurons of sympathetic nervous system?",
+"a": "Acetylcholine"
+},
+{
+"p": "E",
+"n": 71,
+"q": "The internal pacemaker that sets biological rhythms:",
+"a": "Is located in the brain"
+},
+{
+"p": "E",
+"n": 83,
+"q": "Information is coded in the nervous system by:",
+"a": "The frequency of action potentials"
+},
+{
+"p": "E",
+"n": 93,
+"q": "A nerve contains axons of different types. The velocity of action potential propagation will be:",
+"a": "The highest in a thick myelinated axon"
+},
+{
+"p": "E",
+"n": 97,
+"q": "Which part of the brain is involved in motor control?",
+"a": "Cerebellum"
+},
+{
+"p": "E",
+"n": 155,
+"q": "Circadian rhythms are controlled by:",
+"a": "Suprachiasmatic nucleus"
+}
+],
+"score": 14.0,
+"priority": "HIGH",
+"expected": 1.8,
+"importance": "Moderate"
+},
+{
+"chapter": "Endocrinology",
+"name": "How hormones work, other hormones",
+"named": true,
+"by": {
+"S": 1,
+"E": 1,
+"L": 1,
+"P": 3,
+"A": 2
+},
+"total": 8,
+"papers": 5,
+"marks": 11.0,
+"list": [
+{
+"p": "A",
+"n": 83,
+"q": "Match the following. List 1: a = Gull's disease, b = Cushing syndrome, c = Progesterone, d = Adrenalin. List 2: i = Corpus luteum, ii = Myxoedema, iii = Catecholamines, iv = Cortisol.",
+"a": "a-ii, b-iv, c-i, d-iii"
+},
+{
+"p": "A",
+"n": 98,
+"q": "The receptors of protein hormones and medullary hormones are present on:",
+"a": "Cell membrane"
+},
+{
+"p": "P",
+"n": 67,
+"q": "Which of the following enzymes mediates the final and rate limiting step of testosterone biosynthesis in the testis?",
+"a": "17-beta hydroxysteroid dehydrogenase (17-beta HSD)"
+},
+{
+"p": "P",
+"n": 68,
+"q": "Which one of the following is a secondary messenger?",
+"a": "Inositol triphosphate"
+},
+{
+"p": "P",
+"n": 69,
+"q": "Which hormones are produced only during pregnancy? Select the correct one:",
+"a": "Estrogen and Progesterone"
+},
+{
+"p": "L",
+"n": 54,
+"q": "Which one of the following is not a second messenger?",
+"a": "Phosphatidyl inositol"
+},
+{
+"p": "E",
+"n": 76,
+"q": "Chorionic gonadotropin hormone, synthesized in placenta, plays an important role in the establishment and maintenance of pregnancy in:",
+"a": "Humans"
+},
+{
+"p": "S",
+"n": 57,
+"q": "The receptors for non-steroid peptide hormones are on the ______.",
+"a": "Plasma membrane"
+}
+],
+"score": 14.0,
+"priority": "HIGH",
+"expected": 2.0,
+"importance": "High"
+},
+{
+"chapter": "Immunology",
+"name": "Immune cells, vaccines and transplants",
+"named": false,
+"by": {
+"S": 5,
+"E": 6,
+"L": 2,
+"P": 3,
+"A": 1
+},
+"total": 17,
+"papers": 5,
+"marks": 20.0,
+"list": [
+{
+"p": "A",
+"n": 52,
+"q": "Activation of naive T-lymphocytes is best achieved by which antigen presenting cells?",
+"a": "Dendritic Cells"
+},
+{
+"p": "P",
+"n": 82,
+"q": "Antigenic processing and presentation are required for:",
+"a": "Cell-mediated immunity"
+},
+{
+"p": "P",
+"n": 84,
+"q": "Which of the following exhibits delayed type of hypersensitivity in human being?",
+"a": "Contact dermatitis"
+},
+{
+"p": "P",
+"n": 88,
+"q": "The test that is usually done prior to transplantation surgery to determine the compatibility of MHC proteins between the donor and the recipient is called:",
+"a": "Tissue typing"
+},
+{
+"p": "L",
+"n": 57,
+"q": "Artificially acquired passive immunity refers to immunity from:",
+"a": "Intra-venous injection of immunoglobulins"
+},
+{
+"p": "L",
+"n": 59,
+"q": "Which of the following is not the commonly used adjuvant present in a vaccine?",
+"a": "Formaldehyde"
+},
+{
+"p": "E",
+"n": 69,
+"q": "Which of the following is a correct statement about NK cell?",
+"a": "They kill target cells in an extracellular fashion"
+},
+{
+"p": "E",
+"n": 70,
+"q": "Cell-mediated immune responses are:",
+"a": "Suppressed by corticosteroids"
+},
+{
+"p": "E",
+"n": 80,
+"q": "The clonal selection theory best accounts for:",
+"a": "The specificity of the immune response"
+},
+{
+"p": "E",
+"n": 81,
+"q": "CD8 marker is expressed on the surface of:",
+"a": "Cytotoxic T cells"
+},
+{
+"p": "E",
+"n": 84,
+"q": "Specialized antigen presenting cells are:",
+"a": "B cells, macrophages and dendritic cells"
+},
+{
+"p": "E",
+"n": 98,
+"q": "Which of the following occurs first during T cell activation?",
+"a": "Increase in cytosolic calcium"
+},
+{
+"p": "S",
+"n": 59,
+"q": "Which of the following is not a part of the lymphatic / immune system?",
+"a": "Pancreas"
+},
+{
+"p": "S",
+"n": 70,
+"q": "During a secondary immune response:",
+"a": "The generation of effector cells begins with memory cells produced during the primary immune response"
+},
+{
+"p": "S",
+"n": 73,
+"q": "Which of the following drugs would seem to have the most promise as a drug for inhibiting transplant rejection?",
+"a": "Compound HY52 : suppresses cytotoxic T cells"
+},
+{
+"p": "S",
+"n": 78,
+"q": "In a series of immune system experiments, the thymus glands were removed from baby mice. Which of the following would you predict as a likely result?",
+"a": "The mice readily accepted tissue transplants"
+},
+{
+"p": "S",
+"n": 79,
+"q": "Tissues are typed before an organ transplant to make sure that the ______ of donor and recipient match as closely as possible.",
+"a": "MHC (Major Histocompatibility Complex) proteins"
+}
+],
+"score": 21.5,
+"priority": "MEDIUM",
+"expected": 2.8,
+"importance": "Moderate"
+},
+{
+"chapter": "Economic Zoology",
+"name": "Honey bee and honey",
+"named": true,
+"by": {
+"S": 0,
+"E": 0,
+"L": 1,
+"P": 1,
+"A": 4
+},
+"total": 6,
+"papers": 3,
+"marks": 9.0,
+"list": [
+{
+"p": "A",
+"n": 61,
+"q": "The species of honey bee not found in India is:",
+"a": "Apis mellifera"
+},
+{
+"p": "A",
+"n": 62,
+"q": "The life span of worker honey bees is about:",
+"a": "6 weeks"
+},
+{
+"p": "A",
+"n": 66,
+"q": "The pollination carried by honey bees is known as:",
+"a": "Mellitophily"
+},
+{
+"p": "A",
+"n": 67,
+"q": "Honey bees do not have a photoreceptor for:",
+"a": "Red Colour"
+},
+{
+"p": "P",
+"n": 42,
+"q": "Which of the following is the major component of honey?",
+"a": "Levulose"
+},
+{
+"p": "L",
+"n": 100,
+"q": "A honeybee performs a \"dance\" when it returns to the hive after finding a source of food. The dance \"tells\" the other bees where to find the food. What is this behaviour called?",
+"a": "Innate behaviour"
+}
+],
+"score": 15.0,
+"priority": "MEDIUM",
+"expected": 2.7,
+"importance": "High"
+},
+{
+"chapter": "Embryology",
+"name": "Stem cells, regeneration and germ layers",
+"named": false,
+"by": {
+"S": 1,
+"E": 6,
+"L": 3,
+"P": 2,
+"A": 0
+},
+"total": 12,
+"papers": 4,
+"marks": 14.5,
+"list": [
+{
+"p": "P",
+"n": 83,
+"q": "Which type of stem cells can be derived from the inner cell mass of a blastocyst of mammalian embryo?",
+"a": "Pluripotent"
+},
+{
+"p": "P",
+"n": 87,
+"q": "The process of regeneration of limb in Salamander is an example of:",
+"a": "Epimorphosis"
+},
+{
+"p": "L",
+"n": 73,
+"q": "The part of the embryo from which the ectoderm, mesoderm and endoderm are formed in chick is known as:",
+"a": "Epiblast"
+},
+{
+"p": "L",
+"n": 75,
+"q": "The process of limb regeneration in Salamander is known as:",
+"a": "Epimorphosis"
+},
+{
+"p": "L",
+"n": 76,
+"q": "The cells of inner cell mass of a blastocyst stage of mammalian embryo are:",
+"a": "Pluripotent"
+},
+{
+"p": "E",
+"n": 107,
+"q": "The nervous system, epidermis and hairs and nails are derivatives of:",
+"a": "Ectoderm"
+},
+{
+"p": "E",
+"n": 111,
+"q": "If the nerve supply to a newt limb is severed before amputation, how will this affect regeneration?",
+"a": "A blastema will form but will not grow, and regeneration will fail"
+},
+{
+"p": "E",
+"n": 112,
+"q": "Epimorphosis is regeneration through:",
+"a": "The reinitiation of division in existing cells, followed by patterning, as occurs in amphibians such as newts"
+},
+{
+"p": "E",
+"n": 113,
+"q": "Relative to the primitive streak and Hensen's node, somite formation in the chick embryo occurs:",
+"a": "Anterior to Hensen's node, after the primitive streak has retracted past that point"
+},
+{
+"p": "E",
+"n": 114,
+"q": "Which of the following is NOT involved in left-right asymmetry of vertebrates?",
+"a": "Epidermal growth factor"
+},
+{
+"p": "E",
+"n": 115,
+"q": "In animals, embryonic stem cells differ from adult stem cells in that:",
+"a": "Embryonic stem cells are totipotent, and adult stem cells are pluripotent"
+},
+{
+"p": "S",
+"n": 58,
+"q": "The epithelium lining the inner surface of the digestive tract is formed from:",
+"a": "Endoderm"
+}
+],
+"score": 14.5,
+"priority": "MEDIUM",
+"expected": 1.6,
+"importance": "Moderate"
+},
+{
+"chapter": "Chordata",
+"name": "Fishes",
+"named": true,
+"by": {
+"S": 0,
+"E": 4,
+"L": 0,
+"P": 3,
+"A": 2
+},
+"total": 9,
+"papers": 3,
+"marks": 11.5,
+"list": [
+{
+"p": "A",
+"n": 10,
+"q": "The lung fish Lepidosiren is found in:",
+"a": "South America"
+},
+{
+"p": "A",
+"n": 12,
+"q": "Coelacanth (living fossil) belongs to:",
+"a": "Sarcopterygii"
+},
+{
+"p": "P",
+"n": 11,
+"q": "Which of the following characters is not correct about Dipnoi?",
+"a": "Cartilaginous skull with amphistylic jaw suspension"
+},
+{
+"p": "P",
+"n": 13,
+"q": "The migration of fishes from one location to another location within the marine water for reproduction is called as:",
+"a": "Oceanodromous"
+},
+{
+"p": "P",
+"n": 65,
+"q": "Which of the following statements is correct for the fresh water fishes to maintain osmoregulation?",
+"a": "By eliminating excess of water and taking up salts from the environment"
+},
+{
+"p": "E",
+"n": 11,
+"q": "Which of the following is a vertebrate organism?",
+"a": "Globe fish"
+},
+{
+"p": "E",
+"n": 20,
+"q": "Which group's members have both gills and lungs during their adulthood?",
+"a": "Lungfishes"
+},
+{
+"p": "E",
+"n": 28,
+"q": "Which of the following are the only vertebrates in which blood flows directly from respiratory organs to body tissue without first returning to the heart?",
+"a": "Fishes"
+},
+{
+"p": "E",
+"n": 30,
+"q": "Which feature of osmoregulation is found in both marine and fresh water bony fish?",
+"a": "Gain of water through food"
+}
+],
+"score": 14.5,
+"priority": "MEDIUM",
+"expected": 2.2,
+"importance": "High"
+},
+{
+"chapter": "Physiology",
+"name": "Digestion",
+"named": true,
+"by": {
+"S": 2,
+"E": 0,
+"L": 0,
+"P": 0,
+"A": 4
+},
+"total": 6,
+"papers": 2,
+"marks": 8.0,
+"list": [
+{
+"p": "A",
+"n": 15,
+"q": "Which stomach is absent in camels?",
+"a": "Omasum"
+},
+{
+"p": "A",
+"n": 31,
+"q": "Gastric secretion inhibition is brought about by:",
+"a": "Enterogastrone"
+},
+{
+"p": "A",
+"n": 72,
+"q": "Saliva produced in the parotid gland gains access to the oral cavity through:",
+"a": "Stensen's duct"
+},
+{
+"p": "A",
+"n": 97,
+"q": "Glucose uptake in the intestine is an example of a secondary active transport by a:",
+"a": "Symporter"
+},
+{
+"p": "S",
+"n": 15,
+"q": "During some types of antibiotic treatments, patients often experience diarrhoea because:",
+"a": "The bacterial flora of the large intestine digest fibre, which otherwise would create osmotic pressure and result in decreased water reabsorption"
+},
+{
+"p": "S",
+"n": 23,
+"q": "The cardiac sphincter surrounds the cardiac orifice. If this sphincter failed to properly constrict, there might be a problem with:",
+"a": "Regurgitation of food into the esophagus"
+}
+],
+"score": 14.0,
+"priority": "MEDIUM",
+"expected": 2.7,
+"importance": "High"
+},
+{
+"chapter": "Arthropoda",
+"name": "Prawn and other arthropods",
+"named": true,
+"by": {
+"S": 4,
+"E": 2,
+"L": 1,
+"P": 2,
+"A": 1
+},
+"total": 10,
+"papers": 5,
+"marks": 12.0,
+"list": [
+{
+"p": "A",
+"n": 6,
+"q": "Statocysts in prawn present at the base of:",
+"a": "Antennules"
+},
+{
+"p": "P",
+"n": 7,
+"q": "Which of the following are the excretory organs of Crustacean (Prawn)?",
+"a": "Green glands"
+},
+{
+"p": "P",
+"n": 8,
+"q": "Through mosaic vision, a cockroach can receive:",
+"a": "Several images of an object with higher sensitivity but low resolution"
+},
+{
+"p": "L",
+"n": 16,
+"q": "In which of these animals green glands function as excretory organ?",
+"a": "Prawn"
+},
+{
+"p": "E",
+"n": 7,
+"q": "Book lungs are respiratory organs of:",
+"a": "Arachnids"
+},
+{
+"p": "E",
+"n": 8,
+"q": "Find the odd one out:",
+"a": "Nauplius, Cypris, Trochophore"
+},
+{
+"p": "S",
+"n": 75,
+"q": "All crustaceans have a unique kind of larva called a:",
+"a": "Nauplius"
+},
+{
+"p": "S",
+"n": 76,
+"q": "The major impediment to large size in arthropods is:",
+"a": "The weight of a sufficiently strong exoskeleton"
+},
+{
+"p": "S",
+"n": 80,
+"q": "The simple eyes of insects are:",
+"a": "Ocelli"
+},
+{
+"p": "S",
+"n": 81,
+"q": "Which of the following insect structures is not homologous to the others listed?",
+"a": "Wings"
+}
+],
+"score": 13.5,
+"priority": "MEDIUM",
+"expected": 1.8,
+"importance": "Moderate"
+},
+{
+"chapter": "Embryology",
+"name": "Cleavage and development of frog",
+"named": true,
+"by": {
+"S": 0,
+"E": 0,
+"L": 1,
+"P": 2,
+"A": 3
+},
+"total": 6,
+"papers": 3,
+"marks": 9.0,
+"list": [
+{
+"p": "A",
+"n": 43,
+"q": "During development of frog, the point of entry of sperm in the egg:",
+"a": "Establishes axis of cleavage"
+},
+{
+"p": "A",
+"n": 47,
+"q": "The tadpole of frog feed mainly on:",
+"a": "Aquatic plants"
+},
+{
+"p": "A",
+"n": 48,
+"q": "Ontogenetically the yolk plug in gastrula forms:",
+"a": "Posterior side of frog"
+},
+{
+"p": "P",
+"n": 20,
+"q": "Metamorphosis of amphibians is triggered by environmental cues that act on the:",
+"a": "hypothalamus"
+},
+{
+"p": "P",
+"n": 85,
+"q": "The dorsal most vegetal cells of blastula which are capable of inducing the organizer are called:",
+"a": "Nieuwkoop center"
+},
+{
+"p": "L",
+"n": 74,
+"q": "The group of cells of amphibian blastula capable of inducing the organizer is called as:",
+"a": "Nieuwkoop centre"
+}
+],
+"score": 13.5,
+"priority": "MEDIUM",
+"expected": 2.2,
+"importance": "High"
+},
+{
+"chapter": "Chordata",
+"name": "Mammalia",
+"named": true,
+"by": {
+"S": 0,
+"E": 1,
+"L": 3,
+"P": 3,
+"A": 1
+},
+"total": 8,
+"papers": 4,
+"marks": 11.5,
+"list": [
+{
+"p": "A",
+"n": 9,
+"q": "Ungulates or odd-toed mammals belong to the order:",
+"a": "Perissodactyla"
+},
+{
+"p": "P",
+"n": 12,
+"q": "Select the correct group/set of Australian Marsupials exhibiting adaptive radiation:",
+"a": "Numbat, Spotted cuscus, Flying phalanger"
+},
+{
+"p": "P",
+"n": 16,
+"q": "Identify the correct statement on the aquatic adaptation of whale:",
+"a": "Presence of high concentration of myoglobin"
+},
+{
+"p": "P",
+"n": 17,
+"q": "Which of the following represents the correct dental formula of a five year human child? (Upper/lower teeth in each half: i = incisor, c = canine, pm = premolar, m = molar)",
+"a": "i 2/2, c 1/1, pm 0/0, m 2/2"
+},
+{
+"p": "L",
+"n": 11,
+"q": "Whale is an air breather but can live under water for a long time because it possesses:",
+"a": "Retia mirabilia"
+},
+{
+"p": "L",
+"n": 13,
+"q": "Which of the following is the only vegetarian aquatic mammal?",
+"a": "Manatee"
+},
+{
+"p": "L",
+"n": 14,
+"q": "Which one of the following is not an aquatic adaptation in marine mammals?",
+"a": "Highly elastic and non-lobular lungs"
+},
+{
+"p": "E",
+"n": 15,
+"q": "Identify the CORRECT statement:",
+"a": "Whales can shut down half of their brain, while the other half remain active"
+}
+],
+"score": 13.0,
+"priority": "MEDIUM",
+"expected": 1.6,
+"importance": "Moderate"
+},
+{
+"chapter": "Genetics",
+"name": "Mendel's laws and ratios",
+"named": true,
+"by": {
+"S": 2,
+"E": 2,
+"L": 0,
+"P": 2,
+"A": 2
+},
+"total": 8,
+"papers": 4,
+"marks": 10.0,
+"list": [
+{
+"p": "A",
+"n": 23,
+"q": "Gregor Johann Mendel was born in:",
+"a": "20 July, 1822"
+},
+{
+"p": "A",
+"n": 92,
+"q": "A plant of genotype AaBbCc is selfed. Phenotypic ratio of F2 generation would be:",
+"a": "9 : 3 : 3 : 1"
+},
+{
+"p": "P",
+"n": 38,
+"q": "Mutation is essential for genetic variation. Which one of the following events can lead to variation amongst the gametes produced by males of Drosophila melanogaster?",
+"a": "Independent Assortment"
+},
+{
+"p": "P",
+"n": 57,
+"q": "In a dihybrid in F2, instead of the usual Mendelian ratio of 9 : 3 : 3 : 1, often a ratio of 9 : 7 is obtained in some of the crosses. This is possibly due to which type of gene interactions?",
+"a": "Complementary genes"
+},
+{
+"p": "E",
+"n": 34,
+"q": "How many unique gametes could be produced through independent assortment by an individual with the genotype AaBbCCDdEE?",
+"a": "8"
+},
+{
+"p": "E",
+"n": 35,
+"q": "When crossing an organism that is homozygous recessive for a single trait with a heterozygote, what is the chance of producing an offspring with the homozygous recessive phenotype?",
+"a": "50%"
+},
+{
+"p": "S",
+"n": 19,
+"q": "A heritable feature is a ______ and may have two or more variants called ______.",
+"a": "Character / traits"
+},
+{
+"p": "S",
+"n": 21,
+"q": "Huntington's disorder is due to an autosomal dominant allele. If a heterozygous male marries a normal female, what percentage of the offspring will have Huntington's?",
+"a": "50%"
+}
+],
+"score": 13.0,
+"priority": "MEDIUM",
+"expected": 2.0,
+"importance": "High"
+},
+{
+"chapter": "Protozoa",
+"name": "Paramecium and other protozoans",
+"named": true,
+"by": {
+"S": 3,
+"E": 2,
+"L": 2,
+"P": 1,
+"A": 1
+},
+"total": 9,
+"papers": 5,
+"marks": 11.0,
+"list": [
+{
+"p": "A",
+"n": 1,
+"q": "How many paramecia are formed from each ex-conjugant?",
+"a": "Four"
+},
+{
+"p": "P",
+"n": 9,
+"q": "Which one of the following human protozoan parasites primarily affects the macrophages?",
+"a": "Leishmania donovani"
+},
+{
+"p": "L",
+"n": 1,
+"q": "Each of the following statements concerning Giardia lamblia is correct except:",
+"a": "G. lamblia causes hemolytic anemia"
+},
+{
+"p": "L",
+"n": 5,
+"q": "Entamoeba histolytica, an intestinal parasite, resides in the isotonic environment of intestine and other tissues in human body and does not possess contractile vacuoles. If this parasite is placed in fresh water, it will:",
+"a": "Die due to hypoosmotic shock"
+},
+{
+"p": "E",
+"n": 1,
+"q": "The members of which of the following phylum are parasites in red blood cells of vertebrates?",
+"a": "Apicomplexa"
+},
+{
+"p": "E",
+"n": 2,
+"q": "What is the infectious stage of Plasmodium sp. which infects human?",
+"a": "Sporozoites"
+},
+{
+"p": "S",
+"n": 31,
+"q": "In conjugation of the ciliate, Paramecium, ______ are exchanged.",
+"a": "Micronuclei"
+},
+{
+"p": "S",
+"n": 32,
+"q": "Malaria results from a mosquito injecting the ______ of Plasmodium into the human blood stream.",
+"a": "Sporozoites"
+},
+{
+"p": "S",
+"n": 55,
+"q": "Which of the following lists contains a locomotor mechanism not possessed by protists?",
+"a": "Flagella, pseudopodia and tube feet"
+}
+],
+"score": 12.5,
+"priority": "MEDIUM",
+"expected": 1.7,
+"importance": "Moderate"
+},
+{
+"chapter": "Ecology",
+"name": "Populations, species and conservation",
+"named": false,
+"by": {
+"S": 3,
+"E": 3,
+"L": 0,
+"P": 2,
+"A": 1
+},
+"total": 9,
+"papers": 4,
+"marks": 10.5,
+"list": [
+{
+"p": "A",
+"n": 27,
+"q": "The wet land convention was adopted in the Iranian city of Ramsar in:",
+"a": "1971"
+},
+{
+"p": "P",
+"n": 21,
+"q": "Which of the following is not a characteristic of population?",
+"a": "Stratification"
+},
+{
+"p": "P",
+"n": 22,
+"q": "Which of the following statements is correct regarding the effect of the Keystone predator in a community?",
+"a": "Maintain species diversity by preying on the prey species that is the dominant competitor"
+},
+{
+"p": "E",
+"n": 117,
+"q": "Resource partitioning would be most likely to occur between:",
+"a": "Sympatric populations of species with similar ecological niches"
+},
+{
+"p": "E",
+"n": 118,
+"q": "Species selected for making conservation-related decisions, typically because protecting these species indirectly protects the many other species that make up the ecological community of its habitat, are called:",
+"a": "Umbrella species"
+},
+{
+"p": "E",
+"n": 132,
+"q": "All of the following act to increase species diversity except:",
+"a": "Competitive exclusion"
+},
+{
+"p": "S",
+"n": 9,
+"q": "Fighting over shared resources is called:",
+"a": "Interference competition"
+},
+{
+"p": "S",
+"n": 25,
+"q": "Character displacement is associated with:",
+"a": "Sympatric species"
+},
+{
+"p": "S",
+"n": 99,
+"q": "Species that have a disproportionately large impact on the maintenance of an ecosystem's biodiversity are referred to as:",
+"a": "Keystone species"
+}
+],
+"score": 12.0,
+"priority": "MEDIUM",
+"expected": 1.7,
+"importance": "Moderate"
+},
+{
+"chapter": "Ecology",
+"name": "Ecosystem, its parts and types",
+"named": true,
+"by": {
+"S": 3,
+"E": 0,
+"L": 0,
+"P": 0,
+"A": 3
+},
+"total": 6,
+"papers": 2,
+"marks": 7.5,
+"list": [
+{
+"p": "A",
+"n": 26,
+"q": "The property of ecosystem to remain in a state of equilibrium is known as:",
+"a": "All of the above"
+},
+{
+"p": "A",
+"n": 28,
+"q": "The smallest artificial ecosystem in the world that has sustained for long period is:",
+"a": "Folsom bottle"
+},
+{
+"p": "A",
+"n": 29,
+"q": "In which of the following aspects do the components of the ecosystem are seen to function as a unit?",
+"a": "Productivity"
+},
+{
+"p": "S",
+"n": 44,
+"q": "The major reservoir for phosphorus is:",
+"a": "Soil and rocks"
+},
+{
+"p": "S",
+"n": 50,
+"q": "The earth is an open system with respect to:",
+"a": "Energy"
+},
+{
+"p": "S",
+"n": 53,
+"q": "This type of biome (habitat) has very long cold winters, short warm summers and typically has acidic soils as a result of the cold temperatures and litter fall:",
+"a": "Taiga (Coniferous forests)"
+}
+],
+"score": 12.0,
+"priority": "MEDIUM",
+"expected": 2.2,
+"importance": "High"
+},
+{
+"chapter": "Chordata",
+"name": "Reptilia",
+"named": true,
+"by": {
+"S": 0,
+"E": 0,
+"L": 1,
+"P": 1,
+"A": 3
+},
+"total": 5,
+"papers": 3,
+"marks": 7.5,
+"list": [
+{
+"p": "A",
+"n": 13,
+"q": "Only poisonous lizard of the world is:",
+"a": "Heloderma"
+},
+{
+"p": "A",
+"n": 14,
+"q": "Large size scales fully extended from side to side on the belly are characteristic of:",
+"a": "Rat Snake and Cobra"
+},
+{
+"p": "A",
+"n": 73,
+"q": "Diapsid skull is found in:",
+"a": "Sphenodon, Crocodile, Viper"
+},
+{
+"p": "P",
+"n": 15,
+"q": "Which of the following describes the identification features of non-poisonous snakes?",
+"a": "Cylindrical tail and small belly scales"
+},
+{
+"p": "L",
+"n": 12,
+"q": "Ductus caroticus, a portion of the embryonic dorsal aorta located between points of junction with the third and fourth aortic arch arteries, usually disappears in early embryonic development except in one of the following group of animals. Select the correct one, where ductus caroticus persists in the adult:",
+"a": "Lizards"
+}
+],
+"score": 12.0,
+"priority": "MEDIUM",
+"expected": 2.1,
+"importance": "High"
+},
+{
+"chapter": "Ecology",
+"name": "Light and temperature",
+"named": true,
+"by": {
+"S": 0,
+"E": 2,
+"L": 0,
+"P": 0,
+"A": 3
+},
+"total": 5,
+"papers": 2,
+"marks": 6.5,
+"list": [
+{
+"p": "A",
+"n": 24,
+"q": "In geographically variable species of homiothermic animals, body size tends to be larger in the cooler region. This is termed as:",
+"a": "Bergmann's rule"
+},
+{
+"p": "A",
+"n": 25,
+"q": "The process by which certain organisms regulate their own temperature by stealing heat from other organisms. This phenomenon is termed as:",
+"a": "Kleptothermy"
+},
+{
+"p": "A",
+"n": 30,
+"q": "Visible light comprises radiations of wave-lengths (in millimicrons) ranging from:",
+"a": "390 to 700"
+},
+{
+"p": "E",
+"n": 25,
+"q": "An organism that has only behavioral controls over its body temperature is the:",
+"a": "Green frog"
+},
+{
+"p": "E",
+"n": 26,
+"q": "Hibernation and estivation are both examples of:",
+"a": "Torpor"
+}
+],
+"score": 11.0,
+"priority": "MEDIUM",
+"expected": 2.1,
+"importance": "High"
+},
+{
+"chapter": "Endocrinology",
+"name": "Pituitary and hypothalamus",
+"named": true,
+"by": {
+"S": 1,
+"E": 2,
+"L": 0,
+"P": 1,
+"A": 2
+},
+"total": 6,
+"papers": 4,
+"marks": 7.5,
+"list": [
+{
+"p": "A",
+"n": 81,
+"q": "TSH, FSH and LH are derivatives of:",
+"a": "Glycoproteins"
+},
+{
+"p": "A",
+"n": 84,
+"q": "Which hormone causes the contraction of labor?",
+"a": "Oxytocin"
+},
+{
+"p": "P",
+"n": 66,
+"q": "Secretion of which hormone from pars distalis is under an inhibitory control of hypothalamus?",
+"a": "Prolactin"
+},
+{
+"p": "E",
+"n": 87,
+"q": "Gonadotropin releasing hormone is the key mediator of the reproductive processes in mammals. It is synthesized by:",
+"a": "Hypothalamus"
+},
+{
+"p": "E",
+"n": 109,
+"q": "The hormone Inhibin selectively inhibits:",
+"a": "Follicle stimulating hormone"
+},
+{
+"p": "S",
+"n": 56,
+"q": "Hypothalamic releasing and release-inhibiting hormones are transported from the hypothalamus to the anterior pituitary by way of ______.",
+"a": "A portal system of blood vessels directly connecting the two organs"
+}
+],
+"score": 10.5,
+"priority": "MEDIUM",
+"expected": 1.7,
+"importance": "Moderate"
+},
+{
+"chapter": "Chordata",
+"name": "Aves (birds)",
+"named": true,
+"by": {
+"S": 0,
+"E": 4,
+"L": 1,
+"P": 1,
+"A": 1
+},
+"total": 7,
+"papers": 4,
+"marks": 8.5,
+"list": [
+{
+"p": "A",
+"n": 91,
+"q": "Tail feathers of pigeons are called as:",
+"a": "Retrices"
+},
+{
+"p": "P",
+"n": 19,
+"q": "Which of the following is not a flight adaptation in birds?",
+"a": "Distensible lungs facilitating bi-directional air flow"
+},
+{
+"p": "L",
+"n": 10,
+"q": "Which of the following is not a flight adaptation in birds?",
+"a": "Short, stout and peg like beak"
+},
+{
+"p": "E",
+"n": 16,
+"q": "The pneumatic bones are characteristic of:",
+"a": "Aves"
+},
+{
+"p": "E",
+"n": 17,
+"q": "Hallux is:",
+"a": "First digit of hindlimb of birds"
+},
+{
+"p": "E",
+"n": 18,
+"q": "Identify the INCORRECT statement:",
+"a": "All birds have only one ovary to reduce their weight"
+},
+{
+"p": "E",
+"n": 31,
+"q": "Birds excrete uric acid as their nitrogenous waste because uric acid:",
+"a": "Requires little water for nitrogenous waste disposal which is conducive to the function of flight in terms of weight"
+}
+],
+"score": 10.0,
+"priority": "MEDIUM",
+"expected": 1.4,
+"importance": "Moderate"
+},
+{
+"chapter": "Endocrinology",
+"name": "Adrenal",
+"named": true,
+"by": {
+"S": 0,
+"E": 2,
+"L": 0,
+"P": 1,
+"A": 2
+},
+"total": 5,
+"papers": 3,
+"marks": 6.5,
+"list": [
+{
+"p": "A",
+"n": 77,
+"q": "An increase in the concentration of plasma potassium in blood causes:",
+"a": "Secretion of aldosterone"
+},
+{
+"p": "A",
+"n": 82,
+"q": "Which of the following hormone has the shortest plasma half-life?",
+"a": "Norepinephrine"
+},
+{
+"p": "P",
+"n": 70,
+"q": "Which one of the following controls the secretion of Adrenocorticotropic hormone (ACTH)?",
+"a": "Cortisol"
+},
+{
+"p": "E",
+"n": 67,
+"q": "Which of the following hormones is involved in regulating the water-salt balance in the blood?",
+"a": "Aldosterone"
+},
+{
+"p": "E",
+"n": 90,
+"q": "Which of the following is not true about cortisol?",
+"a": "It increases the circulatory eosinophils"
+}
+],
+"score": 9.5,
+"priority": "MEDIUM",
+"expected": 1.6,
+"importance": "Moderate"
+},
+{
+"chapter": "Cytology",
+"name": "Prokaryotic and eukaryotic cells",
+"named": true,
+"by": {
+"S": 1,
+"E": 2,
+"L": 1,
+"P": 1,
+"A": 1
+},
+"total": 6,
+"papers": 5,
+"marks": 7.5,
+"list": [
+{
+"p": "A",
+"n": 70,
+"q": "Barophilic prokaryotes:",
+"a": "Grow and multiply in deep sea sediments"
+},
+{
+"p": "P",
+"n": 44,
+"q": "Following statements are concerning the surface structure of bacteria. Statement 1: Peptidoglycan is thinner in Gram negative than in Gram positive bacteria. Statement 2: Lipopolysaccharides are found in both Gram positive and Gram negative bacteria. Statement 3: Pili mediate interaction of bacteria with mucosal epithelium. Statement 4: Bacterial flagella are non antigenic as they have same chemical composition. Select the correct option:",
+"a": "1 and 3"
+},
+{
+"p": "L",
+"n": 39,
+"q": "The region where bacterial genome resides is known as:",
+"a": "Nucleoid"
+},
+{
+"p": "E",
+"n": 41,
+"q": "Which of the following statements is not true?",
+"a": "Only bacteria have histones associated with DNA"
+},
+{
+"p": "E",
+"n": 53,
+"q": "Which of the following is common to both E. coli and Eukaryotic chromosomes?",
+"a": "DNA is negatively supercoiled"
+},
+{
+"p": "S",
+"n": 11,
+"q": "In prokaryotes where the mitochondria is absent, the site of oxidative phosphorylation and electron transport chain including dehydrogenases is:",
+"a": "Plasma membrane"
+}
+],
+"score": 9.0,
+"priority": "MEDIUM",
+"expected": 1.3,
+"importance": "Moderate"
+},
+{
+"chapter": "Economic Zoology",
+"name": "Silk moth and sericulture",
+"named": true,
+"by": {
+"S": 0,
+"E": 0,
+"L": 1,
+"P": 1,
+"A": 2
+},
+"total": 4,
+"papers": 3,
+"marks": 6.0,
+"list": [
+{
+"p": "A",
+"n": 60,
+"q": "Eri silk is produced by:",
+"a": "Philosamia ricini"
+},
+{
+"p": "A",
+"n": 63,
+"q": "How many moultings occur in larvae of Bombyx mori to attain the final instar stage?",
+"a": "Four"
+},
+{
+"p": "P",
+"n": 41,
+"q": "The pebrine disease of silkworm is caused by:",
+"a": "Nosema bombycis"
+},
+{
+"p": "L",
+"n": 97,
+"q": "What is the chemical nature of bombycol, a sex attractant produced by female silk moths?",
+"a": "Pheromone"
+}
+],
+"score": 9.0,
+"priority": "MEDIUM",
+"expected": 1.5,
+"importance": "Moderate"
+},
+{
+"chapter": "Genetics",
+"name": "Linkage, sex-linked genes and blood groups",
+"named": false,
+"by": {
+"S": 7,
+"E": 0,
+"L": 0,
+"P": 1,
+"A": 0
+},
+"total": 8,
+"papers": 2,
+"marks": 8.5,
+"list": [
+{
+"p": "P",
+"n": 59,
+"q": "Human polydactyly traits having extra fingers or toes are caused by dominant alleles. In a screening it was found that out of 42 individuals having an allele for polydactyly, only 38 of them are polydactylous. Which of the following is the correct interpretation of the above observation?",
+"a": "The penetrance of polydactyly is estimated to be 90%"
+},
+{
+"p": "S",
+"n": 16,
+"q": "What is the probability that a male will inherit an X-linked recessive gene from his father?",
+"a": "0"
+},
+{
+"p": "S",
+"n": 20,
+"q": "The genetic disease cystic fibrosis is caused by a defective allele that:",
+"a": "Produces a defective chloride-channel membrane transport protein"
+},
+{
+"p": "S",
+"n": 37,
+"q": "Human males are much more likely to have hemophilia (a failure of blood to clot properly) than human females. This is the case because:",
+"a": "The gene for hemophilia is sex-linked"
+},
+{
+"p": "S",
+"n": 38,
+"q": "How many map units is a recombination frequency of 5 percent equal to?",
+"a": "5 centimorgans"
+},
+{
+"p": "S",
+"n": 39,
+"q": "Each cell in an individual with Down syndrome contains ______ chromosomes.",
+"a": "47"
+},
+{
+"p": "S",
+"n": 88,
+"q": "A linkage group corresponds to a:",
+"a": "Chromosome"
+},
+{
+"p": "S",
+"n": 91,
+"q": "If parents have AB and O blood group, their offspring could be of:",
+"a": "A & B group"
+}
+],
+"score": 8.5,
+"priority": "MEDIUM",
+"expected": 1.1,
+"importance": "Moderate"
+},
+{
+"chapter": "Platyhelminthes",
+"name": "Fasciola and other flatworms",
+"named": true,
+"by": {
+"S": 0,
+"E": 4,
+"L": 0,
+"P": 1,
+"A": 1
+},
+"total": 6,
+"papers": 3,
+"marks": 7.0,
+"list": [
+{
+"p": "A",
+"n": 85,
+"q": "The third larval stage of Fasciola hepatica is:",
+"a": "Redia"
+},
+{
+"p": "P",
+"n": 10,
+"q": "What is the infective stage of Schistosoma to man?",
+"a": "Cercaria"
+},
+{
+"p": "E",
+"n": 3,
+"q": "What is the correct sequence of life cycle of a liver fluke?",
+"a": "Egg, miracidium, sporocyst, redia, cercaria, metacercaria, adult"
+},
+{
+"p": "E",
+"n": 4,
+"q": "Which of the following classes of Platyhelminthes is exclusively endoparasitic?",
+"a": "Cestoda"
+},
+{
+"p": "E",
+"n": 5,
+"q": "The disease \"Bilharzia\" which is common in China and Middle East is caused by:",
+"a": "Blood fluke Schistosoma"
+},
+{
+"p": "E",
+"n": 9,
+"q": "Identify the INCORRECT statement:",
+"a": "Flame cells are aggregated to form a kidney shaped organ"
+}
+],
+"score": 8.5,
+"priority": "MEDIUM",
+"expected": 1.3,
+"importance": "Moderate"
+},
+{
+"chapter": "Biochemistry and Molecular Biology",
+"name": "Lipids",
+"named": true,
+"by": {
+"S": 1,
+"E": 0,
+"L": 0,
+"P": 1,
+"A": 2
+},
+"total": 4,
+"papers": 3,
+"marks": 5.5,
+"list": [
+{
+"p": "A",
+"n": 40,
+"q": "The chemical formula of cholesterol, a precursor of all steroids in our body is:",
+"a": "C27H46O"
+},
+{
+"p": "A",
+"n": 95,
+"q": "Lipids are stored in the body mainly in the form of:",
+"a": "Triglycerides"
+},
+{
+"p": "P",
+"n": 76,
+"q": "Each cycle of beta-oxidation produces:",
+"a": "1 FADH2, 1 NADH + H+ and 1 acetyl-CoA"
+},
+{
+"p": "S",
+"n": 84,
+"q": "Structural features that are common to all prostaglandins include:",
+"a": "20-carbon atoms"
+}
+],
+"score": 8.5,
+"priority": "MEDIUM",
+"expected": 1.5,
+"importance": "Moderate"
+},
+{
+"chapter": "Nemathelminthes",
+"name": "Ascaris and other roundworms",
+"named": true,
+"by": {
+"S": 0,
+"E": 2,
+"L": 2,
+"P": 0,
+"A": 1
+},
+"total": 5,
+"papers": 3,
+"marks": 6.5,
+"list": [
+{
+"p": "A",
+"n": 5,
+"q": "The second stage Ascaris larva leaves the liver and enters into:",
+"a": "Heart"
+},
+{
+"p": "L",
+"n": 2,
+"q": "Pigs or dogs are the sources of human infection by each of the following parasites except:",
+"a": "Ascaris lumbricoides"
+},
+{
+"p": "L",
+"n": 3,
+"q": "Which one of the following parasites does not cause lymphatic filariasis?",
+"a": "Mansonella streptocerca"
+},
+{
+"p": "E",
+"n": 6,
+"q": "The filarial parasite is transmitted by:",
+"a": "Female Culex"
+},
+{
+"p": "E",
+"n": 33,
+"q": "The heartworms that can accumulate within the hearts of dogs and other mammals have a pseudocoelom, an alimentary canal, and an outer covering that is occasionally shed. To which phylum does the heartworm belong?",
+"a": "Nematoda"
+}
+],
+"score": 8.0,
+"priority": "MEDIUM",
+"expected": 1.1,
+"importance": "Moderate"
+},
+{
+"chapter": "Physiology",
+"name": "Kidney",
+"named": true,
+"by": {
+"S": 0,
+"E": 2,
+"L": 1,
+"P": 1,
+"A": 1
+},
+"total": 5,
+"papers": 4,
+"marks": 6.5,
+"list": [
+{
+"p": "A",
+"n": 80,
+"q": "In approximately how many minutes, the whole blood of the body is filtered through the kidneys?",
+"a": "4-5 minutes"
+},
+{
+"p": "P",
+"n": 64,
+"q": "Which of the following parts of a nephron is impermeable to water?",
+"a": "Ascending limb of loop of Henle"
+},
+{
+"p": "L",
+"n": 43,
+"q": "Which one of the following cells in the renal corpuscle can influence glomerular filtration by its contraction?",
+"a": "Mesangial cells"
+},
+{
+"p": "E",
+"n": 32,
+"q": "Which structure increases the reabsorption of Na+ when stimulated by aldosterone?",
+"a": "Distal tubules"
+},
+{
+"p": "E",
+"n": 99,
+"q": "What is reabsorbed through loop of Henle?",
+"a": "Water"
+}
+],
+"score": 8.0,
+"priority": "MEDIUM",
+"expected": 1.1,
+"importance": "Moderate"
+},
+{
+"chapter": "Echinodermata",
+"name": "Starfish and other echinoderms",
+"named": true,
+"by": {
+"S": 0,
+"E": 2,
+"L": 1,
+"P": 1,
+"A": 1
+},
+"total": 5,
+"papers": 4,
+"marks": 6.5,
+"list": [
+{
+"p": "A",
+"n": 87,
+"q": "Main function of pedicellariae in Asterias is:",
+"a": "Removal of debris"
+},
+{
+"p": "P",
+"n": 1,
+"q": "Echinopluteus larva is found in the development of:",
+"a": "Sea urchin"
+},
+{
+"p": "L",
+"n": 6,
+"q": "Which of the following animals make use of their tube feet to perform respiration?",
+"a": "Star fish"
+},
+{
+"p": "E",
+"n": 13,
+"q": "Auricularia is the larva of:",
+"a": "Holothuroidea"
+},
+{
+"p": "E",
+"n": 14,
+"q": "Bipinnaria larva is found in the development of:",
+"a": "Sea star"
+}
+],
+"score": 8.0,
+"priority": "MEDIUM",
+"expected": 1.1,
+"importance": "Moderate"
+},
+{
+"chapter": "Coelenterata",
+"name": "Aurelia and other coelenterates",
+"named": true,
+"by": {
+"S": 0,
+"E": 3,
+"L": 0,
+"P": 1,
+"A": 1
+},
+"total": 5,
+"papers": 3,
+"marks": 6.0,
+"list": [
+{
+"p": "A",
+"n": 3,
+"q": "Aurelia belongs to order:",
+"a": "Semaeostomae"
+},
+{
+"p": "P",
+"n": 2,
+"q": "What is the function of dactylozooid in the polymorphic colony of a coelenterate?",
+"a": "Offence and defence"
+},
+{
+"p": "E",
+"n": 23,
+"q": "Corals are most closely related to which group?",
+"a": "Sea anemones"
+},
+{
+"p": "E",
+"n": 24,
+"q": "Which characteristic is shared by both cnidarians and flatworms?",
+"a": "A digestive system with a single opening"
+},
+{
+"p": "E",
+"n": 27,
+"q": "Extracellular compartmentalization of digestive processes is an evolutionary adaptation in many animal phyla. Which of the following phyla is correctly paired with the compartment that first evolved in that phylum?",
+"a": "Cnidaria - gastrovascular cavity"
+}
+],
+"score": 7.5,
+"priority": "LOW",
+"expected": 1.1,
+"importance": "Moderate",
+"do": "Learn the order Semaeostomae and the larval stages.",
+"risk": "Your own paper asked 1 question on it (Q3). Leaving it out risks 1.5 marks."
+},
+{
+"chapter": "Chordata",
+"name": "Amphibia",
+"named": true,
+"by": {
+"S": 0,
+"E": 1,
+"L": 2,
+"P": 0,
+"A": 1
+},
+"total": 4,
+"papers": 3,
+"marks": 5.5,
+"list": [
+{
+"p": "A",
+"n": 11,
+"q": "Dicondylic skull along with ten pairs of cranial nerves is found in:",
+"a": "Amphibia"
+},
+{
+"p": "L",
+"n": 9,
+"q": "Which one of the following amphibian species exhibit parental care by developing their young ones (tadpoles) inside the stomach of the mother (the female parent)?",
+"a": "Rheobatrachus silus"
+},
+{
+"p": "L",
+"n": 18,
+"q": "Which one of the following statements about the origin of tetrapods is not true?",
+"a": "The ancestral tetrapods have originated in a specialized situation during the carboniferous period"
+},
+{
+"p": "E",
+"n": 21,
+"q": "A character first observed in emergence and evolution of earliest tetrapods was:",
+"a": "Appearance of feet with digits"
+}
+],
+"score": 7.0,
+"priority": "LOW",
+"expected": 1.0,
+"importance": "Moderate",
+"do": "Learn the two occipital condyles, ten cranial nerves and moist skin.",
+"risk": "Asked in three papers, once in your own (Q11). It also helps with frog development."
+},
+{
+"chapter": "Mollusca",
+"name": "Pila and other molluscs",
+"named": true,
+"by": {
+"S": 0,
+"E": 0,
+"L": 1,
+"P": 1,
+"A": 1
+},
+"total": 3,
+"papers": 3,
+"marks": 4.5,
+"list": [
+{
+"p": "A",
+"n": 86,
+"q": "How many teeth are found in a row of radula in Pila?",
+"a": "Seven"
+},
+{
+"p": "P",
+"n": 6,
+"q": "Which of the following organisms uses the \"Jet-Siphon System\" of locomotion?",
+"a": "Octopus"
+},
+{
+"p": "L",
+"n": 7,
+"q": "What is the organ of Bojanus?",
+"a": "Excretory organs of lamellidens"
+}
+],
+"score": 6.0,
+"priority": "LOW",
+"expected": 0.9,
+"importance": "Low",
+"do": "Learn the radula, osphradium, lung sac and organ of Bojanus.",
+"risk": "Your own paper asked 1 question on it (Q86), about an exact number. Leaving it out risks 1.5 marks."
+},
+{
+"chapter": "Economic Zoology",
+"name": "Pearl oyster",
+"named": false,
+"by": {
+"S": 0,
+"E": 2,
+"L": 1,
+"P": 1,
+"A": 0
+},
+"total": 4,
+"papers": 3,
+"marks": 5.0,
+"list": [
+{
+"p": "P",
+"n": 43,
+"q": "Which one of the following is detrimental to Pearl industry?",
+"a": "Cliona"
+},
+{
+"p": "L",
+"n": 70,
+"q": "Which layer of the mantle of Pearl Oyster is known as the mother of the pearl?",
+"a": "Nacreous"
+},
+{
+"p": "E",
+"n": 127,
+"q": "Who stands first in the world for pearl production?",
+"a": "China"
+},
+{
+"p": "E",
+"n": 128,
+"q": "The most valuable kind of pearl comes from marine pearl oyster of Eastern Asia, it is:",
+"a": "Pinctada"
+}
+],
+"score": 5.0,
+"priority": "LOW",
+"expected": 0.5,
+"importance": "Low",
+"do": "Read once: Pinctada, nacreous layer, Cliona.",
+"risk": "Not named in your syllabus. It came in three other papers, never in yours. The line 'economically important aquatic animals' could cover it."
+},
+{
+"chapter": "Immunology",
+"name": "Antigens and haptens",
+"named": true,
+"by": {
+"S": 0,
+"E": 2,
+"L": 0,
+"P": 0,
+"A": 1
+},
+"total": 3,
+"papers": 2,
+"marks": 3.5,
+"list": [
+{
+"p": "A",
+"n": 51,
+"q": "Small molecules that elicit an immune response when bound to a carrier protein are called:",
+"a": "Hapten"
+},
+{
+"p": "E",
+"n": 79,
+"q": "Haptens:",
+"a": "All of these"
+},
+{
+"p": "E",
+"n": 95,
+"q": "In addition to adjuvant, generation of anti-hapten antibodies will require:",
+"a": "Injection of hapten covalently coupled with a protein into mice"
+}
+],
+"score": 5.0,
+"priority": "LOW",
+"expected": 0.9,
+"importance": "Low",
+"do": "Learn antigen, epitope, hapten, carrier and adjuvant.",
+"risk": "Haptens came in your own paper and twice in 2018. Learn them together with antibodies."
+},
+{
+"chapter": "Chordata",
+"name": "General chordate characters",
+"named": true,
+"by": {
+"S": 0,
+"E": 3,
+"L": 1,
+"P": 0,
+"A": 0
+},
+"total": 4,
+"papers": 2,
+"marks": 4.5,
+"list": [
+{
+"p": "L",
+"n": 15,
+"q": "The ureters of opisthonephric kidneys represent:",
+"a": "Wolffian duct in both the sexes"
+},
+{
+"p": "E",
+"n": 12,
+"q": "Hepatic portal system is present in all:",
+"a": "Amniotes and anamniotes"
+},
+{
+"p": "E",
+"n": 19,
+"q": "Read the statements and choose the correct series of statements. Statement 1: Ichthyophis coils around their eggs to protect them; Statement 2: Ichthyophis is a reptile; Statement 3: Ichthyophis lives in burrow; Statement 4: Foam nests are example of parental care; Statement 5: Rhacophorus builds foam nests; Statement 6: Parental care is not naturally selected",
+"a": "1, 3, 4, 5"
+},
+{
+"p": "E",
+"n": 22,
+"q": "Which characteristic separates chordates from all other animals?",
+"a": "Post anal tail"
+}
+],
+"score": 4.5,
+"priority": "LOW",
+"expected": 0.5,
+"importance": "Low",
+"do": "Learn notochord, dorsal nerve cord, gill slits and tail behind the anus.",
+"risk": "Only in 2018 and 2021, but it is the base for the whole of Chordata, which gave 12 questions in your paper."
+},
+{
+"chapter": "Annelida",
+"name": "Leech and other annelids",
+"named": true,
+"by": {
+"S": 0,
+"E": 0,
+"L": 0,
+"P": 1,
+"A": 1
+},
+"total": 2,
+"papers": 2,
+"marks": 3.0,
+"list": [
+{
+"p": "A",
+"n": 4,
+"q": "Female genital opening of Hirudinaria is present in:",
+"a": "2nd annule of 11th segment"
+},
+{
+"p": "P",
+"n": 3,
+"q": "Which of the following coelom originates from the splitting of mesoderm and is present in annelids?",
+"a": "Schizocoelom"
+}
+],
+"score": 4.5,
+"priority": "LOW",
+"expected": 0.7,
+"importance": "Low",
+"do": "Learn the segments, genital openings, nephridia and suckers.",
+"risk": "Your own paper asked 1 question on it (Q4), about an exact number. Leaving it out risks 1.5 marks."
+},
+{
+"chapter": "Cytology",
+"name": "Microscopes",
+"named": false,
+"by": {
+"S": 0,
+"E": 0,
+"L": 0,
+"P": 1,
+"A": 1
+},
+"total": 2,
+"papers": 2,
+"marks": 3.0,
+"list": [
+{
+"p": "A",
+"n": 21,
+"q": "The microscope that made it possible for biologists to study living cells and how they proliferate through cell division:",
+"a": "Phase contrast microscope"
+},
+{
+"p": "P",
+"n": 91,
+"q": "The resolution power of transmission electron microscope is of the sub nanometer level. This is because:",
+"a": "The electron beams used in electron microscope have much shorter wavelength than visible light"
+}
+],
+"score": 4.5,
+"priority": "LOW",
+"expected": 0.7,
+"importance": "Low",
+"do": "Read once: phase contrast for living cells, electron microscope for organelles.",
+"risk": "Not named in your syllabus, but your own paper asked one question (Q21)."
+},
+{
+"chapter": "Porifera",
+"name": "Sycon and other sponges",
+"named": true,
+"by": {
+"S": 0,
+"E": 0,
+"L": 0,
+"P": 1,
+"A": 1
+},
+"total": 2,
+"papers": 2,
+"marks": 3.0,
+"list": [
+{
+"p": "A",
+"n": 2,
+"q": "The cells surrounding the osculum in Sycon is:",
+"a": "Myocytes"
+},
+{
+"p": "P",
+"n": 4,
+"q": "Internal buds in sponges that are formed during unfavourable conditions are known as:",
+"a": "Gemmules"
+}
+],
+"score": 4.5,
+"priority": "LOW",
+"expected": 0.7,
+"importance": "Low",
+"do": "Learn the canal system, cell types and gemmules.",
+"risk": "Your own paper asked 1 question on it (Q2). Leaving it out risks 1.5 marks."
+},
+{
+"chapter": "Endocrinology",
+"name": "Thyroid and parathyroid",
+"named": true,
+"by": {
+"S": 2,
+"E": 0,
+"L": 1,
+"P": 0,
+"A": 0
+},
+"total": 3,
+"papers": 2,
+"marks": 3.5,
+"list": [
+{
+"p": "L",
+"n": 53,
+"q": "Which one of the following hormones is responsible for mobilizing calcium from bone and increasing urinary excretion of phosphate?",
+"a": "Parathormone"
+},
+{
+"p": "S",
+"n": 22,
+"q": "If insufficient PTH is produced, the blood calcium level drops, resulting in ______.",
+"a": "Tetany, where the body shakes from continuous muscle contraction"
+},
+{
+"p": "S",
+"n": 65,
+"q": "Calcitonin ______.",
+"a": "All of the above"
+}
+],
+"score": 3.5,
+"priority": "LOW",
+"expected": 0.4,
+"importance": "Low",
+"do": "Learn thyroxine, calcitonin, parathormone, goitre, cretinism, myxoedema and Graves' disease.",
+"risk": "The syllabus names the thyroid, and Q83 of your own paper matched hormone diseases such as Gull's disease."
+},
+{
+"chapter": "Immunology",
+"name": "Antigen-antibody reaction",
+"named": true,
+"by": {
+"S": 0,
+"E": 0,
+"L": 0,
+"P": 0,
+"A": 1
+},
+"total": 1,
+"papers": 1,
+"marks": 1.5,
+"list": [
+{
+"p": "A",
+"n": 53,
+"q": "Agglutination reaction is more sensitive than precipitation for the detection of:",
+"a": "Antigens"
+}
+],
+"score": 3.0,
+"priority": "LOW",
+"expected": 0.6,
+"importance": "Low",
+"do": "Learn agglutination, precipitation, neutralization and opsonization, one line each.",
+"risk": "Asked once, and that was in your own exam (Q53). Do not leave it out."
+},
+{
+"chapter": "Ecology",
+"name": "Food chain, food web and trophic levels",
+"named": true,
+"by": {
+"S": 1,
+"E": 0,
+"L": 0,
+"P": 0,
+"A": 0
+},
+"total": 1,
+"papers": 1,
+"marks": 1,
+"list": [
+{
+"p": "S",
+"n": 45,
+"q": "The total amount of energy that is converted to organic compounds in a given area per unit of time is called the:",
+"a": "Gross primary productivity"
+}
+],
+"score": 1.0,
+"priority": "LOW",
+"expected": 0.1,
+"importance": "Low",
+"do": "Learn the trophic levels, the 10% law and the three pyramids.",
+"risk": "Your syllabus gives it a full line and your last paper did not ask it. It can come back, and it is easy marks."
+},
+{
+"chapter": "Chordata",
+"name": "Cyclostomes",
+"named": true,
+"by": {
+"S": 0,
+"E": 0,
+"L": 0,
+"P": 0,
+"A": 0
+},
+"total": 0,
+"papers": 0,
+"marks": 0,
+"list": [],
+"score": 0.0,
+"priority": "LOW",
+"expected": 0.0,
+"importance": "Low",
+"do": "Learn 5 points: no jaws, round sucking mouth, no paired fins, 7 pairs of gill slits in Petromyzon, ammocoete larva.",
+"risk": "Never asked in these five papers, but your syllabus names it, so a first question is possible."
+},
+{
+"chapter": "Endocrinology",
+"name": "Pancreas hormones",
+"named": true,
+"by": {
+"S": 0,
+"E": 0,
+"L": 0,
+"P": 0,
+"A": 0
+},
+"total": 0,
+"papers": 0,
+"marks": 0,
+"list": [],
+"score": 0.0,
+"priority": "LOW",
+"expected": 0.0,
+"importance": "Low",
+"do": "Learn insulin, glucagon and somatostatin with their cells, and diabetes mellitus.",
+"risk": "No question was only about them, but your syllabus names the pancreas. It takes about 15 minutes."
+}
+],
+"outside": [
+{
+"name": "Genetic engineering and laboratory methods",
+"by": {
+"S": 2,
+"E": 22,
+"L": 14,
+"P": 13,
+"A": 0
+},
+"total": 51
+},
+{
+"name": "Gene control, mutation, microbes and viruses",
+"by": {
+"S": 6,
+"E": 14,
+"L": 10,
+"P": 7,
+"A": 0
+},
+"total": 37
+},
+{
+"name": "Evolution and taxonomy",
+"by": {
+"S": 9,
+"E": 5,
+"L": 7,
+"P": 8,
+"A": 0
+},
+"total": 29
+},
+{
+"name": "Pollution, conservation and wider ecology",
+"by": {
+"S": 8,
+"E": 11,
+"L": 5,
+"P": 3,
+"A": 0
+},
+"total": 27
+},
+{
+"name": "Animal behaviour",
+"by": {
+"S": 9,
+"E": 2,
+"L": 2,
+"P": 2,
+"A": 0
+},
+"total": 15
+},
+{
+"name": "Statistics and research method",
+"by": {
+"S": 0,
+"E": 3,
+"L": 2,
+"P": 3,
+"A": 0
+},
+"total": 8
+},
+{
+"name": "Other",
+"by": {
+"S": 4,
+"E": 1,
+"L": 1,
+"P": 1,
+"A": 0
+},
+"total": 7
+}
+],
+"outsideRisk": "These areas filled 174 of the 465 questions in the PGT and lecturer papers, but none of the 100 questions in your own paper. Your syllabus does not name them. The risk is small, not zero: read the short list of repeated ones once.",
+"repeated": [
+{
+"q": "Common ancestral larva of echinoderms, hemichordates and chordates",
+"a": "Dipleurula",
+"refs": [
+{
+"p": "A",
+"n": 16
+},
+{
+"p": "P",
+"n": 14
+},
+{
+"p": "L",
+"n": 17
+}
+],
+"times": 3,
+"papers": 3,
+"own": true
+},
+{
+"q": "Hormone that restarts meiosis in amphibian oocytes",
+"a": "Progesterone",
+"refs": [
+{
+"p": "A",
+"n": 46
+},
+{
+"p": "E",
+"n": 108
+}
+],
+"times": 2,
+"papers": 2,
+"own": true
+},
+{
+"q": "Animal called the sea squirt",
+"a": "Herdmania",
+"refs": [
+{
+"p": "A",
+"n": 99
+},
+{
+"p": "L",
+"n": 19
+}
+],
+"times": 2,
+"papers": 2,
+"own": true
+},
+{
+"q": "Hypervariable region of an antibody that binds the antigen",
+"a": "CDR",
+"refs": [
+{
+"p": "A",
+"n": 54
+},
+{
+"p": "L",
+"n": 58
+}
+],
+"times": 2,
+"papers": 2,
+"own": true
+},
+{
+"q": "Not used for induced breeding of carps",
+"a": "Methyltestosterone",
+"refs": [
+{
+"p": "P",
+"n": 48
+},
+{
+"p": "L",
+"n": 69
+}
+],
+"times": 2,
+"papers": 2,
+"own": false
+},
+{
+"q": "Stage at which the mammalian secondary oocyte stops",
+"a": "Metaphase II",
+"refs": [
+{
+"p": "P",
+"n": 56
+},
+{
+"p": "L",
+"n": 71
+}
+],
+"times": 2,
+"papers": 2,
+"own": false
+},
+{
+"q": "Not a step of mRNA processing",
+"a": "RNA silencing",
+"refs": [
+{
+"p": "P",
+"n": 72
+},
+{
+"p": "L",
+"n": 34
+}
+],
+"times": 2,
+"papers": 2,
+"own": false
+},
+{
+"q": "Histone that seals off the nucleosome",
+"a": "H1",
+"refs": [
+{
+"p": "P",
+"n": 73
+},
+{
+"p": "L",
+"n": 32
+}
+],
+"times": 2,
+"papers": 2,
+"own": false
+},
+{
+"q": "Cells that induce the organizer in the amphibian blastula",
+"a": "Nieuwkoop centre",
+"refs": [
+{
+"p": "P",
+"n": 85
+},
+{
+"p": "L",
+"n": 74
+}
+],
+"times": 2,
+"papers": 2,
+"own": false
+},
+{
+"q": "Regeneration of the limb in Salamander",
+"a": "Epimorphosis",
+"refs": [
+{
+"p": "P",
+"n": 87
+},
+{
+"p": "L",
+"n": 75
+}
+],
+"times": 2,
+"papers": 2,
+"own": false
+},
+{
+"q": "Cells of the inner cell mass of the blastocyst",
+"a": "Pluripotent",
+"refs": [
+{
+"p": "P",
+"n": 83
+},
+{
+"p": "L",
+"n": 76
+}
+],
+"times": 2,
+"papers": 2,
+"own": false
+},
+{
+"q": "Single antigenic determinant of the variable region",
+"a": "Idiotope",
+"refs": [
+{
+"p": "P",
+"n": 89
+},
+{
+"p": "E",
+"n": 78
+}
+],
+"times": 2,
+"papers": 2,
+"own": false
+}
+],
+"concepts": [
+{
+"q": "Work of each antibody class",
+"a": "IgG crosses the placenta and starts complement, IgM has five units, IgE causes allergy",
+"refs": [
+{
+"p": "A",
+"n": 50
+},
+{
+"p": "A",
+"n": 56
+},
+{
+"p": "P",
+"n": 81
+},
+{
+"p": "L",
+"n": 55
+},
+{
+"p": "L",
+"n": 56
+},
+{
+"p": "E",
+"n": 86
+}
+],
+"times": 6,
+"papers": 4,
+"own": true
+},
+{
+"q": "Control of the cell cycle by Cdk and cyclin",
+"a": "Cyclin level changes, Cdk becomes active; Cdk2-cyclin E takes the cell into S phase; p21 stops it",
+"refs": [
+{
+"p": "A",
+"n": 22
+},
+{
+"p": "L",
+"n": 24
+},
+{
+"p": "E",
+"n": 44
+},
+{
+"p": "E",
+"n": 46
+},
+{
+"p": "S",
+"n": 48
+}
+],
+"times": 5,
+"papers": 4,
+"own": true
+},
+{
+"q": "Mendel's ratios and counting gametes",
+"a": "Types of gametes = 2 to the power of the heterozygous pairs; test cross gives 1 : 1",
+"refs": [
+{
+"p": "A",
+"n": 92
+},
+{
+"p": "P",
+"n": 57
+},
+{
+"p": "E",
+"n": 34
+},
+{
+"p": "E",
+"n": 35
+},
+{
+"p": "S",
+"n": 21
+}
+],
+"times": 5,
+"papers": 4,
+"own": true
+},
+{
+"q": "What separates in each division, and DNA amount",
+"a": "Homologous chromosomes in anaphase I, chromatids in mitosis and anaphase II; 4C becomes 2C",
+"refs": [
+{
+"p": "P",
+"n": 60
+},
+{
+"p": "L",
+"n": 25
+},
+{
+"p": "L",
+"n": 26
+},
+{
+"p": "E",
+"n": 45
+},
+{
+"p": "E",
+"n": 66
+}
+],
+"times": 5,
+"papers": 3,
+"own": false
+},
+{
+"q": "Adaptations of whales to water",
+"a": "Much myoglobin, retia mirabilia, half of the brain sleeps at a time",
+"refs": [
+{
+"p": "P",
+"n": 16
+},
+{
+"p": "L",
+"n": 11
+},
+{
+"p": "L",
+"n": 14
+},
+{
+"p": "E",
+"n": 15
+}
+],
+"times": 4,
+"papers": 3,
+"own": false
+},
+{
+"q": "Bacterial cell and its DNA",
+"a": "Nucleoid, peptidoglycan wall, supercoiled circular DNA",
+"refs": [
+{
+"p": "P",
+"n": 44
+},
+{
+"p": "L",
+"n": 39
+},
+{
+"p": "E",
+"n": 41
+},
+{
+"p": "E",
+"n": 53
+}
+],
+"times": 4,
+"papers": 3,
+"own": false
+},
+{
+"q": "Larval stages of flukes",
+"a": "Miracidium, sporocyst, redia, cercaria, metacercaria",
+"refs": [
+{
+"p": "A",
+"n": 85
+},
+{
+"p": "P",
+"n": 10
+},
+{
+"p": "E",
+"n": 3
+}
+],
+"times": 3,
+"papers": 3,
+"own": true
+},
+{
+"q": "Lung fishes (Dipnoi)",
+"a": "Gills and lungs in the adult; Lepidosiren is found in South America",
+"refs": [
+{
+"p": "A",
+"n": 10
+},
+{
+"p": "P",
+"n": 11
+},
+{
+"p": "E",
+"n": 20
+}
+],
+"times": 3,
+"papers": 3,
+"own": true
+},
+{
+"q": "Oxygen and haemoglobin",
+"a": "A rise in pH shifts the curve to the left; CO2, heat, acid and BPG shift it to the right",
+"refs": [
+{
+"p": "A",
+"n": 79
+},
+{
+"p": "P",
+"n": 62
+},
+{
+"p": "E",
+"n": 73
+}
+],
+"times": 3,
+"papers": 3,
+"own": true
+},
+{
+"q": "Antigen-presenting cells",
+"a": "Dendritic cells, macrophages and B cells",
+"refs": [
+{
+"p": "A",
+"n": 52
+},
+{
+"p": "P",
+"n": 82
+},
+{
+"p": "E",
+"n": 84
+}
+],
+"times": 3,
+"papers": 3,
+"own": true
+},
+{
+"q": "Haptens and carrier proteins",
+"a": "Too small to cause a response alone; must be joined to a protein",
+"refs": [
+{
+"p": "A",
+"n": 51
+},
+{
+"p": "E",
+"n": 79
+},
+{
+"p": "E",
+"n": 95
+}
+],
+"times": 3,
+"papers": 2,
+"own": true
+},
+{
+"q": "Aldosterone and salt balance",
+"a": "Saves sodium in the distal tubule; released when blood potassium rises",
+"refs": [
+{
+"p": "A",
+"n": 77
+},
+{
+"p": "E",
+"n": 32
+},
+{
+"p": "E",
+"n": 67
+}
+],
+"times": 3,
+"papers": 2,
+"own": true
+},
+{
+"q": "Biological clock",
+"a": "Suprachiasmatic nucleus of the hypothalamus",
+"refs": [
+{
+"p": "P",
+"n": 33
+},
+{
+"p": "E",
+"n": 71
+},
+{
+"p": "E",
+"n": 155
+}
+],
+"times": 3,
+"papers": 2,
+"own": false
+},
+{
+"q": "Carriage of carbon dioxide",
+"a": "Mostly as bicarbonate; chloride shift = Hamburger phenomenon",
+"refs": [
+{
+"p": "L",
+"n": 41
+},
+{
+"p": "E",
+"n": 72
+},
+{
+"p": "E",
+"n": 74
+}
+],
+"times": 3,
+"papers": 2,
+"own": false
+},
+{
+"q": "Blood calcium hormones",
+"a": "Parathormone raises it, calcitonin lowers it; lack of parathormone gives tetany",
+"refs": [
+{
+"p": "L",
+"n": 53
+},
+{
+"p": "S",
+"n": 22
+},
+{
+"p": "S",
+"n": 65
+}
+],
+"times": 3,
+"papers": 2,
+"own": false
+},
+{
+"q": "Larvae of echinoderms",
+"a": "Bipinnaria: starfish; Auricularia: sea cucumber; Echinopluteus: sea urchin",
+"refs": [
+{
+"p": "P",
+"n": 1
+},
+{
+"p": "E",
+"n": 13
+},
+{
+"p": "E",
+"n": 14
+}
+],
+"times": 3,
+"papers": 2,
+"own": false
+},
+{
+"q": "Enzyme inhibition, Km and Vmax",
+"a": "Competitive: Km rises, Vmax same. Non-competitive: Km same, Vmax falls",
+"refs": [
+{
+"p": "A",
+"n": 94
+},
+{
+"p": "P",
+"n": 79
+}
+],
+"times": 2,
+"papers": 2,
+"own": true
+},
+{
+"q": "Lung volumes",
+"a": "Vital capacity + residual volume = total lung capacity",
+"refs": [
+{
+"p": "A",
+"n": 69
+},
+{
+"p": "E",
+"n": 29
+}
+],
+"times": 2,
+"papers": 2,
+"own": true
+},
+{
+"q": "Receptors of protein hormones",
+"a": "On the cell membrane",
+"refs": [
+{
+"p": "A",
+"n": 98
+},
+{
+"p": "S",
+"n": 57
+}
+],
+"times": 2,
+"papers": 2,
+"own": true
+},
+{
+"q": "Green glands of the prawn",
+"a": "Excretory organs, also called antennary glands",
+"refs": [
+{
+"p": "P",
+"n": 7
+},
+{
+"p": "L",
+"n": 16
+}
+],
+"times": 2,
+"papers": 2,
+"own": false
+},
+{
+"q": "Flight adaptations of birds",
+"a": "Same question in both papers, but with different options and answers",
+"refs": [
+{
+"p": "P",
+"n": 19
+},
+{
+"p": "L",
+"n": 10
+}
+],
+"times": 2,
+"papers": 2,
+"own": false
+},
+{
+"q": "Infective stage of Plasmodium",
+"a": "Sporozoite, injected by the mosquito",
+"refs": [
+{
+"p": "E",
+"n": 2
+},
+{
+"p": "S",
+"n": 32
+}
+],
+"times": 2,
+"papers": 2,
+"own": false
+},
+{
+"q": "Smooth ER and poisons",
+"a": "Smooth ER of liver cells makes poisons soluble",
+"refs": [
+{
+"p": "E",
+"n": 62
+},
+{
+"p": "S",
+"n": 46
+}
+],
+"times": 2,
+"papers": 2,
+"own": false
+},
+{
+"q": "Peroxisomes",
+"a": "Oxidase and catalase; hydrogen peroxide",
+"refs": [
+{
+"p": "L",
+"n": 23
+},
+{
+"p": "E",
+"n": 63
+}
+],
+"times": 2,
+"papers": 2,
+"own": false
+},
+{
+"q": "Second messengers",
+"a": "IP3, DAG and cyclic AMP; phosphatidyl inositol itself is not one",
+"refs": [
+{
+"p": "P",
+"n": 68
+},
+{
+"p": "L",
+"n": 54
+}
+],
+"times": 2,
+"papers": 2,
+"own": false
+},
+{
+"q": "Thrombin in clotting",
+"a": "An enzyme that also activates factors V, VIII and XI",
+"refs": [
+{
+"p": "P",
+"n": 61
+},
+{
+"p": "L",
+"n": 42
+}
+],
+"times": 2,
+"papers": 2,
+"own": false
+},
+{
+"q": "Loop of Henle",
+"a": "Water leaves in the descending limb; the ascending limb does not let water pass",
+"refs": [
+{
+"p": "P",
+"n": 64
+},
+{
+"p": "E",
+"n": 99
+}
+],
+"times": 2,
+"papers": 2,
+"own": false
+},
+{
+"q": "Wobble position",
+"a": "Third base of the codon, first base of the anticodon",
+"refs": [
+{
+"p": "P",
+"n": 78
+},
+{
+"p": "L",
+"n": 35
+}
+],
+"times": 2,
+"papers": 2,
+"own": false
+},
+{
+"q": "Chaperones",
+"a": "Heat shock proteins such as Hsp70 help proteins to fold",
+"refs": [
+{
+"p": "P",
+"n": 75
+},
+{
+"p": "S",
+"n": 7
+}
+],
+"times": 2,
+"papers": 2,
+"own": false
+},
+{
+"q": "Filarial worms",
+"a": "Live in lymph vessels; spread by the female Culex mosquito",
+"refs": [
+{
+"p": "L",
+"n": 3
+},
+{
+"p": "E",
+"n": 6
+}
+],
+"times": 2,
+"papers": 2,
+"own": false
+},
+{
+"q": "Keystone species",
+"a": "A few animals with a very large effect on their community",
+"refs": [
+{
+"p": "P",
+"n": 22
+},
+{
+"p": "S",
+"n": 99
+}
+],
+"times": 2,
+"papers": 2,
+"own": false
+},
+{
+"q": "Tissue typing before a transplant",
+"a": "MHC proteins of donor and patient must match",
+"refs": [
+{
+"p": "P",
+"n": 88
+},
+{
+"p": "S",
+"n": 79
+}
+],
+"times": 2,
+"papers": 2,
+"own": false
+}
+],
+"outsideRepeats": [
+{
+"q": "Lectotype and holotype",
+"refs": [
+{
+"p": "P",
+"n": 28
+},
+{
+"p": "L",
+"n": 79
+},
+{
+"p": "S",
+"n": 95
+}
+]
+},
+{
+"q": "Biodiversity hotspots",
+"refs": [
+{
+"p": "L",
+"n": 67
+},
+{
+"p": "E",
+"n": 125
+},
+{
+"p": "S",
+"n": 100
+}
+]
+},
+{
+"q": "Beer-Lambert law and absorbance",
+"refs": [
+{
+"p": "P",
+"n": 94
+},
+{
+"p": "L",
+"n": 92
+},
+{
+"p": "E",
+"n": 163
+}
+]
+},
+{
+"q": "Lysogenic phages",
+"refs": [
+{
+"p": "P",
+"n": 45
+},
+{
+"p": "P",
+"n": 47
+},
+{
+"p": "L",
+"n": 37
+}
+]
+},
+{
+"q": "Formalin as a fixative",
+"refs": [
+{
+"p": "P",
+"n": 99
+},
+{
+"p": "L",
+"n": 94
+}
+]
+},
+{
+"q": "Photochemical smog",
+"refs": [
+{
+"p": "L",
+"n": 64
+},
+{
+"p": "E",
+"n": 123
+}
+]
+},
+{
+"q": "Hardy-Weinberg law",
+"refs": [
+{
+"p": "P",
+"n": 35
+},
+{
+"p": "L",
+"n": 63
+}
+]
+},
+{
+"q": "Dosage compensation of the X chromosome",
+"refs": [
+{
+"p": "E",
+"n": 55
+},
+{
+"p": "S",
+"n": 42
+}
+]
+}
+],
+"rounds": [
+{
+"name": "Round 1",
+"days": "Days 1 to 12",
+"title": "HIGH topics",
+"text": "Study these fully, one block at a time, and take 50 practice questions after each block.",
+"blocks": [
+{
+"days": "Days 1-4",
+"title": "Biochemistry",
+"topics": [
+"Proteins and amino acids",
+"Carbohydrates",
+"Enzymes and coenzymes",
+"DNA structure",
+"RNA and protein synthesis"
+]
+},
+{
+"days": "Days 5-6",
+"title": "Cytology",
+"topics": [
+"Cell organelles and membrane",
+"Mitosis, meiosis and cell cycle"
+]
+},
+{
+"days": "Day 7",
+"title": "Immunology",
+"topics": [
+"Antibodies"
+]
+},
+{
+"days": "Day 8",
+"title": "Embryology",
+"topics": [
+"Sperm, egg and fertilization"
+]
+},
+{
+"days": "Day 9",
+"title": "Chordata and Economic Zoology",
+"topics": [
+"Protochordates and the dipleurula larva",
+"Fish and prawn culture"
+]
+},
+{
+"days": "Days 10-12",
+"title": "Physiology and hormones",
+"topics": [
+"Heart and blood",
+"Respiration and gas transport",
+"Brain and nerves",
+"How hormones work, other hormones"
+]
+}
+]
+},
+{
+"name": "Round 2",
+"days": "Days 13 to 15",
+"title": "The nine animals",
+"text": "Your own paper asked exactly one question on each, 9 questions in all (13.5 marks). Three animals a day, with the Diagrams page. This includes four LOW topics, because they are short.",
+"blocks": [
+{
+"days": "Day 13",
+"title": "Paramecium, Sycon, Aurelia",
+"topics": [
+"Paramecium and other protozoans",
+"Sycon and other sponges",
+"Aurelia and other coelenterates"
+]
+},
+{
+"days": "Day 14",
+"title": "Fasciola, Ascaris, leech",
+"topics": [
+"Fasciola and other flatworms",
+"Ascaris and other roundworms",
+"Leech and other annelids"
+]
+},
+{
+"days": "Day 15",
+"title": "Prawn, Pila, starfish",
+"topics": [
+"Prawn and other arthropods",
+"Pila and other molluscs",
+"Starfish and other echinoderms"
+]
+}
+]
+},
+{
+"name": "Round 3",
+"days": "Days 16 to 21",
+"title": "Other MEDIUM topics",
+"text": "Learn the main facts and the repeated ideas. Topics that your syllabus does not name come last.",
+"blocks": [
+{
+"days": "Days 16-17",
+"title": "Chordata",
+"topics": [
+"Fishes",
+"Mammalia",
+"Reptilia",
+"Aves (birds)"
+]
+},
+{
+"days": "Day 18",
+"title": "Economic Zoology and Embryology",
+"topics": [
+"Honey bee and honey",
+"Silk moth and sericulture",
+"Cleavage and development of frog"
+]
+},
+{
+"days": "Day 19",
+"title": "Physiology and hormones",
+"topics": [
+"Digestion",
+"Kidney",
+"Adrenal",
+"Pituitary and hypothalamus"
+]
+},
+{
+"days": "Day 20",
+"title": "Genetics, Ecology, Lipids, bacteria",
+"topics": [
+"Mendel's laws and ratios",
+"Ecosystem, its parts and types",
+"Light and temperature",
+"Lipids",
+"Prokaryotic and eukaryotic cells"
+]
+},
+{
+"days": "Day 21",
+"title": "Not named in the syllabus: read once",
+"topics": [
+"Immune cells, vaccines and transplants",
+"Stem cells, regeneration and germ layers",
+"Populations, species and conservation",
+"Linkage, sex-linked genes and blood groups"
+]
+}
+]
+},
+{
+"name": "Round 4",
+"days": "Days 22 to 23",
+"title": "Remaining LOW topics",
+"text": "Short notes only, about 15 minutes for each topic.",
+"blocks": [
+{
+"days": "Day 22",
+"title": "Named in your syllabus",
+"topics": [
+"Food chain, food web and trophic levels",
+"Antigen-antibody reaction",
+"Antigens and haptens",
+"Pancreas hormones",
+"Thyroid and parathyroid",
+"Cyclostomes"
+]
+},
+{
+"days": "Day 23",
+"title": "The rest",
+"topics": [
+"Amphibia",
+"General chordate characters",
+"Pearl oyster",
+"Microscopes"
+]
+}
+]
+},
+{
+"name": "Round 5",
+"days": "Days 24 to 28",
+"title": "Repeated questions and full tests",
+"text": "Take one full test a day. Then read only your mistakes and the repeated questions on this page.",
+"blocks": []
+}
+]
+}

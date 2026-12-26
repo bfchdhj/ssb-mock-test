@@ -94,7 +94,7 @@ def _parse_partial_json(text: str) -> dict | None:
     return None
 
 
-def _ollama_json(prompt: str) -> dict | None:
+def _ollama_json(prompt: str, schema: dict = AI_SCHEMA) -> dict | None:
     """Ask the local model; after OLLAMA_TIMEOUT seconds keep what it has written so far."""
     deadline = time.monotonic() + OLLAMA_TIMEOUT
     text = ""
@@ -105,7 +105,7 @@ def _ollama_json(prompt: str) -> dict | None:
             json={
                 "model": OLLAMA_MODEL,
                 "prompt": prompt,
-                "format": AI_SCHEMA,
+                "format": schema,
                 "stream": True,
                 "keep_alive": "10m",
                 "options": {"temperature": 0.3, "num_ctx": 2048, "num_predict": 350},
@@ -183,6 +183,10 @@ def _rule_based(result: dict, strong, weak, mistakes) -> dict:
         )
     strategy.append("Do a first pass on easy questions, mark doubtful ones for review, then revisit them.")
 
+    syllabus = result.get("syllabus")
+    if syllabus:
+        return _syllabus_plan(result, syllabus, level, strategy)
+
     focus = [m["topic"] + f" ({m['subject']})" for m in mistakes] or \
         [w["subject"] for w in weak] or ["Mixed revision of all subjects"]
     improvement = [
@@ -207,21 +211,105 @@ def _rule_based(result: dict, strong, weak, mistakes) -> dict:
             "Read the newspaper / current affairs digest (20 min)",
         ]})
 
-    practice = [
-        {"topic": r["topic"], "question": r["text"], "options": r["options"],
-         "answer": r["correct_option"], "explanation": "Re-attempt this question you missed in the test.",
-         "source": "from your test"}
-        for r in result["review"] if r["outcome"] != "correct" and r["correct_option"]
-    ][:10]
-
     return {
-        "summary": (f"You scored {result['score']:g} out of {result['max_score']:g} marks with "
-                    f"{result['correct']} correct, {result['wrong']} wrong and {result['unanswered']} "
-                    f"unanswered (accuracy {result['accuracy']:g}%). {level}"),
+        "summary": _score_summary(result, level),
         "overall_assessment": level,
         "improvement_topics": improvement,
         "study_plan": plan,
-        "practice_questions": practice,
+        "practice_questions": _missed_questions(result),
+        "exam_strategy": strategy,
+    }
+
+
+def _score_summary(result: dict, level: str) -> str:
+    return (f"You scored {result['score']:g} out of {result['max_score']:g} marks with "
+            f"{result['correct']} correct, {result['wrong']} wrong and {result['unanswered']} "
+            f"unanswered (accuracy {result['accuracy']:g}%). {level}")
+
+
+def _missed_questions(result: dict, subjects: list[str] | None = None) -> list[dict]:
+    """Questions to re-attempt; those from the given subjects come first."""
+    missed = [r for r in result["review"] if r["outcome"] != "correct" and r["correct_option"]]
+    if subjects:
+        order = {s: i for i, s in enumerate(subjects)}
+        missed.sort(key=lambda r: order.get(r["subject"], len(order)))
+    return [
+        {"topic": r["topic"], "question": r["text"], "options": r["options"],
+         "answer": r["correct_option"], "explanation": r.get("explanation") or "Re-attempt this question you missed in the test.",
+         "source": "from your test"}
+        for r in missed[:10]
+    ]
+
+
+def _names(items: list[str], limit: int = 3) -> str:
+    shown = items[:limit]
+    more = len(items) - len(shown)
+    return ", ".join(shown) + (f" and {more} more" if more else "")
+
+
+def syllabus_priorities(syllabus: dict) -> list[dict]:
+    """Tested units with something to gain: clearly weak ones first, then by marks lost.
+
+    A unit with only one or two questions is not enough evidence to come first.
+    """
+    return sorted((u for u in syllabus["units"] if u["status"] in ("focus", "improve")),
+                  key=lambda u: (not (u["status"] == "focus" and u["total"] >= 3), -u["marks_lost"], u["mastery"]))
+
+
+def _to_revise(unit: dict) -> str:
+    """The topics missed in a unit, or its syllabus text when that is more useful."""
+    missed = [t["topic"] for t in unit["topics"] if t["wrong"] or t["unanswered"]]
+    return ", ".join(missed[:3]) if len(unit["topics"]) > 1 and missed else unit["covers"]
+
+
+def _syllabus_plan(result: dict, syllabus: dict, level: str, strategy: list[str]) -> dict:
+    todo = syllabus_priorities(syllabus)
+    focus = [u["unit"] for u in todo if u["status"] == "focus"]
+    improve = [u["unit"] for u in todo if u["status"] == "improve"]
+    strong = [u["unit"] for u in syllabus["units"] if u["status"] == "strong"]
+    untested = [u for u in syllabus["units"] if u["status"] == "not_tested"]
+
+    parts = [_score_summary(result, level)]
+    if focus:
+        parts.append(f"In the {syllabus['exam']} syllabus, focus first on {_names(focus)}.")
+    if improve:
+        parts.append(f"You can still improve {_names(improve)}.")
+    if strong:
+        parts.append(f"Keep up {_names(strong)}.")
+
+    # One day per unit; units this paper did not test fill the days that are left.
+    days = [(u, True) for u in todo[:6]]
+    if len(todo) == 1:  # a paper on one unit: one day per weak topic
+        u = todo[0]
+        weak = [t for t in u["topics"] if t["mastery"] < STRONG_THRESHOLD][:6]
+        days = [({**u, "unit": f"{u['unit']} - {t['topic']}", "topics": [], "covers": t["topic"], "wrong": t["wrong"],
+                  "unanswered": t["unanswered"]}, True) for t in weak] or days
+    days += [(u, False) for u in untested[: 6 - len(days)]]
+    plan = []
+    for u, tested in days:
+        missed = u["wrong"] + u["unanswered"]
+        plan.append({"day": f"Day {len(plan) + 1}", "focus": u["unit"], "tasks": [
+            f"Revise from the syllabus: {_to_revise(u)} (60 min)",
+            f"Solve 25 MCQs on {u['unit']} (40 min)",
+            f"Re-attempt the {missed} question{'s' if missed != 1 else ''} you missed in this unit" if tested
+            else "This unit was not in your test, so check yourself with a short quiz",
+        ]})
+    if not plan:
+        plan.append({"day": "Day 1", "focus": "Mixed revision of the full syllabus", "tasks": ["Revise short notes of every unit"]})
+    plan.append({"day": f"Day {len(plan) + 1}", "focus": "Full-length timed mock test", "tasks": [
+        "Attempt a complete mock under exam conditions", "Analyse every mistake and update your notes"]})
+
+    return {
+        "summary": " ".join(parts),
+        "overall_assessment": level,
+        "improvement_topics": [
+            {"topic": u["unit"], "subject": _to_revise(u),
+             "reason": f"{u['correct']} of {u['total']} correct, {u['marks_lost']:g} marks lost",
+             "priority": "High" if u["status"] == "focus" else "Medium"}
+            for u in todo[:8]
+        ],
+        "study_plan": plan,
+        "practice_questions": _missed_questions(result, [u["unit"] for u in todo]),
         "exam_strategy": strategy,
     }
 
@@ -229,10 +317,16 @@ def _rule_based(result: dict, strong, weak, mistakes) -> dict:
 # ------------------------------------------------------------------ main entry
 
 def _build_prompt(candidate: str, result: dict, strong, weak, mistakes, level: str) -> str:
-    topics = "; ".join(f"{i}. {m['topic']} ({m['subject']})" for i, m in enumerate(mistakes[:3], start=1))
+    syllabus = result.get("syllabus")
+    if syllabus:
+        todo = [(u["unit"], _to_revise(u)) for u in syllabus_priorities(syllabus)[:3]]
+    else:
+        todo = [(m["topic"], m["subject"]) for m in mistakes[:3]]
+    topics = "; ".join(f"{i}. {name} ({detail})" for i, (name, detail) in enumerate(todo, start=1))
     return (
         "You are a mentor for Indian competitive written examinations with negative marking.\n"
-        f"Candidate: {candidate}. Result: {level}\n"
+        + (f"Exam: {syllabus['exam']}. Stay strictly within the syllabus topics named below.\n" if syllabus else "")
+        + f"Candidate: {candidate}. Result: {level}\n"
         f"Strong subjects: {', '.join(s['subject'] for s in strong) or 'none yet'}.\n"
         f"Weak subjects: {', '.join(s['subject'] for s in weak[:5]) or 'none'}.\n"
         f"Topics to improve: {topics or 'none'}.\n"

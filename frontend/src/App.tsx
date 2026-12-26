@@ -1,10 +1,14 @@
 import { lazy, Suspense } from 'react'
 import { NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import DiagramsMenu from './components/DiagramsMenu'
 import Welcome from './pages/Welcome'
 import Exam from './pages/Exam'
 import { Spinner } from './components/ui'
 
 const ResultPage   = lazy(() => import('./pages/Result'))
+const Daily        = lazy(() => import('./pages/Daily'))
+const Analysis     = lazy(() => import('./pages/Analysis'))
+const Diagrams     = lazy(() => import('./pages/Diagrams'))
 const History      = lazy(() => import('./pages/History'))
 const AdminPapers  = lazy(() => import('./pages/AdminPapers'))
 const AdminPaperEdit = lazy(() => import('./pages/AdminPaperEdit'))
@@ -41,6 +45,9 @@ export default function App() {
             </NavLink>
             <nav className="flex gap-2 flex-wrap">
               <NavItem to="/">Home</NavItem>
+              <NavItem to="/daily">Daily Test</NavItem>
+              <DiagramsMenu />
+              <NavItem to="/analysis">Analysis</NavItem>
               <NavItem to="/history">History</NavItem>
               <NavItem to="/admin">Admin</NavItem>
             </nav>
@@ -52,6 +59,9 @@ export default function App() {
           <Route path="/"                        element={<Welcome />} />
           <Route path="/exam/:attemptId"         element={<Exam />} />
           <Route path="/result/:attemptId"       element={<ResultPage />} />
+          <Route path="/daily"                   element={<Daily />} />
+          <Route path="/analysis"                element={<Analysis />} />
+          <Route path="/diagrams/:id?"           element={<Diagrams />} />
           <Route path="/history"                 element={<History />} />
           <Route path="/admin"                   element={<AdminPapers />} />
           <Route path="/admin/papers/:paperId"   element={<AdminPaperEdit />} />

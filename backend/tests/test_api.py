@@ -116,3 +116,91 @@ def test_published_paper_locked(client):
     assert r.status_code == 409
     client.post("/api/attempts", json={"paper_id": paper["id"], "candidate_name": "Someone"})
     assert client.delete(f"/api/admin/papers/{paper['id']}", headers=ADMIN).status_code == 409
+
+
+def _docx(rows):
+    import io
+    import zipfile
+    w = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
+    cell = "<w:tc><w:p><w:r><w:t>{}</w:t></w:r></w:p></w:tc>"
+    table = "".join("<w:tr>" + "".join(cell.format(c) for c in row) + "</w:tr>" for row in rows)
+    out = io.BytesIO()
+    with zipfile.ZipFile(out, "w") as z:
+        z.writestr("word/document.xml",
+                   f"<w:document {w}><w:body><w:p><w:r><w:t>Answer Key</w:t></w:r></w:p>"
+                   f"<w:tbl>{table}</w:tbl></w:body></w:document>")
+    return out.getvalue()
+
+
+def _upload_with_key(client, name, data, text=""):
+    with open(SAMPLES / "sample_paper.pdf", "rb") as f:
+        return client.post("/api/admin/papers/upload", headers=ADMIN, data={"answer_key_text": text},
+                           files={"file": ("p.pdf", f, "application/pdf"), "answer_key_file": (name, data)})
+
+
+def test_attach_word_answer_key_with_paper(client):
+    data = _docx([["No.", "Answer", "No.", "Answer"], ["1", "A", "3", "B"], ["2", "A", "4", "D"]])
+    p = _upload_with_key(client, "key.docx", data, text="4-B").json()
+    assert [q["correct_option"] for q in p["questions"][:5]] == ["A", "A", "B", "B", None]  # typed answer wins
+    assert any("key.docx: 4 of 18" in n for n in p["extraction_notes"])
+
+
+def test_unusable_answer_key_keeps_the_paper(client):
+    r = _upload_with_key(client, "key.docx", b"not a word file")
+    assert r.status_code == 200 and len(r.json()["questions"]) == 18
+    assert any("could not be used" in n for n in r.json()["extraction_notes"])
+    assert _upload_with_key(client, "key.exe", b"x").status_code == 400
+
+
+def test_attach_word_answer_key_on_review_page(client):
+    pid = _upload_with_key(client, "key.txt", b"1-A").json()["id"]
+    r = client.post(f"/api/admin/papers/{pid}/answer-key", headers=ADMIN,
+                    files={"file": ("key.docx", _docx([["2", "C"]]))})
+    assert r.status_code == 200 and r.json()["applied"] == 1
+
+
+def test_papers_are_grouped_by_exam(client):
+    assert client.get("/api/exams").json() == ["SSB-Lab Assistant Zoology", "SSB-TGT", "Sample Test"]
+    with open(SAMPLES / "sample_paper.pdf", "rb") as f:
+        p = client.post("/api/admin/papers/upload", headers=ADMIN, files={"file": ("p.pdf", f, "application/pdf")},
+                        data={"exam": "SSB-TGT", "answer_key_text": (SAMPLES / "answer_key.txt").read_text()}).json()
+    assert p["exam"] == "SSB-TGT"
+    client.post(f"/api/admin/papers/{p['id']}/publish", headers=ADMIN)
+
+    def listed():
+        return next(t["exam"] for t in client.get("/api/tests").json() if t["id"] == p["id"])
+
+    assert listed() == "SSB-TGT"
+    url = f"/api/admin/papers/{p['id']}/exam"
+    assert client.put(url, headers=ADMIN, json={"exam": "SSB-Lab Assistant Zoology"}).status_code == 200  # while published
+    assert listed() == "SSB-Lab Assistant Zoology"
+    assert client.put(url, headers=ADMIN, json={"exam": "Other"}).status_code == 422
+    assert client.put(url, json={"exam": "SSB-TGT"}).status_code == 401
+    r = client.post("/api/admin/papers", headers=ADMIN, json={"title": "Blank", "exam": "SSB-TGT"})
+    assert r.json()["exam"] == "SSB-TGT"
+
+
+def test_old_database_gets_the_exam_column(monkeypatch, tmp_path):
+    from sqlalchemy import create_engine, text
+
+    from app import database
+    old = create_engine(f"sqlite:///{tmp_path}/old.db")
+    with old.begin() as c:
+        c.execute(text("CREATE TABLE papers (id INTEGER PRIMARY KEY, title VARCHAR(200))"))
+        c.execute(text("INSERT INTO papers (title) VALUES ('Zoology')"))
+    monkeypatch.setattr(database, "engine", old)
+    database.upgrade_database()
+    database.upgrade_database()  # running it again changes nothing
+    with old.connect() as c:
+        assert c.execute(text("SELECT title, exam FROM papers")).all() == [("Zoology", "SSB-Lab Assistant Zoology")]
+
+
+def test_papers_follow_a_renamed_exam(client):
+    from sqlalchemy import text
+
+    from app import database
+    pid = client.post("/api/admin/papers", headers=ADMIN, json={"title": "Old name"}).json()["id"]
+    with database.engine.begin() as c:
+        c.execute(text("UPDATE papers SET exam = 'SSB-Lab Assistant' WHERE id = :i"), {"i": pid})
+    database.upgrade_database()
+    assert client.get(f"/api/admin/papers/{pid}", headers=ADMIN).json()["exam"] == "SSB-Lab Assistant Zoology"

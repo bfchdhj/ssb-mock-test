@@ -117,7 +117,7 @@ and new practice questions. Runs fully offline through Ollama.
 comparison of any two tests, and the AI recommendations saved with each test.
 
 **Admin** – PDF upload with automatic question/option extraction (text PDFs and scanned PDFs via
-OCR), automatic subject/topic tagging, answer key by paste, file (txt/csv/pdf) or per question,
+OCR), automatic subject/topic tagging, answer key by paste, attached document (PDF, Word, photo, txt, csv) or per question,
 an "Answer Key" section inside the PDF is detected automatically, full review/edit before
 publishing. Published papers that candidates have taken are locked, so results stay consistent.
 
@@ -217,3 +217,14 @@ frontend/src/
 
 AI-generated full mock tests, subject-wise tests, difficulty levels, leaderboard, detailed
 explanations, per-day study reminders.
+
+## Daily test and question bank
+
+`/daily` gives each candidate 100 new questions a day (SSB Lab Assistant Zoology syllabus), 50-question practice
+on one chapter, the weak chapters or the whole syllabus, a progress chart and a 7-day study plan.
+
+- Questions are built from checked facts in `backend/app/bank/*.txt`, not written by the language model, so the
+  answer key can be trusted. The format is explained at the top of `backend/app/question_bank.py`; add lines to
+  the text files to get more questions, then run `pytest` to check them.
+- Questions per chapter follow the last Lab Assistant paper (`BLUEPRINT`) and move towards the candidate's weak chapters.
+- Facts are not repeated until the bank is used up; facts answered wrongly come back earlier in a new form.

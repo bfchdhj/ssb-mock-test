@@ -16,7 +16,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   )
 }
 
-export default function AnalysisView({ analysis }: { analysis: Analysis }) {
+export default function AnalysisView({ analysis, bySyllabus = false }: { analysis: Analysis; bySyllabus?: boolean }) {
   const [revealed, setRevealed] = useState<Record<number, boolean>>({})
   return (
     <div className="space-y-4">
@@ -32,7 +32,8 @@ export default function AnalysisView({ analysis }: { analysis: Analysis }) {
         )}
       </Section>
 
-      <div className="grid gap-4 md:grid-cols-2">
+      {/* The syllabus check above already shows strong and weak units. */}
+      {!bySyllabus && <div className="grid gap-4 md:grid-cols-2">
         <Section title="✔ Strong subjects">
           {analysis.strong_subjects.length === 0 ? <p className="text-sm text-slate-500">No subject reached 70% mastery yet – keep practising.</p> : (
             <ul className="space-y-2 text-sm">
@@ -51,13 +52,13 @@ export default function AnalysisView({ analysis }: { analysis: Analysis }) {
             </ul>
           )}
         </Section>
-      </div>
+      </div>}
 
       <Section title="Topics with the most mistakes">
         {analysis.top_mistake_topics.length === 0 ? <p className="text-sm text-slate-500">No mistakes – excellent!</p> : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="text-xs text-slate-500 uppercase"><tr><th className="py-1.5">Topic</th><th>Subject</th><th className="text-right">Wrong</th><th className="text-right">Skipped</th><th className="text-right">Mastery</th></tr></thead>
+              <thead className="text-xs text-slate-500 uppercase"><tr><th className="py-1.5">Topic</th><th>{bySyllabus ? 'Syllabus unit' : 'Subject'}</th><th className="text-right">Wrong</th><th className="text-right">Skipped</th><th className="text-right">Mastery</th></tr></thead>
               <tbody>
                 {analysis.top_mistake_topics.map((t) => (
                   <tr key={t.subject + t.topic} className="border-t border-slate-100">

@@ -1,0 +1,502 @@
+@Biochemistry and Molecular Biology|Enzymes|M|{x} are enzymes that:|Enzymes that {y} are called:
+Oxidoreductases|catalyse oxidation-reduction reactions
+Transferases|move a group from one molecule to another
+Hydrolases|break bonds by adding water
+Lyases|remove groups without adding water, often leaving a double bond
+Isomerases|rearrange atoms within a molecule
+Ligases|join two molecules using energy from ATP
+@Biochemistry and Molecular Biology|Enzymes|M|{x} belongs to the enzyme class:|Which enzyme belongs to the class {y}?
+Lactate dehydrogenase|oxidoreductases
+Hexokinase|transferases
+Pepsin|hydrolases
+Aldolase|lyases
+Phosphohexose isomerase|isomerases
+Glutamine synthetase|ligases
+@Biochemistry and Molecular Biology|Enzymes|M|The coenzyme formed from {x} is:|The coenzyme {y} is formed from:
+thiamine (vitamin B1)|TPP
+riboflavin (vitamin B2)|FAD
+niacin (vitamin B3)|NAD
+pantothenic acid (vitamin B5)|coenzyme A
+pyridoxine (vitamin B6)|PLP (pyridoxal phosphate)
+folic acid|THF (tetrahydrofolate)
+@Biochemistry and Molecular Biology|Enzymes|H|The metal needed for the activity of {x} is:|Which enzyme needs {y} for its activity?
+carbonic anhydrase|zinc
+urease|nickel
+hexokinase|magnesium
+catalase|iron
+arginase|manganese
+glutathione peroxidase|selenium
+@Biochemistry and Molecular Biology|Enzymes|H|In enzyme study, {x} is credited to:|In enzyme study, {y} is known for:
+the term enzyme|Wilhelm Kuhne
+the lock and key model|Emil Fischer
+the induced fit model|Daniel Koshland
+the first crystallization of an enzyme (urease)|James Sumner
+the discovery of zymase in yeast extract|Eduard Buchner
+@Biochemistry and Molecular Biology|Carbohydrates|E|{x} is a:|Which of these sugars is a {y}?
+Glyceraldehyde|triose
+Erythrose|tetrose
+Ribose|pentose
+Glucose|hexose
+Sedoheptulose|heptose
+@Biochemistry and Molecular Biology|Carbohydrates|M|{x} is known as the:|Which carbohydrate is known as the {y}?
+Glycogen|storage polysaccharide of animals
+Starch|storage polysaccharide of plants
+Cellulose|main structural material of plant cell walls
+Chitin|carbohydrate of the insect exoskeleton
+Inulin|fructose polymer stored in dahlia tubers
+Heparin|natural anticoagulant polysaccharide
+@Biochemistry and Molecular Biology|Carbohydrates|M|With iodine solution, {x} gives:|
+starch|a blue-black colour
+glycogen|a reddish-brown colour
+cellulose|no colour
+!a brick-red precipitate
+!a purple ring
+@Biochemistry and Molecular Biology|Proteins|M|The {x} test is used to detect:|Which test is used to detect {y}?
+Benedict's|reducing sugars
+Biuret|proteins (peptide bonds)
+Ninhydrin|free amino acids
+Iodine|starch
+Sudan III|fats
+Seliwanoff's|ketose sugars
+@Biochemistry and Molecular Biology|Proteins|M|{x} is an amino acid with:|Which amino acid has {y}?
+Lysine|a basic side chain
+Aspartic acid|an acidic side chain
+Serine|a hydroxyl group in its side chain
+Cysteine|a sulphur-containing side chain
+Phenylalanine|an aromatic ring
+Glycine|no asymmetric (chiral) carbon atom
+Proline|an imino group
+@Biochemistry and Molecular Biology|Proteins|M|The {x} structure of a protein is:|Which level of protein structure is {y}?
+primary|the sequence of its amino acids
+secondary|local folding into alpha-helix and beta-sheet
+tertiary|the overall three-dimensional folding of one chain
+quaternary|the arrangement of two or more polypeptide chains
+@Biochemistry and Molecular Biology|Proteins|E|{x} is a protein mainly concerned with:|Which protein is mainly concerned with {y}?
+Haemoglobin|oxygen transport
+Collagen|strength of connective tissue
+Keratin|forming hair and nails
+Myosin|muscle contraction
+Ferritin|storing iron
+Immunoglobulin|defence of the body
+Casein|nourishment in milk
+@Biochemistry and Molecular Biology|Lipids|M|{x} is best described as:|Which lipid is best described as {y}?
+Triglyceride|the main storage fat of the body
+Cholesterol|the precursor of steroid hormones
+Lecithin|a phospholipid of cell membranes
+Sphingomyelin|a major lipid of the myelin sheath
+Cerebroside|a glycolipid of the brain
+Wax|an ester of a fatty acid with a long-chain alcohol
+@Biochemistry and Molecular Biology|Lipids|H|{x} acid is a fatty acid with:|Which fatty acid has {y}?
+Palmitic|16 carbons and no double bond
+Stearic|18 carbons and no double bond
+Oleic|18 carbons and one double bond
+Linoleic|18 carbons and two double bonds
+Linolenic|18 carbons and three double bonds
+Arachidonic|20 carbons and four double bonds
+@Biochemistry and Molecular Biology|DNA and RNA|E|The main job of {x} is:|Which type of RNA is concerned with {y}?
+mRNA|carrying the message for a protein from DNA
+tRNA|bringing amino acids to the ribosome
+rRNA|forming the ribosome and peptide bonds
+snRNA|removing introns
+miRNA|silencing of genes
+@Biochemistry and Molecular Biology|DNA and RNA|H|{x} rRNA is found in the:|Which rRNA is found in the {y}?
+16S|small subunit of the bacterial ribosome
+23S|large subunit of the bacterial ribosome
+18S|small subunit of the eukaryotic ribosome
+28S|large subunit of the eukaryotic ribosome
+@Biochemistry and Molecular Biology|DNA and RNA|H|In tRNA, the {x} is concerned with:|Which part of tRNA is concerned with {y}?
+anticodon loop|pairing with the codon of mRNA
+3' CCA end|attachment of the amino acid
+D loop|recognition by the aminoacyl-tRNA synthetase
+T-psi-C loop|binding to the ribosome
+@Biochemistry and Molecular Biology|DNA and RNA|M|The scientists linked with {x} are:|Which discovery is linked with {y}?
+the double helix model of DNA|Watson and Crick
+the proof from bacteriophage that DNA is the genetic material|Hershey and Chase
+the proof that DNA replication is semi-conservative|Meselson and Stahl
+the chemical identity of the transforming principle|Avery, MacLeod and McCarty
+the genetic code|Nirenberg and Khorana
+@Biochemistry and Molecular Biology|DNA and RNA|H|The codon {x} is:|Which codon is {y}?
+AUG|the usual start codon
+UAA|the ochre stop codon
+UAG|the amber stop codon
+UGA|the opal stop codon
+#Biochemistry and Molecular Biology|Proteins|proteins
++ Amino acids in proteins are joined by peptide bonds
++ Alpha-helix is held together by hydrogen bonds
++ Alpha-keratin of hair is rich in alpha-helix
++ Denaturation destroys the shape but not the amino acid sequence
++ Proline tends to break an alpha-helix
++ Haemoglobin has four polypeptide chains
++ Proteins of the body are built from L-amino acids
++ Insulin has two chains joined by disulphide bonds
+- Heating a protein breaks all its peptide bonds ~ Heat denatures the shape; peptide bonds need strong acid or enzymes to break.
+- Myoglobin has a quaternary structure ~ Myoglobin is a single chain, so it has no quaternary structure.
+- Proteins contain only carbon, hydrogen and oxygen ~ Proteins also contain nitrogen and often sulphur.
+- Silk fibroin is mainly alpha-helix ~ Silk fibroin is mainly beta-pleated sheet.
+- Glycine has a large aromatic side chain ~ The side chain of glycine is only a hydrogen atom.
+#Biochemistry and Molecular Biology|Carbohydrates|carbohydrates
++ Sucrose is a non-reducing sugar
++ Amylose is an unbranched chain with alpha-1,4 bonds
++ Amylopectin is branched and has alpha-1,6 bonds at the branch points
++ Cellulose has beta-1,4 bonds between glucose units
++ Glycogen is more highly branched than starch
++ Lactose is made of glucose and galactose
++ Hydrolysis of sucrose gives invert sugar
++ Dihydroxyacetone has no chiral carbon atom
+- Sucrose is a reducing sugar ~ Both anomeric carbons of sucrose are used in the bond, so it cannot reduce Benedict's solution.
+- Cellulose has alpha-1,4 bonds ~ Cellulose has beta-1,4 bonds, which human enzymes cannot break.
+- Maltose is made of glucose and fructose ~ Maltose has two glucose units; sucrose has glucose and fructose.
+- Amylose is highly branched ~ Amylose is a straight chain; amylopectin is branched.
+- Glycogen is a storage food of plants ~ Glycogen is stored in animals; plants store starch.
+- Chitin is a protein ~ Chitin is a polymer of N-acetylglucosamine, a carbohydrate derivative.
+#Biochemistry and Molecular Biology|Lipids|lipids
++ Fats give more energy per gram than carbohydrates
++ Lipids are insoluble in water but soluble in organic solvents
++ Unsaturated fatty acids lower the melting point of a fat
++ Phospholipids have a polar head and two non-polar tails
++ Vitamin D is formed from a derivative of cholesterol
++ Linoleic acid is an essential fatty acid
++ A triglyceride has one glycerol and three fatty acids
+- Saturated fatty acids have double bonds ~ Saturated fatty acids have no carbon-carbon double bonds.
+- Cholesterol is found in all plant cell membranes in large amounts ~ Cholesterol is an animal sterol; plants have phytosterols.
+- Fats are stored in the body mainly as phospholipids ~ Fats are stored mainly as triglycerides.
+- Unsaturated fatty acids make membranes more rigid ~ Kinks at double bonds keep the membrane more fluid.
+- Lipids dissolve easily in water ~ Lipids are hydrophobic and dissolve in organic solvents.
+#Biochemistry and Molecular Biology|Enzymes|enzymes
++ Enzymes lower the activation energy of a reaction
++ Most enzymes are proteins
++ Km is the substrate concentration at half the maximum velocity
++ A low Km means high affinity for the substrate
++ In competitive inhibition Km increases and Vmax stays the same
++ In non-competitive inhibition Vmax decreases and Km stays the same
++ Competitive inhibition can be overcome by adding more substrate
++ The protein part of a conjugated enzyme is called the apoenzyme
++ Pepsin works best in a strongly acidic medium
+- Enzymes change the equilibrium of a reaction ~ Enzymes only help it to reach equilibrium faster.
+- Enzymes are used up in the reaction ~ Enzymes are not consumed and can be used again.
+- In competitive inhibition Vmax falls and Km stays the same ~ That is non-competitive inhibition; in competitive inhibition Km rises and Vmax is unchanged.
+- A high Km means high affinity for the substrate ~ A high Km means low affinity.
+- Enzyme activity goes on increasing with temperature without limit ~ Above the optimum temperature the enzyme is denatured.
+- The non-protein part of an enzyme is called the apoenzyme ~ The apoenzyme is the protein part; the non-protein part is the cofactor.
+- All enzymes work best at pH 7 ~ Each enzyme has its own optimum pH; pepsin works near pH 2 and trypsin near pH 8.
+#Biochemistry and Molecular Biology|DNA and RNA|DNA
++ The two strands of DNA are antiparallel
++ Adenine pairs with thymine by two hydrogen bonds
++ Guanine pairs with cytosine by three hydrogen bonds
++ The B form of DNA is a right-handed helix
++ Z-DNA is a left-handed helix
++ DNA rich in G and C has a higher melting temperature
++ The base is joined to the sugar by a glycosidic bond
++ Neighbouring nucleotides are joined by phosphodiester bonds
+- The two strands of DNA run in the same direction ~ The strands are antiparallel, 5' to 3' and 3' to 5'.
+- DNA contains uracil in place of thymine ~ Uracil is found in RNA.
+- Adenine pairs with guanine in DNA ~ Adenine pairs with thymine and guanine with cytosine.
+- The sugar of DNA is ribose ~ DNA has deoxyribose; RNA has ribose.
+- Guanine and cytosine are joined by two hydrogen bonds ~ They are joined by three.
+- Adenine and guanine are pyrimidines ~ They are purines; cytosine, thymine and uracil are pyrimidines.
+#Biochemistry and Molecular Biology|DNA and RNA|RNA
++ rRNA is the most abundant RNA of the cell
++ tRNA is the smallest of the three main types of RNA
++ The secondary structure of tRNA looks like a clover leaf
++ RNA has ribose sugar
++ Prokaryotic mRNA is often polycistronic
++ RNA is broken down by alkali but DNA is not
++ The amino acid is attached to the 3' end of tRNA
++ The Shine-Dalgarno sequence is found in prokaryotic mRNA
+- mRNA is the most abundant RNA of the cell ~ rRNA makes up about 80 per cent of cell RNA.
+- The amino acid is attached to the anticodon of tRNA ~ It is attached to the CCA sequence at the 3' end.
+- Prokaryotic mRNA has a 5' cap and a long poly-A tail ~ These are features of eukaryotic mRNA.
+- RNA is always double stranded ~ RNA is usually single stranded and folds on itself.
+- The bacterial 70S ribosome contains 18S rRNA ~ It has 16S, 23S and 5S rRNA; 18S is found in the eukaryotic 40S subunit.
+=Biochemistry and Molecular Biology|DNA and RNA|H|RNA was first shown to be a genetic material by work on:|Tobacco mosaic virus|Bacteriophage T2|Pneumococcus|Drosophila|Fraenkel-Conrat showed that the RNA of tobacco mosaic virus decides the type of virus made.
+=Biochemistry and Molecular Biology|Enzymes|H|In uncompetitive inhibition of an enzyme:|Both Km and Vmax decrease|Km increases and Vmax is unchanged|Km is unchanged and Vmax decreases|Both Km and Vmax increase|The inhibitor binds only to the enzyme-substrate complex, so both values fall.
+=Biochemistry and Molecular Biology|Enzymes|M|A person on a high carbohydrate diet needs more of the vitamin:|Thiamine|Vitamin K|Vitamin D|Vitamin A|Thiamine forms TPP, the coenzyme for pyruvate dehydrogenase in carbohydrate breakdown.
+@Embryology|Gametes and fertilization|M|In a sperm, the {x}:|Which part of a sperm {y}?
+acrosome|carries enzymes for entering the egg
+nucleus|carries the haploid set of chromosomes
+middle piece|has mitochondria that supply energy
+tail|moves the sperm
+neck|contains the centrioles
+@Embryology|Gametes and fertilization|M|During fertilization, {x} is the:|During fertilization, the {y} is called:
+capacitation|final maturing of sperm in the female tract
+the acrosome reaction|release of enzymes from the tip of the sperm
+the cortical reaction|release of egg granules that keeps out extra sperm
+amphimixis|fusion of the male and female pronuclei
+@Embryology|Gametes and fertilization|H|According to the amount and position of yolk, the egg of {x} is:|A {y} egg is found in:
+an insect|centrolecithal
+a frog|moderately telolecithal (mesolecithal)
+a hen|highly telolecithal (macrolecithal)
+Amphioxus|microlecithal
+@Embryology|Cleavage and development of frog|M|The cleavage seen in {x} is:|Cleavage that is {y} is seen in:
+the frog|holoblastic and unequal
+the hen|meroblastic and discoidal
+insects|superficial
+Amphioxus|holoblastic and almost equal
+@Embryology|Cleavage and development of frog|M|In the frog embryo, the {x} is the:|In the frog embryo, the {y} is called the:
+blastocoel|cavity of the blastula
+archenteron|primitive gut formed during gastrulation
+dorsal lip of the blastopore|region that acts as the primary organizer
+yolk plug|mass of yolk cells seen in the blastopore
+neural plate|thickened ectoderm that forms the nerve cord
+grey crescent|lightly pigmented area opposite the point of sperm entry
+#Embryology|Gametes and fertilization|spermatogenesis and sperm
++ One primary spermatocyte gives four sperms
++ Spermiogenesis changes spermatids into sperms
++ Secondary spermatocytes are haploid
++ The acrosome is formed from the Golgi complex
++ The Nebenkern is formed from mitochondria
++ Sertoli cells nourish the developing sperms
++ Spermatogenesis takes place in the seminiferous tubules
+- One primary spermatocyte gives one sperm ~ It gives four sperms; one primary oocyte gives one ovum.
+- The acrosome is formed from mitochondria ~ The acrosome comes from the Golgi complex.
+- Spermatids divide by meiosis to form sperms ~ Spermatids do not divide; they change shape by spermiogenesis.
+- Leydig cells nourish the developing sperms ~ Sertoli cells do so; Leydig cells secrete testosterone.
+- Primary spermatocytes are haploid ~ Primary spermatocytes are diploid.
+#Embryology|Gametes and fertilization|oogenesis and fertilization
++ One primary oocyte gives one functional ovum
++ The polar bodies receive very little cytoplasm
++ The secondary oocyte of mammals is arrested at metaphase II
++ The zona pellucida surrounds the mammalian oocyte
++ The second polar body is given off after the sperm enters
++ Progesterone restarts meiosis in amphibian oocytes
++ In mammals, fertilization normally takes place in the oviduct
++ Hyaluronidase is present in the acrosome of the sperm
+- One primary oocyte gives four functional ova ~ Only one ovum forms; the others are small polar bodies.
+- The secondary oocyte of mammals is arrested at prophase I ~ Primary oocytes stop at prophase I; the secondary oocyte stops at metaphase II.
+- In mammals, fertilization normally takes place in the uterus ~ It takes place in the ampulla of the oviduct.
+- Polyspermy is normal in human eggs ~ The cortical reaction prevents entry of extra sperms.
+- Oogenesis produces cells of equal size ~ The cytoplasm divides unequally in oogenesis.
+#Embryology|Cleavage and development of frog|the development of the frog
++ The first cleavage is vertical (meridional)
++ The third cleavage is horizontal and nearer the animal pole
++ The point of sperm entry helps to fix the plane of the first cleavage
++ The blastocoel lies in the animal half
++ Gastrulation begins at the dorsal lip of the blastopore
++ The blastopore becomes the anus
++ Thyroxine brings about metamorphosis of the tadpole
++ The young tadpole is mainly herbivorous
+- The third cleavage is vertical ~ The first two are vertical; the third is horizontal and gives 8 cells.
+- The blastopore becomes the mouth ~ The frog is a deuterostome, so the blastopore forms the anus.
+- Cleavage is confined to a small disc ~ That is meroblastic cleavage of the hen; cleavage in the frog is holoblastic.
+- The grey crescent forms at the point of sperm entry ~ It forms on the side opposite to the point of sperm entry.
+- Metamorphosis is brought about by insulin ~ It is brought about by thyroid hormones.
+=Embryology|Gametes and fertilization|H|The amphibian egg protein that attracts sperm (a chemoattractant) is:|Allurin|Bindin|Resact|Fertilizin|Allurin is known from Xenopus; resact and bindin are known from sea urchins.
+=Embryology|Cleavage and development of frog|H|The yolk plug marks which side of the future frog embryo?|Posterior|Anterior|Dorsal|Ventral|The yolk plug lies in the blastopore, which marks the posterior end.
+@Immunology|Antigens and antibodies|E|{x} is the immunoglobulin that:|Which immunoglobulin {y}?
+IgG|crosses the placenta
+IgM|is a pentamer in the blood
+IgA|is found in saliva, tears and mother's milk
+IgE|takes part in allergic reactions
+IgD|acts mainly as a receptor on B cells
+@Immunology|Antigens and antibodies|M|The heavy chain of {x} is of the:|Which immunoglobulin has a heavy chain of the {y}?
+IgG|gamma type
+IgM|mu type
+IgA|alpha type
+IgE|epsilon type
+IgD|delta type
+@Immunology|Antigen-antibody reaction|M|{x} is the reaction in which:|The antigen-antibody reaction in which {y} is called:
+Agglutination|particles or cells carrying antigens clump together
+Precipitation|a soluble antigen forms an insoluble complex
+Neutralization|a toxin or virus is blocked by antibody
+Opsonization|antibody coating helps phagocytes to eat the microbe
+Complement fixation|serum proteins are activated and lyse the target cell
+@Immunology|Antigens and antibodies|M|{x} is:|The term for {y} is:
+An epitope|the part of an antigen that binds an antibody
+A paratope|the part of an antibody that binds an antigen
+A hapten|a small molecule that needs a carrier to cause an immune response
+An adjuvant|a substance that increases the immune response to an antigen
+An allergen|an antigen that causes allergy
+A toxoid|an inactivated toxin used as a vaccine
+@Immunology|Antigen-antibody reaction|M|The {x} test is used for:|Which test is used for {y}?
+Widal|typhoid fever
+Coombs|detecting antibodies on red blood cells
+haemagglutination|blood grouping
+ELISA|measuring antigen or antibody with an enzyme-linked colour change
+radioimmunoassay|measuring antigen with a radioactive label
+@Immunology|Antigens and antibodies|M|The main job of {x} is:|Which cells are mainly concerned with {y}?
+plasma cells|secreting antibodies
+helper T cells|helping other immune cells through CD4
+cytotoxic T cells|killing infected cells through CD8
+mast cells|releasing histamine
+macrophages|engulfing microbes and presenting antigen
+@Immunology|Antigen-antibody reaction|H|Type {x} hypersensitivity is:|{y} is an example or feature of hypersensitivity of type:
+I|the immediate, IgE type (anaphylaxis)
+II|the antibody-dependent cytotoxic type
+III|the immune complex type
+IV|the delayed, T cell type
+@Immunology|Antigens and antibodies|M|{x} immunity is produced by:|Immunity produced by {y} is called:
+Natural active|recovering from an infection
+Artificial active|vaccination
+Natural passive|antibodies passed from mother to child
+Artificial passive|injection of ready-made antiserum
+#Immunology|Antigens and antibodies|antibodies
++ An antibody has two heavy and two light chains
++ The chains are held together by disulphide bonds
++ The antigen-binding sites lie in the Fab part
++ CDRs are the hypervariable regions that bind antigen
++ IgG is the most abundant antibody in the serum
++ IgM is the first antibody made in a primary response
++ Secretory IgA is a dimer
++ Papain cuts IgG into two Fab and one Fc fragments
+- The antigen-binding sites lie in the Fc part ~ They lie in the Fab part; Fc binds to cells and complement.
+- IgM is the only antibody that crosses the placenta ~ Only IgG crosses the placenta.
+- IgE is the most abundant antibody in the serum ~ IgG is the most abundant; IgE is present in traces.
+- An antibody monomer has four heavy chains ~ It has two heavy and two light chains.
+- Pepsin cuts IgG into two Fab and one Fc fragments ~ Papain does this; pepsin gives one F(ab')2.
+- Antibodies are secreted by T cells ~ Antibodies are secreted by plasma cells formed from B cells.
+#Immunology|Antigens and antibodies|antigens
++ Proteins are usually better immunogens than lipids
++ A hapten can bind an antibody but cannot cause a response alone
++ Large and complex molecules are usually more immunogenic
++ The ABO antigens are present on red blood cells
++ One antigen may carry many epitopes
++ Dendritic cells are the best presenters of antigen to naive T cells
+- A hapten alone gives a strong immune response ~ A hapten needs a carrier protein to be immunogenic.
+- Lipids are the strongest immunogens ~ Proteins are the strongest; lipids alone are poor immunogens.
+- The epitope is a part of the antibody ~ The epitope is on the antigen; the paratope is on the antibody.
+- Every antigen has only one epitope ~ Most antigens have many epitopes.
+- Red blood cells present antigen to T cells ~ Dendritic cells, macrophages and B cells present antigen.
+#Immunology|Antigen-antibody reaction|antigen-antibody reactions
++ The binding of antigen and antibody is non-covalent
++ The binding of antigen and antibody is specific and reversible
++ IgM is better than IgG at agglutination
++ Agglutination needs a particulate antigen
++ Precipitation is greatest in the zone of equivalence
++ Avidity is the total binding strength of an antibody
+- Antigen and antibody are joined by covalent bonds ~ They are held by weak bonds such as hydrogen and ionic bonds.
+- Precipitation is greatest when antigen is in large excess ~ It is greatest at equivalence; excess antigen or antibody reduces it.
+- Agglutination needs a soluble antigen ~ Soluble antigens give precipitation; particulate antigens give agglutination.
+- IgE is the best antibody for agglutination ~ IgM, with ten binding sites, is the best.
+- An antigen can react with any antibody ~ The reaction is highly specific.
+=Immunology|Antigens and antibodies|M|Who shared the 1972 Nobel Prize for the structure of antibodies?|Edelman and Porter|Kohler and Milstein|Landsteiner and Wiener|Watson and Crick|Porter used papain and Edelman used reducing agents to work out the chain structure.
+=Immunology|Antigens and antibodies|M|Monoclonal antibodies are produced by:|Hybridoma technology|Polymerase chain reaction|Gel electrophoresis|Tissue typing|A B cell is fused with a myeloma cell; Kohler and Milstein developed the method in 1975.
+@Economic Zoology|Sericulture|E|{x} silk is produced by:|{y} produces the silk known as:
+Mulberry|Bombyx mori
+Tasar|Antheraea mylitta
+Muga|Antheraea assamensis
+Eri|Philosamia ricini
+@Economic Zoology|Sericulture|M|The main food plant of the {x} is:|The leaves of {y} are the main food of the:
+mulberry silkworm|mulberry
+tropical tasar silkworm|arjun and asan
+eri silkworm|castor
+muga silkworm|som and soalu
+@Economic Zoology|Apiculture|E|{x} is commonly called the:|Which species is commonly called the {y}?
+Apis dorsata|rock bee
+Apis indica (cerana)|Indian hive bee
+Apis florea|little bee
+Apis mellifera|European bee
+Trigona|stingless dammer bee
+@Economic Zoology|Apiculture|H|The time from egg to adult in the {x} honey bee is about:|
+queen|16 days
+worker|21 days
+drone|24 days
+!30 days
+!8 days
+@Economic Zoology|Sericulture|H|The silkworm disease {x} is caused by:|Which silkworm disease is caused by {y}?
+pebrine|a microsporidian (Nosema)
+muscardine|a fungus
+grasserie|a virus
+flacherie|bacteria along with poor feeding conditions
+@Economic Zoology|Fish and prawn culture|E|{x} is commonly known as:|Which fish is commonly known as {y}?
+Labeo rohita|rohu
+Cirrhinus mrigala|mrigal
+Clarias batrachus|magur
+Heteropneustes fossilis|singhi
+Anabas testudineus|climbing perch
+Tenualosa (Hilsa) ilisha|hilsa
+Wallago attu|freshwater shark
+@Economic Zoology|Fish and prawn culture|M|In a carp pond, {x} feeds mainly:|In a carp pond, which fish feeds mainly {y}?
+catla|at the surface
+rohu|in the middle (column)
+mrigal|at the bottom
+grass carp|on water weeds
+@Economic Zoology|Fish and prawn culture|H|The scientific name of the {x} is:|{y} is the scientific name of the:
+grass carp|Ctenopharyngodon idella
+silver carp|Hypophthalmichthys molitrix
+common carp|Cyprinus carpio
+Mozambique tilapia|Oreochromis mossambicus
+rainbow trout|Oncorhynchus mykiss
+@Economic Zoology|Fish and prawn culture|M|The scientific name of the {x} is:|{y} is the scientific name of the:
+giant freshwater prawn|Macrobrachium rosenbergii
+giant tiger prawn|Penaeus monodon
+Indian white prawn|Penaeus indicus
+Pacific white shrimp|Litopenaeus vannamei
+@Economic Zoology|Fish and prawn culture|M|The headquarters of the {x} is at:|Which institution has its headquarters at {y}?
+Central Institute of Freshwater Aquaculture (CIFA)|Bhubaneswar
+Central Marine Fisheries Research Institute (CMFRI)|Kochi
+National Fisheries Development Board (NFDB)|Hyderabad
+Central Institute of Brackishwater Aquaculture (CIBA)|Chennai
+Central Inland Fisheries Research Institute (CIFRI)|Barrackpore
+Central Institute of Fisheries Education (CIFE)|Mumbai
+@Economic Zoology|Fish and prawn culture|M|In fish culture, the {x} pond is used for:|In fish culture, the pond used for {y} is the:
+nursery|growing spawn into fry
+rearing|growing fry into fingerlings
+stocking|growing fingerlings to market size
+breeding|laying and fertilizing eggs
+@Economic Zoology|Sericulture|M|In sericulture, {x} means:|In sericulture, the term for {y} is:
+stifling|killing the pupa inside the cocoon
+reeling|drawing the silk thread from cocoons
+grainage|the place where silkworm eggs are produced
+moriculture|growing mulberry plants
+mounting|placing ripe worms on a frame to spin cocoons
+@Economic Zoology|Apiculture|M|In a bee colony, {x} is:|In a bee colony, the {y} is:
+royal jelly|food given to the larva that will become a queen
+bee wax|material secreted by abdominal glands to build the comb
+propolis|sticky plant resin used to seal cracks
+the drone|fertile male
+the worker|sterile female
+#Economic Zoology|Apiculture|honey bees
++ The queen is the only fertile female of the colony
++ Drones develop from unfertilized eggs
++ Workers are sterile females
++ Apis mellifera was brought to India from abroad
++ The worker lives for about six weeks in the busy season
++ Honey bees cannot see red as a separate colour
++ The waggle dance tells the direction and distance of food
++ The sting is a modified ovipositor
+- Drones develop from fertilized eggs ~ Drones are haploid and come from unfertilized eggs (arrhenotoky).
+- Workers are males ~ Workers are sterile females.
+- The drone has a strong sting ~ The sting is a modified ovipositor, so drones have none.
+- Honey bees cannot see ultraviolet light ~ They see ultraviolet, blue and green but not red.
+- The queen collects nectar and pollen ~ Workers collect food; the queen lays eggs.
+- A colony normally has many queens ~ A normal colony has one queen.
+#Economic Zoology|Apiculture|honey
++ Levulose (fructose) is the main sugar of honey
++ Honey contains about 17 to 20 per cent water
++ Nectar is changed into honey in the crop (honey stomach) of the worker
++ Honey contains the enzyme invertase
++ Honey contains small amounts of minerals and vitamins
+- Sucrose is the main sugar of honey ~ Fructose and glucose are the main sugars; little sucrose is left.
+- Honey contains about 50 per cent water ~ Ripe honey has about 17 to 20 per cent water.
+- Honey is made by drones ~ Honey is made by worker bees.
+- Fat is a major part of honey ~ Honey is mainly sugars and water, with almost no fat.
+#Economic Zoology|Sericulture|the mulberry silk moth
++ Bombyx mori is fully domesticated
++ The larva moults four times
++ The larva has five instars
++ Silk is secreted by the salivary (labial) glands of the larva
++ The silk fibre is made of fibroin covered by sericin
++ The adult moth does not feed
++ The female moth secretes the pheromone bombycol
+- The larva moults eight times ~ The larva moults four times and has five instars.
+- The adult moth spins the cocoon ~ The cocoon is spun by the mature larva.
+- Sericin forms the core of the silk fibre ~ Fibroin is the core and sericin is the gummy coat.
+- Silk is made by glands of the adult's abdomen ~ It is made by the salivary glands of the larva.
+- The larva feeds on castor leaves ~ Bombyx mori feeds on mulberry; the eri worm feeds on castor.
+#Economic Zoology|Fish and prawn culture|fish and prawn culture
++ Catla, rohu and mrigal are the Indian major carps
++ Growing several fish species together is called composite fish culture
++ Pituitary extract is used for induced breeding of carps
++ Macrobrachium rosenbergii grows in fresh and slightly brackish water
++ Penaeus monodon is grown in brackish water
++ Chilika is a brackish water lagoon
++ Lime is added to fish ponds to correct acidity
++ Tilapia breeds easily in confined water
+- Macrobrachium rosenbergii needs full sea water throughout life ~ It grows in fresh water; its larvae need brackish water.
+- Rohu, catla and mrigal breed freely in still ponds ~ They need flowing water or induced breeding.
+- Penaeus monodon is a fresh water prawn ~ It is a brackish water and marine prawn.
+- Methyltestosterone is used for induced breeding of carps ~ It is used to produce male tilapia; ovaprim, ovatide and pituitary extract induce breeding.
+- Catla is a bottom feeder ~ Catla feeds at the surface; mrigal feeds at the bottom.
+- Magur is a carp ~ Magur (Clarias batrachus) is an air-breathing cat fish.
+=Economic Zoology|Fish and prawn culture|M|Which of the following is a cat fish?|Wallago attu|Labeo rohita|Channa striata|Anabas testudineus|Wallago, Clarias, Heteropneustes and Mystus are cat fishes.
+=Economic Zoology|Apiculture|M|Pollination by honey bees is called:|Mellitophily|Ornithophily|Chiropterophily|Malacophily|Ornithophily is by birds, chiropterophily by bats and malacophily by snails.

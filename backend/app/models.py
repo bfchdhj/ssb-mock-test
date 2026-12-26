@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from .config import EXAMS
 from .database import Base
 
 
@@ -17,11 +18,16 @@ class Paper(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     title: Mapped[str] = mapped_column(String(200))
+    exam: Mapped[str] = mapped_column(String(60), default=EXAMS[0], server_default=EXAMS[0])
     duration_minutes: Mapped[int] = mapped_column(Integer, default=60)
     status: Mapped[str] = mapped_column(String(20), default="draft")  # draft | published
     source_filename: Mapped[str | None] = mapped_column(String(255), nullable=True)
     extraction_notes: Mapped[list] = mapped_column(JSON, default=list)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    # "paper" = uploaded or typed by the admin; "daily" / "practice" = made for one candidate from the question bank
+    kind: Mapped[str] = mapped_column(String(20), default="paper", server_default="paper")
+    owner_key: Mapped[str | None] = mapped_column(String(80), nullable=True, index=True)
+    day: Mapped[str | None] = mapped_column(String(10), nullable=True)  # local date, 2026-12-24
 
     questions: Mapped[list["Question"]] = relationship(
         back_populates="paper",
@@ -42,6 +48,10 @@ class Question(Base):
     correct_option: Mapped[str | None] = mapped_column(String(1), nullable=True)  # "A".."E"
     subject: Mapped[str] = mapped_column(String(80), default="General Knowledge")
     topic: Mapped[str] = mapped_column(String(120), default="General")
+    explanation: Mapped[str] = mapped_column(Text, default="", server_default="")
+    explained_by: Mapped[str] = mapped_column(String(10), default="", server_default="")  # "ai" = local model
+    difficulty: Mapped[str] = mapped_column(String(1), default="", server_default="")  # E, M, H or unknown
+    concept: Mapped[str | None] = mapped_column(String(300), nullable=True)  # fact in the question bank
 
     paper: Mapped[Paper] = relationship(back_populates="questions")
 
@@ -62,6 +72,7 @@ class Attempt(Base):
 
     answers: Mapped[dict] = mapped_column(JSON, default=dict)  # {"<question_id>": "A"}
     marked: Mapped[list] = mapped_column(JSON, default=list)  # [question_id, ...]
+    question_times: Mapped[dict | None] = mapped_column(JSON, nullable=True)  # {"<question_id>": seconds}
     last_saved_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
     total_questions: Mapped[int] = mapped_column(Integer, default=0)

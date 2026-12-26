@@ -1,0 +1,270 @@
+#Protozoa|Paramecium: nutrition|feeding in Paramecium
++ Its nutrition is holozoic
++ Cilia of the oral groove sweep food towards the cytostome
++ The contents of a food vacuole are first acidic and later alkaline
++ Digested food passes from the food vacuole into the cytoplasm
+- Food is caught by pseudopodia ~ Food is swept in by cilia; pseudopodia are used by Amoeba.
+- Food vacuoles stay fixed in one place ~ They move round the body by cyclosis.
+- Digestion takes place outside the body ~ Digestion is intracellular, inside food vacuoles.
+#Protozoa|Paramecium: osmoregulation, respiration and excretion|the contractile vacuoles of Paramecium
++ The two vacuoles contract alternately
++ Each vacuole is surrounded by radiating canals
++ They lie at fixed positions in the body
++ The posterior vacuole works faster than the anterior one
+- They pump water into the cell ~ They remove the extra water that enters by osmosis.
+- They store reserve food ~ Reserve food lies in the cytoplasm; these vacuoles only collect and expel water.
+- They are formed new for every meal ~ That is true of food vacuoles; contractile vacuoles are permanent in position.
+#Protozoa|Paramecium: pellicle, cilia and movement|the cilia and trichocysts of Paramecium
++ A cilium has the 9 + 2 arrangement of microtubules
++ The cilia at the hind end form a longer caudal tuft
++ Trichocysts lie in the ectoplasm
+- All cilia beat at exactly the same moment ~ They beat one after another in waves (metachronal rhythm).
+- Trichocysts help in digestion ~ They are shot out for defence and anchorage.
+- Cilia are made of chitin ~ Cilia are living extensions with microtubules of tubulin.
+#Porifera|Sycon|the body of Sycon
++ Its outer surface is covered by flat pinacocytes
++ Its osculum is surrounded by a fringe of long spicules
++ Its mesenchyme contains amoebocytes
++ It lives attached to rocks and shells
++ It can reproduce asexually by budding
++ Its fertilization is internal
++ The water current brings both food and oxygen
++ Its apopyles open into the spongocoel
+- Its osculum is a mouth through which food enters ~ The osculum is the exit for water.
+- Its incurrent canals are lined by choanocytes ~ They are lined by flat cells; choanocytes line the radial canals.
+- Its spicules digest the food ~ Spicules only support the body.
+- The adult moves about in search of food ~ The adult is fixed; only the larva swims.
+- It excretes by nephridia ~ Sponges have no excretory organs; wastes leave with the water.
+- It has a true coelom ~ Sponges have no body cavity; the spongocoel is only a water space.
+#Porifera|Sycon|sponges in general
++ Most sponges are marine
++ Spongilla lives in fresh water
++ Adult sponges are sessile
++ Sponges have a great power of regeneration
++ The leuconoid type is the most complex canal system
++ The skeleton of the bath sponge is made of spongin
++ The name Porifera means pore-bearing
+- All sponges have spicules of silica ~ Spicules may be of silica or calcium carbonate, and some sponges have only spongin.
+- The asconoid type is the most complex canal system ~ It is the simplest; the leuconoid type is the most complex.
+- Gemmules are formed by sexual reproduction ~ Gemmules are asexual internal buds.
+- Sponges have a mouth and an anus ~ They have only ostia and oscula for water.
+- Sponges have a brain ~ Sponges have no nerve cells or brain.
+#Coelenterata|Aurelia|the life history of Aurelia
++ Its fertilized eggs develop in pockets of the oral arms
++ Its planula has cilia but no mouth
++ Its planula settles and grows into the scyphistoma
++ Its scyphistoma can form new polyps by budding
++ Its ephyra has eight arms with notched tips
++ Its medusa reproduces sexually
++ Its ephyra grows directly into the adult medusa
+- Its ephyra is formed directly from the planula ~ The planula first forms the polyp, which then gives off ephyrae.
+- Its strobila is the sexual stage ~ The strobila divides asexually; the medusa is the sexual stage.
+- Its polyp carries the gonads ~ Gonads are found in the medusa.
+- Its planula catches prey with tentacles ~ The planula has no mouth or tentacles.
+- Its polyp stage is larger than the medusa ~ The polyp is tiny; the medusa is the large main stage.
+- Its larva is the trochophore ~ The larva is the planula; the trochophore is found in annelids and molluscs.
+#Coelenterata|Aurelia|coelenterates in general
++ They are at the tissue level of organization
++ Their body cavity is the gastrovascular cavity (coelenteron)
++ Cnidoblasts are their characteristic cells
++ They have a nerve net but no brain
++ They have two body forms, polyp and medusa
++ Their digestion is both extracellular and intracellular
++ Sea anemones and corals belong to Anthozoa
++ Hydra reproduces asexually by budding
+- They have a true coelom ~ They have only a gastrovascular cavity.
+- Corals belong to Hydrozoa ~ Reef-building corals belong to Anthozoa.
+- Nematocysts digest the food ~ Nematocysts sting and hold the prey.
+- They have a closed blood system ~ They have no blood system.
+- All coelenterates live in fresh water ~ Most are marine; Hydra is a fresh water form.
+- Their excretory organs are nephridia ~ They have no special excretory organs.
+#Platyhelminthes|Fasciola|the adaptations of Fasciola to parasitic life
++ Its tegument protects it from the juices of the host
++ It holds on to the host with suckers
++ The adult has no eye spots
++ Its reproductive organs are highly developed
++ It lays a very large number of eggs
++ Its respiration is mainly anaerobic
++ The adult has no cilia on its surface
+- The adult has well developed sense organs ~ Sense organs are reduced in this internal parasite.
+- The adult swims freely in water ~ The adult lives in the bile passages; larvae such as the cercaria swim.
+- It holds on by hooks on a scolex ~ A scolex with hooks belongs to tapeworms such as Taenia solium.
+- It is covered by a hard shell ~ It has a living tegument with small spines.
+- It lays only a few eggs in its life ~ It lays very many eggs because most young ones die.
+#Platyhelminthes|Fasciola|the life cycle of Fasciola
++ Its eggs leave the sheep with the faeces
++ Its miracidium enters the body of a snail
++ Its redia may form daughter rediae
++ Its cercariae encyst on water plants
++ Its young flukes pass through the liver tissue to the bile ducts
++ Its egg shell has a lid (operculum)
++ It needs two different hosts
+- It is completed in one host ~ It needs a sheep (or cattle) and a snail.
+- Its miracidium hatches inside the sheep ~ The miracidium hatches from the egg in water.
+- Its metacercaria is formed inside the snail ~ The metacercaria is formed on plants after the cercaria leaves the snail.
+- Its cercaria is formed directly from the miracidium ~ The sporocyst and redia come in between.
+- Sheep get it through the bite of a mosquito ~ Sheep swallow metacercariae with plants or water.
+- Its eggs hatch in the bile duct ~ Eggs develop and hatch only after reaching water.
+#Platyhelminthes|Fasciola|flatworms in general
++ Their body is flattened from above downwards
++ They are bilaterally symmetrical and triploblastic
++ The space between their organs is filled with parenchyma
++ Planaria is a free-living flatworm
+- They have a closed blood system ~ Flatworms have no blood system.
+- Tapeworms have a complete gut ~ Tapeworms have no gut; they absorb food through the surface.
+- They breathe through gills ~ They have no respiratory organs.
+#Nemathelminthes|Ascaris|the body of Ascaris
++ It has no organs of respiration
++ It has no circulatory system
++ The tail of the female is straight
++ Its excretory system is H-shaped
++ The male has a single testis
++ The female has two ovaries
++ Its sperms are amoeboid, without a tail
++ It feeds on the digested food of the host
++ In the male, the gut and genital duct open into a cloaca
+- Its skin is ciliated ~ Its body is covered by a cuticle without cilia.
+- It holds on to the intestine with suckers ~ It has no suckers; it stays by active movement against the food flow.
+- It has a closed circulatory system ~ It has no circulatory system.
+- The female has a cloaca and penial setae ~ These are found in the male.
+- It breathes with gills ~ Gases pass through the body surface and respiration is mainly anaerobic.
+- Its body is divided into segments ~ Nematodes are unsegmented; segments are found in annelids.
+#Nemathelminthes|Ascaris|the infection caused by Ascaris
++ It spreads through food and water soiled with eggs
++ Washing hands and vegetables helps to prevent it
++ A heavy infection can block the intestine
++ The eggs need moist soil and oxygen to become infective
++ One female may lay about two lakh eggs a day
++ The larva moults four times during its growth
+- The eggs are infective as soon as they are laid ~ They need some weeks in the soil for the larva to develop.
+- The adult worms live in the lungs ~ Adults live in the small intestine; larvae only pass through the lungs.
+- The eggs have only a thin soft covering ~ They have a thick, rough (mamillated) coat.
+- It spreads by eating undercooked pork ~ That is how Taenia solium and Trichinella spread.
+- It spreads through the bite of a sand fly ~ The sand fly spreads Leishmania.
+#Annelida|Leech|feeding and digestion in the leech
++ Its crop stores the blood that it sucks
++ One full meal may last it for months
++ Its anterior sucker surrounds the mouth
++ Its posterior sucker is larger than the anterior one
++ Its anus is dorsal, near the posterior sucker
++ Digestion of the stored blood is very slow
+- It must feed every day ~ It digests blood slowly and can live for months on one meal.
+- It scrapes food with a radula ~ The radula is found in molluscs; the leech cuts the skin with three jaws.
+- Its mouth lies in the posterior sucker ~ The mouth lies in the anterior sucker.
+- It stores blood in the rectum ~ Blood is stored in the crop.
+- It feeds on water plants ~ It feeds on the blood of cattle and other vertebrates.
+#Annelida|Leech|the body and reproduction of the leech
++ Its clitellum appears only in the breeding season
++ It lays its eggs in a cocoon
++ Its fertilization is internal
++ Its development is direct, without a larva
++ Cross-fertilization takes place between two leeches
++ Its nerve cord is ventral
++ It breathes through its skin
+- It has a trochophore larva ~ Development is direct; the trochophore is found in marine polychaetes.
+- It normally fertilizes its own eggs ~ Though hermaphrodite, it shows cross-fertilization.
+- Its clitellum is permanent ~ The clitellum is temporary in the leech and permanent in the earthworm.
+- Its nerve cord is dorsal and hollow ~ That is a chordate character; the nerve cord of the leech is ventral.
+- It breathes through book lungs ~ Book lungs are found in spiders and scorpions.
+- Its body wall contains a layer of chitin plates ~ It has a thin cuticle and a muscular body wall.
+#Annelida|Leech|annelids in general
++ Their body is divided into true segments
++ Their coelom is a schizocoel
++ Their excretory organs are nephridia
++ Nereis moves with parapodia
+- They are pseudocoelomate ~ Annelids have a true coelom; roundworms are pseudocoelomate.
+- The earthworm belongs to Hirudinea ~ The earthworm belongs to Oligochaeta.
+- They have jointed legs ~ Jointed legs are found in arthropods.
+#Arthropoda|Prawn|the body of the prawn
++ Its cephalothorax is covered by a carapace
++ Its telson and uropods form a tail fan
++ Its typical appendage has two branches (biramous)
++ The second chelate leg is larger in the male
++ The female carries her eggs on the pleopods
++ Its digestive gland is the hepatopancreas
++ Its stomach has cardiac and pyloric parts
++ Its rostrum is a toothed projection of the carapace
+- It has only one pair of antennae ~ Crustaceans have two pairs: antennules and antennae.
+- Its walking legs are on the abdomen ~ Walking legs are on the thorax; the abdomen has pleopods.
+- Male and female organs are in the same animal ~ The sexes are separate in the prawn.
+- Its shell grows along with the body ~ The hard shell cannot grow, so the prawn moults.
+- Its heart has four chambers ~ The heart is a single chamber with ostia.
+- It chews food with a radula ~ It crushes food with mandibles; the radula belongs to molluscs.
+#Arthropoda|Prawn|arthropods in general
++ They have jointed appendages
++ They shed the exoskeleton by moulting
++ Insects have three pairs of legs
++ Spiders have four pairs of legs
++ Arthropoda is the largest phylum of animals
++ Insects have one pair of antennae
+- Their blood flows in closed vessels ~ They have an open circulatory system.
+- Spiders are insects ~ Spiders are arachnids with four pairs of legs.
+- Crustaceans have no antennae ~ Crustaceans have two pairs of antennae.
+- Insects breathe through book lungs ~ Insects breathe through tracheae.
+#Mollusca|Pila|the body of Pila
++ Its head has two pairs of tentacles
++ Its eyes are borne on stalks
++ Its foot has a broad flat sole
++ The body whorl is the largest whorl of its shell
++ The central axis of its shell is the columella
++ Its heart has one auricle and one ventricle
++ It feeds mainly on water plants
+- Its foot is divided into eight arms ~ That is a character of cephalopods such as Octopus.
+- Its shell is internal ~ Its shell is external and coiled.
+- Its operculum is fixed to the head ~ The operculum is fixed to the hind part of the foot.
+- It is a marine animal of deep water ~ Pila lives in ponds, tanks and rice fields.
+- It has no eyes ~ It has a pair of eyes on stalks.
+#Mollusca|Pila|molluscs in general
++ Their body is soft and usually unsegmented
++ Their body is covered by a mantle
++ Bivalves have no radula
++ Cephalopods have a closed blood system
++ The pearl oyster is a bivalve
+- They have a notochord ~ The notochord is a chordate character.
+- All molluscs have an outer shell ~ Octopus has none and slugs have a reduced one.
+- They have jointed legs ~ They move with a muscular foot.
+- Bivalves have a well developed head ~ Bivalves have no distinct head.
+#Echinodermata|Starfish|the body of the starfish
++ It has five arms round a central disc
++ Its ambulacral grooves are on the oral surface
++ Its anus is on the aboral surface
++ Its skeleton is made of calcareous ossicles
++ Its tube feet end in suckers
++ It feeds on bivalves such as oysters and mussels
++ Its sexes are separate
++ Its fertilization is external
+- Its anus is on the oral surface ~ The anus is on the aboral surface; the mouth is oral.
+- Its skeleton is made of chitin ~ It has an internal skeleton of calcareous ossicles.
+- It has a distinct head ~ Echinoderms have no head.
+- It feeds only on sea weeds ~ It is carnivorous and is a pest of oyster beds.
+- Its fertilization is internal ~ Eggs and sperms are shed into the sea.
+- It moves with the help of cilia only ~ It moves with tube feet worked by water pressure.
+#Echinodermata|Starfish|echinoderms in general
++ Their name means spiny-skinned
++ Their body has no segments
++ Their larvae are bilaterally symmetrical
++ Their coelom is an enterocoel
+- Sea urchins are molluscs ~ Sea urchins are echinoderms of the class Echinoidea.
+- They excrete by flame cells ~ Flame cells are found in flatworms.
+- They have jointed appendages ~ Jointed appendages belong to arthropods.
+@Echinodermata|Starfish|M|The {x} belongs to the class:|Which echinoderm belongs to the class {y}?
+starfish|Asteroidea
+brittle star|Ophiuroidea
+sea urchin|Echinoidea
+sea cucumber|Holothuroidea
+sea lily|Crinoidea
+#Genetics|Mendel's laws of inheritance|crosses and dominance
++ The F1 of a cross between pure tall and dwarf peas is all tall
++ The recessive character reappears in the F2 generation
++ One-third of the tall F2 plants are pure breeding
++ Mendel published his work in 1866
++ The F2 of a dihybrid cross has nine genotypes
++ The AB blood group shows codominance
++ Flower colour in Mirabilis jalapa shows incomplete dominance
++ Mendel removed the anthers to prevent self-pollination
+- All tall F2 plants are pure breeding ~ Only one-third are TT; the rest are Tt.
+- The F1 of pure tall and dwarf peas is medium in height ~ Tallness is completely dominant, so all F1 plants are tall.
+- A test cross is made with the dominant parent ~ A test cross uses the homozygous recessive parent.
+- The F2 of a dihybrid cross has four genotypes ~ It has four phenotypes but nine genotypes.
+- The ABO blood group is controlled by two alleles only ~ It is controlled by three alleles: IA, IB and i.
+- The recessive character is lost for ever in the F1 ~ It is only hidden and appears again in the F2.

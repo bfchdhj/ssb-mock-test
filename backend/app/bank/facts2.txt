@@ -1,0 +1,231 @@
+@Cytology|Cell types and organelles|E|The main function of {x} is:|Which cell part is mainly concerned with {y}?
+mitochondria|making ATP by aerobic respiration
+ribosomes|protein synthesis
+lysosomes|digestion inside the cell
+the Golgi complex|packing and sorting of secretions
+the smooth endoplasmic reticulum|making lipids and removing toxins
+peroxisomes|breaking down hydrogen peroxide
+the nucleolus|making ribosomal RNA
+centrioles|forming the spindle poles in animal cells
+@Cytology|Cell types and organelles|M|{x} is credited to:|Which of these is credited to {y}?
+Discovery of the cell|Robert Hooke
+Discovery of the nucleus|Robert Brown
+Discovery of lysosomes|Christian de Duve
+The first detailed description of ribosomes|George Palade
+The fluid mosaic model|Singer and Nicolson
+The cell theory|Schleiden and Schwann
+The term mitosis|Walther Flemming
+@Cytology|Cell division|M|During {x} of meiosis I, the main event is:|In which stage of prophase I does this take place: {y}?
+leptotene|chromosomes first appear as thin threads
+zygotene|pairing (synapsis) of homologous chromosomes
+pachytene|crossing over
+diplotene|chiasmata become clearly visible
+diakinesis|chiasmata move to the ends of the chromosomes
+@Cytology|Cell division|E|The main event of {x} is:|In which stage of cell division does this take place: {y}?
+prophase|chromosomes condense and the spindle begins to form
+metaphase|chromosomes line up at the equator
+anaphase of mitosis|sister chromatids move to opposite poles
+telophase|the nuclear envelope forms again
+cytokinesis|the cytoplasm divides
+@Cytology|Cell division|M|The {x} phase of the cell cycle is the period of:|Which phase of the cell cycle is the period of {y}?
+G1|growth before DNA synthesis
+S|DNA synthesis
+G2|preparation for mitosis after DNA synthesis
+G0|rest, when the cell has left the cycle
+M|nuclear division
+@Cytology|Cell types and organelles|M|{x} are mainly made of the protein:|Which structures are mainly made of the protein {y}?
+Microtubules|tubulin
+Microfilaments|actin
+Thick filaments of muscle|myosin
+Intermediate filaments of skin cells|keratin
+The filaments lining the nuclear envelope|lamin
+@Cytology|Cell types and organelles|M|{x} are junctions that:|Which cell junctions {y}?
+Tight junctions|seal the space between neighbouring cells
+Gap junctions|let ions and small molecules pass between cells
+Desmosomes|hold neighbouring cells together like spot welds
+Hemidesmosomes|fix epithelial cells to the basal lamina
+@Cytology|Cell types and organelles|M|The sedimentation value of the {x} is:|A sedimentation value of {y} belongs to the:
+prokaryotic ribosome|70S
+eukaryotic cytoplasmic ribosome|80S
+small subunit of the prokaryotic ribosome|30S
+large subunit of the prokaryotic ribosome|50S
+small subunit of the eukaryotic ribosome|40S
+large subunit of the eukaryotic ribosome|60S
+#Cytology|Cell types and organelles|prokaryotic cells
++ They have no membrane-bound nucleus
++ Their DNA lies in a region called the nucleoid
++ Their ribosomes are of the 70S type
++ They have no mitochondria
++ They may carry extra DNA as plasmids
++ Their transcription and translation can go on together
++ They divide mainly by binary fission
+- Their ribosomes are of the 80S type ~ Prokaryotes have 70S ribosomes; 80S are found in eukaryotic cytoplasm.
+- Their DNA is enclosed in a nuclear envelope ~ Prokaryotic DNA lies free in the nucleoid.
+- They have a well developed Golgi complex ~ Prokaryotes have no membrane-bound organelles.
+- They divide by mitosis ~ Prokaryotes divide by binary fission without a spindle.
+- They have many linear chromosomes ~ Most have a single circular DNA molecule.
+#Cytology|Cell types and organelles|mitochondria
++ They have their own circular DNA
++ Their inner membrane is folded into cristae
++ Their matrix contains most of the enzymes of the Krebs cycle
++ The electron transport chain lies in their inner membrane
++ They contain 70S type ribosomes
++ They are absent from mature mammalian red blood cells
++ They are usually inherited from the mother
+- Their outer membrane is folded into cristae ~ Cristae are folds of the inner membrane.
+- Glycolysis takes place in their matrix ~ Glycolysis takes place in the cytosol.
+- They are bounded by a single membrane ~ Mitochondria have two membranes.
+- They contain no DNA ~ Mitochondria have circular DNA of their own.
+- The Krebs cycle takes place on their outer membrane ~ The Krebs cycle takes place in the matrix.
+#Cytology|Cell types and organelles|the membrane system of the cell
++ The Golgi complex receives material at its cis face
++ O-linked glycosylation takes place in the Golgi complex
++ N-linked glycosylation begins in the rough endoplasmic reticulum
++ Rough endoplasmic reticulum carries ribosomes on its surface
++ Lysosomal enzymes work best at an acidic pH
++ The plasma membrane is a lipid bilayer with proteins
++ Cholesterol helps to control the fluidity of animal cell membranes
+- Lysosomal enzymes work best at an alkaline pH ~ Lysosomes contain acid hydrolases that work near pH 5.
+- Smooth endoplasmic reticulum carries ribosomes ~ Ribosomes are found on the rough endoplasmic reticulum.
+- The Golgi complex receives material at its trans face ~ Material enters at the cis face and leaves at the trans face.
+- The Golgi complex makes ATP for the cell ~ ATP is made mainly in mitochondria.
+- In the fluid mosaic model, proteins form a continuous layer on both sides of the lipid ~ That is the older Danielli-Davson model; in the mosaic model proteins float in the bilayer.
+#Cytology|Cell division|mitosis and meiosis
++ Mitosis produces two genetically similar cells
++ Meiosis produces four haploid cells
++ Homologous chromosomes separate in anaphase I
++ Sister chromatids separate in anaphase II
++ Crossing over takes place between non-sister chromatids
++ DNA is replicated only once before meiosis
++ Entry into M phase is driven by Cdk1 with cyclin B
++ The centromeres split in anaphase of mitosis
+- Homologous chromosomes pair in mitosis ~ Pairing of homologous chromosomes takes place in prophase I of meiosis.
+- Sister chromatids separate in anaphase I ~ Homologous chromosomes separate in anaphase I; sister chromatids separate in anaphase II.
+- DNA is replicated between meiosis I and meiosis II ~ There is no DNA synthesis between the two divisions.
+- Crossing over takes place in leptotene ~ Crossing over takes place in pachytene.
+- Meiosis II is a reductional division ~ Meiosis I is reductional; meiosis II is equational.
+- Chromosome number is halved in mitosis ~ Mitosis keeps the chromosome number the same.
+=Cytology|Cell types and organelles|M|Which microscope is best for watching living, unstained cells divide?|Phase contrast microscope|Transmission electron microscope|Scanning electron microscope|Simple hand lens|It turns small differences in refractive index into differences in brightness, so no staining is needed.
+=Cytology|Cell division|H|The complex that takes a cell across the G1/S boundary is:|Cdk2 - cyclin E|Cdk1 - cyclin B|Cdk1 - cyclin A|Cdk7 - cyclin H|Cdk2 with cyclin E starts S phase; Cdk1 with cyclin B starts mitosis.
+=Cytology|Cell division|M|Colchicine stops cell division at metaphase because it:|Prevents the formation of spindle microtubules|Breaks the DNA|Dissolves the nuclear membrane|Stops ATP synthesis|Colchicine binds tubulin, so the spindle cannot form.
+=Cytology|Cell types and organelles|H|Barophilic bacteria are those that grow well under:|High pressure|High salt|High temperature|Low pH|Barophiles live in deep sea sediments; halophiles like salt and thermophiles like heat.
+@Genetics|Mendel's laws of inheritance|M|The ratio expected in {x} is:|A ratio of {y} is expected in:
+the F2 phenotypes of a monohybrid cross|3 : 1
+the F2 genotypes of a monohybrid cross|1 : 2 : 1
+the F2 phenotypes of a dihybrid cross|9 : 3 : 3 : 1
+a dihybrid test cross|1 : 1 : 1 : 1
+a monohybrid test cross|1 : 1
+complementary gene action (F2)|9 : 7
+recessive epistasis (F2)|9 : 3 : 4
+dominant epistasis (F2)|12 : 3 : 1
+duplicate dominant genes (F2)|15 : 1
+@Genetics|Mendel's laws of inheritance|E|In genetics, the term {x} means:|The genetic term for {y} is:
+homozygous|having two identical alleles of a gene
+heterozygous|having two different alleles of a gene
+phenotype|the visible character of an individual
+genotype|the genetic make-up of an individual
+allele|an alternative form of a gene
+test cross|a cross with the homozygous recessive parent
+#Genetics|Mendel's laws of inheritance|Mendel's work and laws
++ Mendel worked on the garden pea, Pisum sativum
++ Mendel studied seven pairs of contrasting characters
++ The law of segregation is also called the law of purity of gametes
++ The law of independent assortment is shown by a dihybrid cross
++ Alleles separate from each other during gamete formation
++ Mendel's laws were rediscovered in 1900
++ A test cross is used to find an unknown genotype
++ Linked genes do not follow independent assortment
+- The law of segregation is based on the dihybrid cross ~ Segregation is explained by the monohybrid cross.
+- Mendel worked on the fruit fly ~ Mendel worked on the garden pea; Morgan worked on Drosophila.
+- A recessive allele shows itself in a heterozygote ~ A recessive character appears only in the homozygous state.
+- Mendel's laws were rediscovered by Watson and Crick ~ They were rediscovered by de Vries, Correns and Tschermak.
+- A gamete carries both alleles of a gene ~ A gamete is pure and carries only one allele of each gene.
+- Independent assortment holds for all genes on the same chromosome ~ Genes that lie close together on a chromosome are linked.
+=Genetics|Mendel's laws of inheritance|M|Which three scientists rediscovered Mendel's laws in 1900?|de Vries, Correns and Tschermak|Watson, Crick and Wilkins|Morgan, Bridges and Sturtevant|Bateson, Punnett and Sutton|Hugo de Vries, Carl Correns and Erich von Tschermak reached the same results independently.
+=Genetics|Mendel's laws of inheritance|M|In incomplete dominance, the F2 phenotypic ratio of a monohybrid cross is:|1 : 2 : 1|3 : 1|9 : 7|1 : 1|The heterozygote looks different, so the phenotypic ratio equals the genotypic ratio, as in Mirabilis.
+@Ecology|Ecosystem and its components|M|In a pond ecosystem, {x} are the:|In a pond ecosystem, the {y} are:
+phytoplankton|main producers
+zooplankton|primary consumers
+small carnivorous fishes|secondary consumers
+large carnivorous fishes|top consumers
+bacteria and fungi of the bottom mud|decomposers
+@Ecology|Light and temperature|M|{x} rule states that:|Which rule states that {y}?
+Bergmann's|warm-blooded animals of colder regions have larger bodies
+Allen's|animals of colder regions have shorter ears, tails and limbs
+Gloger's|animals of warm humid regions are darker in colour
+Jordan's|fishes of colder water tend to have more vertebrae
+@Ecology|Light and temperature|M|{x} animals are those that:|Animals that {y} are called:
+Eurythermal|tolerate a wide range of temperature
+Stenothermal|tolerate only a narrow range of temperature
+Homeothermic|keep a constant body temperature
+Poikilothermic|have a body temperature that changes with the surroundings
+Heliothermic|warm themselves by basking in the sun
+@Ecology|Light and temperature|M|{x} means:|The term for {y} is:
+Photoperiodism|response of organisms to the length of day and night
+Phototaxis|movement towards or away from light
+Bioluminescence|production of light by living organisms
+Hibernation|winter sleep
+Aestivation|summer sleep
+@Ecology|Ecosystem and its components|M|In ecology, {x} means:|The ecological term for {y} is:
+habitat|the place where an organism lives
+niche|the functional role of an organism in its ecosystem
+ecotone|the transition zone between two communities
+standing crop|the amount of living matter present at a given time
+population|a group of individuals of one species in an area
+community|all the populations living together in an area
+@Ecology|Food chain, food web and trophic levels|M|{x} is:|The term for {y} is:
+Gross primary productivity|the total rate of photosynthesis by producers
+Net primary productivity|gross productivity minus the respiration of producers
+Secondary productivity|the rate at which consumers build new organic matter
+Biomass|the total mass of living matter
+@Ecology|Ecosystem and its components|M|{x} is associated with:|{y} is known for:
+The term ecosystem|A. G. Tansley
+The ten per cent law of energy transfer|R. L. Lindeman
+The idea of ecological pyramids|Charles Elton
+The term ecology|Ernst Haeckel
+@Ecology|Ecosystem and its components|H|In a lake, the {x} zone is the:|In a lake, the {y} is called the:
+littoral|shallow zone near the shore with rooted plants
+limnetic|open water zone with enough light
+profundal|deep zone where light does not reach
+benthic|bottom zone
+#Ecology|Food chain, food web and trophic levels|food chains and energy flow
++ Energy flow in an ecosystem is one-way
++ About ten per cent of energy passes to the next trophic level
++ A grazing food chain begins with green plants
++ A detritus food chain begins with dead organic matter
++ The pyramid of energy is always upright
++ The pyramid of biomass in a pond is usually inverted
++ A food web makes an ecosystem more stable
++ Producers form the first trophic level
+- The pyramid of energy can be inverted ~ Energy is lost at every step, so this pyramid is always upright.
+- Energy moves in cycles in an ecosystem ~ Energy flow is one-way; nutrients move in cycles.
+- A detritus food chain begins with green plants ~ It begins with dead organic matter.
+- Ninety per cent of energy passes to the next trophic level ~ Only about ten per cent is passed on.
+- Herbivores form the first trophic level ~ Herbivores are the second trophic level; producers are the first.
+- The pyramid of number of a single large tree is upright ~ One tree supports many insects and birds, so it is inverted at the base.
+#Ecology|Ecosystem and its components|ecosystems
++ An ecosystem has biotic and abiotic components
++ The sun is the main source of energy for a pond ecosystem
++ Decomposers return nutrients to the soil
++ A forest usually has layers of vegetation
++ Grasslands have few trees and many grazing animals
++ The Ramsar Convention deals with wetlands
++ The tendency of an ecosystem to stay in balance is called homeostasis
+- Decomposers are autotrophs ~ Decomposers such as bacteria and fungi are heterotrophs.
+- Light is a biotic component ~ Light is an abiotic (non-living) component.
+- The Ramsar Convention deals with tigers ~ It deals with the conservation of wetlands.
+- An aquarium is a natural ecosystem ~ An aquarium is an artificial ecosystem.
+- An ecosystem can work without producers or any outside food ~ Without energy input the consumers would die.
+#Ecology|Light and temperature|light and temperature as ecological factors
++ Visible light ranges from about 390 to 700 nanometres
++ Light decreases with depth in water
++ The thermocline is a layer where temperature falls quickly with depth
++ Ultraviolet rays are harmful to most organisms
++ Within limits, metabolism rises with temperature
++ Many birds migrate and breed in response to day length
+- The thermocline is a layer of uniform temperature ~ In the thermocline, temperature changes rapidly with depth.
+- Infrared rays are visible to man ~ Infrared rays are felt as heat; man sees about 390 to 700 nm.
+- Homeothermic animals hibernate because their genes change ~ Hibernation is a physiological response that saves energy.
+- Light reaches the bottom of the deepest seas ~ Light is absorbed in the upper layers; deep zones are dark.
+- Metabolic rate falls when temperature rises from 10 to 20 degrees C ~ Within limits it rises, about two to three times for every 10 degrees.
+=Ecology|Ecosystem and its components|M|Chilika lake of Odisha is important in wetland conservation because it:|Was among the first Ramsar sites of India (1981)|Is the deepest lake of Asia|Is a man-made reservoir|Has no migratory birds|Chilika and Keoladeo were named Ramsar sites in 1981.

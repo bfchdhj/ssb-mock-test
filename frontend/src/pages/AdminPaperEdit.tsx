@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { api, LETTERS, type AdminQuestion, type Letter, type PaperDetail } from '../api'
+import { KEY_FILE_TYPES, api, LETTERS, type AdminQuestion, type Letter, type PaperDetail } from '../api'
 import AdminGate from '../components/AdminGate'
 import { ErrorBox, Spinner } from '../components/ui'
 
@@ -38,7 +38,9 @@ function EditInner() {
   const save = () => api.admin.update(paperId, { title, duration_minutes: duration, questions }).then(load)
 
   const onSave = () => run(async () => { await save(); setNotice('Changes saved.') })
-  const onPublish = () => run(async () => { if (dirty) await save(); load(await api.admin.publish(paperId)); setNotice('Published! Candidates can now take this test.') })
+  const onPublish = () => run(async () => { if (dirty) await save()
+    if (keyText.trim()) { load((await api.admin.answerKeyText(paperId, keyText)).paper); setKeyText('') }  // a pasted key that was not applied yet
+    load(await api.admin.publish(paperId)); setNotice('Published! Candidates can now take this test.') })
   const onUnpublish = () => run(async () => load(await api.admin.unpublish(paperId)))
   const onRetag = () => run(async () => { if (dirty) await save(); load(await api.admin.retag(paperId)); setNotice('Subjects and topics re-detected.') })
 
@@ -46,7 +48,7 @@ function EditInner() {
     if (dirty) await save()
     let report
     if (file) { const f = new FormData(); f.append('file', file); report = await api.admin.answerKeyFile(paperId, f) }
-    else report = await api.admin.answerKeyText(paperId, keyText)
+    else { report = await api.admin.answerKeyText(paperId, keyText); setKeyText('') }
     load(report.paper)
     const extra = [
       report.unmatched.length ? `no question numbered ${report.unmatched.slice(0, 15).join(', ')}` : '',
@@ -87,6 +89,7 @@ function EditInner() {
         <div><label className="label" htmlFor="d">Duration (minutes)</label>
           <input id="d" type="number" min={1} max={600} className="input" value={duration} disabled={readOnly} onChange={(e) => { setDuration(Number(e.target.value)); setDirty(true) }} /></div>
         <div className="flex flex-wrap gap-2 text-xs sm:col-span-4">
+          <span className="rounded-full bg-slate-100 px-2.5 py-1">{paper.exam}</span>
           <span className="rounded-full bg-slate-100 px-2.5 py-1">{questions.length} questions</span>
           <span className={`rounded-full px-2.5 py-1 ${missing ? 'bg-amber-50 text-amber-900' : 'bg-green-50 text-green-800'}`}>{missing ? `${missing} without correct answer` : '✓ All answers set'}</span>
           {problems > 0 && <span className="rounded-full bg-amber-50 px-2.5 py-1 text-amber-900">{problems} need fixing</span>}
@@ -102,13 +105,13 @@ function EditInner() {
       {!readOnly && (
         <section className="card space-y-3 p-5">
           <h2 className="text-lg font-bold">Answer key</h2>
-          <p className="text-sm text-slate-500">Paste a key such as <code>1-A, 2-C, 3-B</code> (one per line also works), or upload a .txt / .csv / .pdf file. You can also set answers individually below.</p>
+          <p className="text-sm text-slate-500">Paste a key such as <code>1-A, 2-C, 3-B</code> (one per line also works), or attach a document: PDF, Word (.docx), photo, .txt or .csv. You can also set answers individually below.</p>
           <textarea rows={3} className="input font-mono" value={keyText} onChange={(e) => setKeyText(e.target.value)} placeholder="1-A 2-C 3-B 4-D …" />
           <div className="flex flex-wrap items-center gap-2">
             <button className="btn-primary" disabled={!keyText.trim() || busy} onClick={() => applyKey()}>Apply pasted key</button>
             <label className="btn-secondary cursor-pointer">
-              Upload key file
-              <input type="file" accept=".txt,.csv,.pdf" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; if (f) applyKey(f); e.target.value = '' }} />
+              Attach document
+              <input type="file" accept={KEY_FILE_TYPES} className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; if (f) applyKey(f); e.target.value = '' }} />
             </label>
           </div>
         </section>

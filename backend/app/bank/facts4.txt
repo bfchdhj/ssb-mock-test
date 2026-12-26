@@ -1,0 +1,236 @@
+@Physiology|Digestion|E|In man, {x} acts on:|In man, {y} is digested by:
+ptyalin|starch in the mouth
+pepsin|protein in the stomach
+pancreatic lipase|fat in the small intestine
+trypsin|protein in the small intestine
+lactase|milk sugar in the small intestine
+@Physiology|Digestion|M|The hormone {x} mainly causes:|Which hormone mainly causes {y}?
+gastrin|secretion of acid by the stomach
+secretin|flow of bicarbonate-rich pancreatic juice
+cholecystokinin|contraction of the gall bladder
+enterogastrone|slowing of gastric secretion and movement
+@Physiology|Digestion|M|In the wall of the gut, {x} secrete:|In the gut, {y} is secreted by:
+parietal (oxyntic) cells|hydrochloric acid
+chief (peptic) cells|pepsinogen
+goblet cells|mucus
+Paneth cells|lysozyme
+G cells|gastrin
+@Physiology|Digestion|M|The duct of the {x} is called:|{y} is the duct of the:
+parotid gland|Stensen's duct
+submandibular gland|Wharton's duct
+pancreas|the duct of Wirsung
+gall bladder|the cystic duct
+sublingual gland|the duct of Rivinus
+@Physiology|Respiration|M|{x} is the volume of air:|The volume of air {y} is called the:
+Tidal volume|breathed in or out in a normal breath
+Inspiratory reserve volume|that can be breathed in beyond a normal breath
+Expiratory reserve volume|that can be breathed out beyond a normal breath
+Residual volume|left in the lungs after the deepest expiration
+Vital capacity|breathed out by the deepest expiration after the deepest inspiration
+@Physiology|Heart and blood|M|In the human heart, the {x}:|Which part of the human heart {y}?
+SA node|acts as the pacemaker
+AV node|delays the impulse before it reaches the ventricles
+bundle of His|carries the impulse from the AV node to the ventricles
+Purkinje fibres|spread the impulse through the ventricle walls
+tricuspid valve|guards the opening between the right auricle and right ventricle
+mitral valve|guards the opening between the left auricle and left ventricle
+@Physiology|Heart and blood|M|In an ECG, the {x} shows:|In an ECG, {y} is shown by the:
+P wave|depolarization of the auricles
+QRS complex|depolarization of the ventricles
+T wave|repolarization of the ventricles
+!Repolarization of the auricles only
+!U wave
+@Physiology|Heart and blood|E|Among blood cells, {x}:|Which blood cells {y}?
+neutrophils|are the most numerous white cells and engulf bacteria
+monocytes|have a kidney- or bean-shaped nucleus
+basophils|release histamine and heparin
+eosinophils|increase in allergy and worm infections
+lymphocytes|produce specific immunity
+platelets|help in clotting of blood
+@Physiology|Heart and blood|M|{x} is:|The medical term for {y} is:
+Arrhythmia|irregular rhythm of the heart
+Tachycardia|a heart rate that is too fast
+Bradycardia|a heart rate that is too slow
+Angina pectoris|chest pain due to poor blood supply to the heart muscle
+Atherosclerosis|fatty deposits in the walls of arteries
+@Physiology|Kidney|M|In the nephron, the {x} is the main site for:|In the nephron, the main site for {y} is the:
+glomerulus|ultrafiltration
+proximal convoluted tubule|reabsorption of glucose and amino acids
+ascending limb of Henle's loop|reabsorption of salt but not water
+distal convoluted tubule|sodium reabsorption controlled by aldosterone
+collecting duct|water reabsorption controlled by ADH
+@Physiology|Brain|E|In the human brain, the {x} is concerned with:|Which part of the human brain is concerned with {y}?
+cerebellum|balance and muscle coordination
+medulla oblongata|heart beat and breathing
+hypothalamus|body temperature, hunger and thirst
+thalamus|relay of sensory impulses to the cerebrum
+occipital lobe|vision
+temporal lobe|hearing
+parietal lobe|touch, pain and temperature sense
+hippocampus|memory
+#Physiology|Digestion|digestion in man
++ Bile contains no digestive enzyme
++ Bile salts emulsify fats
++ Enterokinase changes trypsinogen into trypsin
++ Most absorption takes place in the small intestine
++ Pepsinogen is activated by hydrochloric acid
++ Glucose is absorbed in the intestine by a sodium symporter
++ Fats enter the lacteals as chylomicrons
+- Bile digests proteins ~ Bile has no enzymes; it emulsifies fats.
+- Bile is made in the gall bladder ~ Bile is made in the liver and stored in the gall bladder.
+- Trypsin works best in an acidic medium ~ Trypsin works in the alkaline medium of the small intestine.
+- Digestion of protein begins in the mouth ~ It begins in the stomach with pepsin; starch digestion begins in the mouth.
+- Most food is absorbed in the stomach ~ Most food is absorbed in the small intestine.
+#Physiology|Respiration|breathing and gas transport
++ Contraction of the external intercostal muscles raises the ribs
++ The diaphragm becomes flatter during inspiration
++ Most carbon dioxide is carried as bicarbonate
++ A fall in blood pH shifts the oxygen dissociation curve to the right
++ A rise in temperature shifts the oxygen dissociation curve to the right
++ One haemoglobin molecule can carry four oxygen molecules
++ The oxygen dissociation curve of haemoglobin is sigmoid
++ The chloride shift is also called the Hamburger phenomenon
+- Most carbon dioxide is carried dissolved in plasma ~ About 70 per cent is carried as bicarbonate; only about 7 per cent is dissolved.
+- A rise in blood pH shifts the oxygen dissociation curve to the right ~ A rise in pH shifts it to the left; a fall in pH shifts it to the right.
+- The diaphragm relaxes during inspiration ~ The diaphragm contracts and flattens in inspiration.
+- Carbon monoxide binds haemoglobin less strongly than oxygen ~ It binds over 200 times more strongly.
+- Residual volume is included in vital capacity ~ Vital capacity leaves out the residual volume.
+- Internal intercostal muscles raise the ribs during quiet breathing in ~ External intercostals raise the ribs; the internal ones help forced expiration.
+#Physiology|Heart and blood|the human heart
++ The left ventricle has the thickest wall
++ The pulmonary artery carries deoxygenated blood
++ The pulmonary veins carry oxygenated blood
++ The first heart sound is due to closure of the auriculoventricular valves
++ The second heart sound is due to closure of the semilunar valves
++ The human heart beats without a nerve impulse (it is myogenic)
++ The normal heart rate of an adult at rest is about 72 per minute
+- The pulmonary veins carry deoxygenated blood ~ They bring oxygenated blood from the lungs to the left auricle.
+- The right ventricle has the thickest wall ~ The left ventricle has, because it pumps blood to the whole body.
+- The tricuspid valve lies between the left auricle and left ventricle ~ The bicuspid (mitral) valve lies there.
+- The second heart sound is due to opening of the semilunar valves ~ It is due to their closure.
+- The human heart is neurogenic ~ It is myogenic; the beat starts in the SA node.
+#Physiology|Kidney|the human kidney
++ The nephron is the unit of structure and function of the kidney
++ The glomerular filtration rate is about 125 ml per minute
++ Glucose is normally fully reabsorbed
++ The descending limb of Henle's loop is permeable to water
++ The ascending limb of Henle's loop is impermeable to water
++ ADH increases water reabsorption
++ Renin is secreted by the juxtaglomerular cells
++ Most of the filtrate is reabsorbed in the proximal tubule
+- The ascending limb of Henle's loop is permeable to water ~ It is impermeable to water and pumps out salt.
+- ADH increases the volume of urine ~ ADH saves water, so the urine becomes concentrated and less in volume.
+- Proteins are freely filtered at the glomerulus ~ Plasma proteins and blood cells are normally held back.
+- Glucose is normally present in the urine ~ Glucose is fully reabsorbed; it appears in diabetes mellitus.
+- The glomerular filtrate formed in a day is about 2 litres ~ It is about 180 litres; only about 1.5 litres leave as urine.
+#Physiology|Brain|the human brain
++ The cerebrum is the largest part of the brain
++ The cerebellum is a part of the hindbrain
++ The corpus callosum joins the two cerebral hemispheres
++ The brain is covered by three meninges
++ The surface of the cerebrum is made of grey matter
++ The hypothalamus controls the pituitary gland
+- The cerebellum is the centre of vision ~ The occipital lobe is the visual centre; the cerebellum controls balance.
+- The medulla oblongata is a part of the forebrain ~ It is a part of the hindbrain.
+- The brain is covered by one membrane ~ It has three meninges: dura mater, arachnoid and pia mater.
+- The hippocampus controls breathing ~ Breathing is controlled by centres in the medulla and pons; the hippocampus is concerned with memory.
+- The surface of the cerebrum is made of white matter ~ The cortex is grey matter; white matter lies inside.
+=Physiology|Digestion|H|Which chamber of a ruminant's stomach is missing in the camel?|Omasum|Rumen|Reticulum|Abomasum|Camels have a three-chambered stomach because the omasum is not distinct.
+=Physiology|Kidney|H|At a normal rate of renal blood flow, the whole blood of the body passes through the kidneys about once in:|4 to 5 minutes|30 to 40 minutes|2 to 3 hours|24 hours|About 1.1 to 1.2 litres of blood reach the kidneys per minute, and the body has about 5 litres.
+@Endocrinology|Hormones: general|E|{x} is secreted by the:|Which hormone is secreted by the {y}?
+Growth hormone|anterior pituitary
+Thyroxine|thyroid gland
+Aldosterone|adrenal cortex
+Adrenaline|adrenal medulla
+Insulin|beta cells of the islets of Langerhans
+Glucagon|alpha cells of the islets of Langerhans
+Somatostatin of the pancreas|delta cells of the islets of Langerhans
+@Endocrinology|Pituitary|M|The main action of {x} is to:|Which pituitary hormone acts mainly to {y}?
+TSH|stimulate the thyroid gland
+ACTH|stimulate the adrenal cortex
+FSH|stimulate growth of ovarian follicles
+LH|cause ovulation
+prolactin|start milk production
+oxytocin|contract the uterus during childbirth
+vasopressin (ADH)|increase water reabsorption in the kidney
+@Endocrinology|Adrenal|M|The {x} of the adrenal gland mainly secretes:|In the adrenal gland, {y} are secreted mainly by the:
+zona glomerulosa|mineralocorticoids
+zona fasciculata|glucocorticoids
+zona reticularis|sex corticoids
+medulla|catecholamines
+@Endocrinology|Hormones: general|M|{x} is caused by:|The disorder caused by {y} is:
+Cretinism|lack of thyroid hormone in childhood
+Myxoedema|lack of thyroid hormone in adults
+Graves' disease|too much thyroid hormone
+Cushing's syndrome|too much cortisol
+Addison's disease|too little hormone from the adrenal cortex
+Acromegaly|too much growth hormone in adults
+Gigantism|too much growth hormone in childhood
+Diabetes insipidus|lack of ADH
+Diabetes mellitus|lack of insulin or its action
+@Endocrinology|Hormones: general|M|Chemically, {x} is:|Which hormone is chemically {y}?
+cortisol|a steroid
+thyroxine|an iodinated amino acid derivative
+insulin|a protein with two chains
+adrenaline|a catecholamine
+TSH|a glycoprotein
+oxytocin|a peptide of nine amino acids
+@Endocrinology|Pituitary|M|In the anterior pituitary, {x} secrete:|In the anterior pituitary, {y} is secreted by the:
+somatotrophs|growth hormone
+lactotrophs|prolactin
+corticotrophs|ACTH
+thyrotrophs|TSH
+@Endocrinology|Pituitary|H|{x} from the hypothalamus:|Which hypothalamic factor {y}?
+TRH|stimulates release of TSH
+CRH|stimulates release of ACTH
+GnRH|stimulates release of FSH and LH
+dopamine|inhibits release of prolactin
+#Endocrinology|Pituitary|the pituitary gland
++ Oxytocin and vasopressin are made in the hypothalamus
++ TSH, FSH and LH are glycoproteins
++ The posterior pituitary stores hormones but does not make them
++ The anterior pituitary is joined to the hypothalamus by a portal system
++ Prolactin is under inhibitory control of the hypothalamus
++ Too little growth hormone in childhood causes dwarfism
+- Oxytocin is made in the anterior pituitary ~ Oxytocin is made in the hypothalamus and released from the posterior pituitary.
+- TSH, FSH and LH are steroids ~ They are glycoproteins with a common alpha subunit.
+- Too much growth hormone in an adult causes dwarfism ~ It causes acromegaly.
+- ADH is a hormone of the anterior pituitary ~ ADH is released from the posterior pituitary.
+- The posterior pituitary secretes ACTH ~ ACTH comes from the anterior pituitary.
+#Endocrinology|Adrenal|the adrenal gland
++ Aldosterone increases sodium reabsorption in the kidney
++ A rise in plasma potassium stimulates aldosterone secretion
++ Cortisol is a glucocorticoid
++ Adrenaline and noradrenaline prepare the body for emergency
++ Cortisol reduces inflammation
++ Hormones of the adrenal cortex are steroids
++ The secretion of ACTH is reduced by a high level of cortisol
+- Aldosterone is secreted by the adrenal medulla ~ It is secreted by the zona glomerulosa of the cortex.
+- Hormones of the adrenal medulla are steroids ~ They are catecholamines formed from tyrosine.
+- Cortisol lowers the blood sugar level ~ Cortisol raises blood sugar by gluconeogenesis.
+- Adrenaline slows the heart beat ~ Adrenaline increases heart rate and blood pressure.
+- Aldosterone promotes loss of sodium in urine ~ It saves sodium and promotes loss of potassium.
+#Endocrinology|Thyroid|the thyroid gland
++ Thyroid hormones contain iodine
++ Thyroxine is stored in the follicles as thyroglobulin
++ T3 is more active than T4
++ Calcitonin is secreted by the parafollicular (C) cells
++ Lack of iodine in food can cause simple goitre
++ Thyroid hormones raise the basal metabolic rate
+- Calcitonin raises the blood calcium level ~ Calcitonin lowers blood calcium; parathormone raises it.
+- Thyroid hormones contain iron ~ They contain iodine.
+- T4 is more active than T3 ~ T3 is the more active form.
+- Cretinism is caused by too much thyroxine ~ Cretinism is caused by lack of thyroid hormone in childhood.
+- Thyroxine lowers the basal metabolic rate ~ Thyroxine raises it.
+#Endocrinology|Pancreas|the endocrine pancreas
++ Insulin lowers the blood glucose level
++ Glucagon promotes breakdown of liver glycogen
++ Insulin promotes the formation of glycogen
++ The pancreas is both an exocrine and an endocrine gland
++ Human insulin has 51 amino acids
++ Insulin acts through receptors on the cell membrane
+- Glucagon lowers the blood glucose level ~ Glucagon raises blood glucose; insulin lowers it.
+- Insulin is secreted by the alpha cells ~ Insulin comes from beta cells; alpha cells secrete glucagon.
+- Insulin is a steroid hormone ~ Insulin is a protein hormone.
+- Insulin receptors are found only inside the nucleus ~ Insulin is a protein, so its receptors are on the cell membrane.
+- Diabetes insipidus is caused by lack of insulin ~ It is caused by lack of ADH; lack of insulin causes diabetes mellitus.

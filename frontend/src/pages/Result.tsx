@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { api, fmt, formatDate, formatHMS, LETTERS, type Result } from '../api'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { api, DIFFICULTY, fmt, formatDate, formatHMS, LETTERS, type Result, type ReviewRow } from '../api'
 import AnalysisView from '../components/AnalysisView'
+import SyllabusCheck from '../components/SyllabusCheck'
 import { SubjectBreakdownChart } from '../components/charts'
 import { ErrorBox, Spinner, StatTile } from '../components/ui'
 
@@ -15,6 +16,8 @@ export default function ResultPage() {
   const [analysisError, setAnalysisError] = useState('')
   const [filter, setFilter] = useState<Filter>('wrong')
   const requested = useRef(false)
+  const navigate = useNavigate()
+  const [practiceError, setPracticeError] = useState('')
 
   const runAnalysis = useCallback(async (regenerate: boolean) => {
     setAnalysing(true)
@@ -36,10 +39,21 @@ export default function ResultPage() {
     }).catch((e) => setError(e.message))
   }, [attemptId, runAnalysis])
 
+  async function practise() {
+    setPracticeError('')
+    try {
+      const attempt = await api.startPractice(result!.candidate_name)
+      navigate(`/exam/${attempt.id}`)
+    } catch (e) { setPracticeError((e as Error).message) }
+  }
+
   if (error) return <main className="mx-auto max-w-xl p-6"><ErrorBox message={error} /></main>
   if (!result) return <Spinner label="Calculating your result…" />
 
   const rows = result.review.filter((r) => filter === 'all' || (filter === 'marked' ? r.marked : r.outcome === filter))
+  const change = result.previous && Math.round((result.percentage - result.previous.percentage) * 10) / 10
+  const timed = result.review.filter((r) => r.seconds)
+  const slowest = [...timed].sort((a, b) => b.seconds! - a.seconds!)[0]
   const fromOllama = result.analysis_source?.startsWith('ollama')
 
   return (
@@ -66,10 +80,10 @@ export default function ResultPage() {
           <Link className="btn-secondary" to={`/history?name=${encodeURIComponent(result.candidate_name)}`}>My history</Link>
           <Link
             className="inline-flex items-center gap-2 font-semibold"
-            to="/"
+            to={result.paper.kind === 'paper' ? '/' : '/daily'}
             style={{ minHeight: 44, padding: '0 20px', borderRadius: 22, background: '#2036d6', color: '#fff', textDecoration: 'none', fontSize: 15 }}
           >
-            New test →
+            {result.paper.kind === 'paper' ? 'New test' : 'My progress'} →
           </Link>
         </div>
       </div>
@@ -106,12 +120,43 @@ export default function ResultPage() {
         <StatTile label="Time taken" value={formatHMS(result.time_taken_seconds)} sub={`of ${formatHMS(result.paper.duration_minutes * 60)}`} />
       </section>
 
+      {(result.previous || timed.length > 0) && (
+        <section className="grid gap-3 md:grid-cols-2">
+          {result.previous && (
+            <div className="card px-6 py-5 text-base" style={{ color: '#14143a' }}>
+              <b>{change! > 0 ? `Up ${change} points` : change! < 0 ? `Down ${Math.abs(change!)} points` : 'Same percentage'}</b>{' '}
+              from <Link to={`/result/${result.previous.id}`} reloadDocument>{result.previous.title}</Link>: {result.previous.percentage}% then, {result.percentage}% now.
+            </div>
+          )}
+          {timed.length > 0 && (
+            <div className="card px-6 py-5 text-base" style={{ color: '#14143a' }}>
+              <b>About {Math.round(timed.reduce((n, r) => n + r.seconds!, 0) / result.total_questions)} seconds per question.</b>{' '}
+              {slowest && <>Slowest: question {slowest.number} ({formatHMS(slowest.seconds!).slice(3)}). </>}
+              Each question's time is in the answer review.
+            </div>
+          )}
+        </section>
+      )}
+
+      {result.syllabus && (
+        <section className="no-print flex flex-wrap items-center justify-between gap-4 px-7 py-6" style={{ borderRadius: 24, background: '#0f4a38', color: '#fff' }}>
+          <div style={{ flex: '1 1 300px' }}>
+            <div style={{ fontFamily: "'Unbounded',sans-serif", fontWeight: 600, fontSize: 18 }}>Practise your weak chapters</div>
+            <p className="m-0 mt-1 text-sm">50 questions from the chapters where you lose the most marks, with explanations.</p>
+            {practiceError && <p className="m-0 mt-2 text-sm font-semibold" role="alert" style={{ color: '#ffc21a' }}>{practiceError}</p>}
+          </div>
+          <button onClick={practise} style={{ minHeight: 52, padding: '0 26px', borderRadius: 26, border: 'none', background: '#ffc21a', color: '#14143a', fontWeight: 700, fontSize: 16, cursor: 'pointer' }}>Start practice</button>
+        </section>
+      )}
+
+      {result.syllabus && <SyllabusCheck syllabus={result.syllabus} />}
+
       {/* ── Chart ─────────────────────────────────────── */}
       <section className="card p-7">
         <h2 className="m-0 mb-1 font-bold" style={{ fontFamily: "'Unbounded',sans-serif", fontWeight: 600, fontSize: 20, color: '#14143a' }}>
-          Subject-wise performance
+          {result.syllabus ? 'Performance by syllabus unit' : 'Subject-wise performance'}
         </h2>
-        <p className="mb-5 text-sm" style={{ color: '#4d5078' }}>Questions per subject, split by outcome.</p>
+        <p className="mb-5 text-sm" style={{ color: '#4d5078' }}>Questions per {result.syllabus ? 'unit' : 'subject'}, split by outcome.</p>
         <SubjectBreakdownChart subjects={result.subjects} />
         <details className="mt-4">
           <summary className="cursor-pointer text-sm font-semibold select-none" style={{ color: '#2036d6' }}>Show as table ↓</summary>
@@ -119,7 +164,7 @@ export default function ResultPage() {
             <table className="w-full text-left text-sm">
               <thead style={{ background: '#f7f8fd' }}>
                 <tr>
-                  {['Subject','Qs','Correct','Wrong','Unanswered','Score','Accuracy'].map((h, i) => (
+                  {[result.syllabus ? 'Unit' : 'Subject','Qs','Correct','Wrong','Unanswered','Score','Accuracy'].map((h, i) => (
                     <th key={h} className="py-3 text-xs font-bold tracking-wider uppercase" style={{ padding: '12px 16px', color: '#4d5078', textAlign: i === 0 ? 'left' : 'right' }}>{h}</th>
                   ))}
                 </tr>
@@ -175,7 +220,7 @@ export default function ResultPage() {
         </div>
         {analysing && <div className="card"><Spinner label="The local AI is analysing your answers… this can take up to a minute on a CPU." /></div>}
         {analysisError && <ErrorBox message={analysisError} />}
-        {result.analysis && !analysing && <AnalysisView analysis={result.analysis} />}
+        {result.analysis && !analysing && <AnalysisView analysis={result.analysis} bySyllabus={!!result.syllabus} />}
       </section>
 
       {/* ── Answer review ─────────────────────────────── */}
@@ -211,7 +256,9 @@ export default function ResultPage() {
             <li key={r.question_id} className="p-5 text-sm" style={{ borderRadius: 18, border: '1px solid #e2e5f7' }}>
               <div className="mb-2 flex flex-wrap items-center gap-2">
                 <Outcome outcome={r.outcome} />
-                <span className="text-xs" style={{ color: '#4d5078' }}>{r.subject} · {r.topic}</span>
+                <span className="text-xs" style={{ color: '#4d5078' }}>
+                  {[r.subject, r.topic, DIFFICULTY[r.difficulty], r.seconds ? `${Math.round(r.seconds)} sec` : ''].filter(Boolean).join(' · ')}
+                </span>
                 {r.marked && <span className="text-xs font-semibold" style={{ color: '#c05000' }}>⚑ marked</span>}
                 <span
                   className="ml-auto text-xs font-black tabular-nums"
@@ -240,16 +287,52 @@ export default function ResultPage() {
                       <b>{L}.</b> {o}{' '}
                       {isCorrect && <span className="font-bold">✓ correct</span>}
                       {isChosen && !isCorrect && <span className="font-bold">✗ your answer</span>}
-                      {isChosen && isCorrect && <span className="font-semibold">(your answer)</span>}
+                      {isChosen && isCorrect && <span className="font-semibold">{" "}(your answer)</span>}
                     </li>
                   )
                 })}
               </ul>
+              <Explanation row={r} attemptId={attemptId} onWritten={(text, by) => setResult((x) => x && {
+                ...x, review: x.review.map((y) => (y.question_id === r.question_id ? { ...y, explanation: text, explained_by: by } : y)),
+              })} />
             </li>
           ))}
         </ol>
       </section>
     </main>
+  )
+}
+
+/** The correct answer and why it is correct. Without a stored reason, the local AI can write one. */
+function Explanation({ row, attemptId, onWritten }: { row: ReviewRow; attemptId: string; onWritten: (text: string, by: string) => void }) {
+  const [state, setState] = useState<'idle' | 'busy'>('idle')
+  const [error, setError] = useState('')
+  if (!row.correct_option) return null
+  const answer = row.options[LETTERS.indexOf(row.correct_option)]
+
+  async function ask() {
+    setState('busy'); setError('')
+    try {
+      const r = await api.explain(attemptId, row.question_id)
+      onWritten(r.explanation, r.explained_by)
+    } catch (e) { setError((e as Error).message) }
+    setState('idle')
+  }
+
+  return (
+    <div className="mt-3 px-4 py-3" style={{ borderRadius: 12, background: '#eef1fb', color: '#14143a', fontSize: 16 }}>
+      <div className="font-bold">Correct answer: {row.correct_option}. {answer}</div>
+      {row.explanation && <p className="mb-0 mt-1 whitespace-pre-line">{row.explanation}</p>}
+      {row.explanation && row.explained_by === 'ai' && (
+        <p className="mb-0 mt-1 text-sm" style={{ color: '#4d5078' }}>Written by the AI on this computer. It can be wrong, so check it with your textbook.</p>
+      )}
+      {!row.explanation && (
+        <button type="button" className="btn-secondary no-print mt-2" disabled={state === 'busy'} onClick={ask}>
+          {state === 'busy' ? 'Writing, up to a minute…' : 'Explain with AI'}
+        </button>
+      )}
+      {error && <p className="mb-0 mt-2 text-sm font-semibold" role="alert" style={{ color: '#991b1b' }}>{error}</p>}
+    </div>
   )
 }
 

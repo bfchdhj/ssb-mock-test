@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { ApiError, api, formatHMS, LETTERS, type AttemptState, type Letter } from '../api'
+import { ApiError, api, formatHMS, LETTERS, type AttemptState, type Letter, type Work } from '../api'
 import Modal from '../components/Modal'
 import { ErrorBox, Spinner } from '../components/ui'
 
@@ -8,7 +8,6 @@ const PER_PAGE = 8
 const WARNING_SECONDS = 5 * 60
 type SaveStatus = 'idle' | 'saving' | 'saved' | 'offline'
 
-interface Backup { answers: Record<string, Letter>; marked: number[] }
 const backupKey = (id: string) => `ssb-attempt-${id}`
 
 export default function Exam() {
@@ -33,8 +32,22 @@ export default function Exam() {
   const warnedRef = useRef(false)
   const submittingRef = useRef(false)
   const autoFiredRef = useRef(false)
-  const latest = useRef<Backup>({ answers: {}, marked: [] })
-  useLayoutEffect(() => { latest.current = { answers, marked } }, [answers, marked])
+  const latest = useRef<Work>({ answers: {}, marked: [], times: {} })
+  useLayoutEffect(() => { latest.current = { ...latest.current, answers, marked } }, [answers, marked])
+
+  // Time per question. Eight questions share a page, so the time since the last action goes to the
+  // question that is answered next; what is left over on a page is shared by its unanswered questions.
+  const clockRef = useRef(0)
+  const pageIdsRef = useRef<number[]>([])
+  const creditTime = useCallback((qid?: number) => {
+    const now = Date.now()
+    const seconds = clockRef.current ? Math.max(0, (now - clockRef.current) / 1000) : 0
+    clockRef.current = now
+    const { times, answers: a } = latest.current
+    const open = pageIdsRef.current.filter((id) => !a[id])
+    const ids = qid ? [qid] : open.length ? open : pageIdsRef.current
+    for (const id of ids) times[id] = Math.round(((times[id] ?? 0) + seconds / ids.length) * 10) / 10
+  }, [])
 
   const goToResult = useCallback(() => {
     localStorage.removeItem(backupKey(attemptId))
@@ -45,13 +58,15 @@ export default function Exam() {
     api.attempt(attemptId).then((a) => {
       if (a.status === 'submitted') return goToResult()
       offsetRef.current = a.server_time_ts - Date.now()
-      let restored: Backup = { answers: a.answers, marked: a.marked }
+      let restored: Work = { answers: a.answers, marked: a.marked, times: a.times }
       try {
         const local = localStorage.getItem(backupKey(attemptId))
         if (local) { restored = JSON.parse(local); setDirty(1) }
       } catch { /* ignore */ }
       setAnswers(restored.answers ?? {})
       setMarked(restored.marked ?? [])
+      latest.current = { answers: restored.answers ?? {}, marked: restored.marked ?? [], times: restored.times ?? {} }
+      clockRef.current = Date.now()
       setAttempt(a)
     }).catch((e) => setLoadError(e.message))
   }, [attemptId, goToResult])
@@ -61,10 +76,10 @@ export default function Exam() {
     submittingRef.current = true
     setSubmitting(auto ? 'auto' : 'manual')
     setSubmitError('')
-    const { answers: a, marked: m } = latest.current
+    creditTime()
     for (let tries = 0; tries < (auto ? 4 : 1); tries++) {
       try {
-        await api.submit(attemptId, a, m, auto)
+        await api.submit(attemptId, latest.current, auto)
         return goToResult()
       } catch (e) {
         if (e instanceof ApiError && e.status < 500) return goToResult()
@@ -74,7 +89,7 @@ export default function Exam() {
     }
     submittingRef.current = false
     setSubmitting(false)
-  }, [attemptId, goToResult])
+  }, [attemptId, goToResult, creditTime])
 
   useEffect(() => {
     if (!attempt) return
@@ -99,7 +114,7 @@ export default function Exam() {
     setSaveStatus('saving')
     const t = window.setTimeout(async () => {
       try {
-        await api.saveAnswers(attemptId, latest.current.answers, latest.current.marked)
+        await api.saveAnswers(attemptId, latest.current)
         setSaveStatus('saved')
       } catch (e) {
         if (e instanceof ApiError && e.status === 409) return goToResult()
@@ -119,11 +134,13 @@ export default function Exam() {
   const questions = useMemo(() => attempt?.questions ?? [], [attempt])
   const pageCount = Math.max(1, Math.ceil(questions.length / PER_PAGE))
   const pageQuestions = questions.slice(page * PER_PAGE, page * PER_PAGE + PER_PAGE)
+  useLayoutEffect(() => { pageIdsRef.current = questions.slice(page * PER_PAGE, (page + 1) * PER_PAGE).map((q) => q.id) }, [questions, page])
   const answeredCount = questions.filter((q) => answers[q.id]).length
   const locked = !!submitting
 
   function choose(qid: number, letter: Letter | null) {
     if (locked) return
+    creditTime(qid)
     setAnswers((prev) => {
       const next = { ...prev }
       if (letter) next[qid] = letter; else delete next[qid]
@@ -134,11 +151,13 @@ export default function Exam() {
 
   function toggleMark(qid: number) {
     if (locked) return
+    creditTime(qid)
     setMarked((prev) => (prev.includes(qid) ? prev.filter((x) => x !== qid) : [...prev, qid]))
     setDirty((d) => d + 1)
   }
 
   function changePage(p: number, focusQuestion?: number) {
+    creditTime()
     setPage(p)
     setShowPreview(false)
     requestAnimationFrame(() => {
@@ -312,7 +331,7 @@ export default function Exam() {
         style={{ background: '#fff', borderTop: '1px solid #e2e5f7', boxShadow: '0 -4px 20px rgba(20,20,58,.06)' }}
         aria-label="Question navigation"
       >
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 whitespace-nowrap px-4 py-3 max-sm:[&>button]:!px-3.5">
           <button className="btn-secondary" disabled={page === 0 || locked} onClick={() => changePage(page - 1)}>← Previous</button>
           <button className="btn-secondary" disabled={locked} onClick={() => setShowPreview(true)}>Preview</button>
           {isLastPage

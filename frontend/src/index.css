@@ -138,3 +138,30 @@
   body { background: white; font-size: 14px; }
   .card { box-shadow: none; break-inside: avoid; }
 }
+
+/* ── Labelled diagrams ─────────────────────────────────── */
+.dg-part { cursor: pointer; outline: none; }
+.dg-part:focus-visible circle:last-of-type { stroke: #ff8a3d; stroke-width: 4; }
+.dg-quiz .nm { visibility: hidden; }
+
+/* ── Past paper analysis ───────────────────────────────── */
+.an-row { grid-template-columns: 1fr; }
+@media (min-width: 760px) { .an-row { grid-template-columns: minmax(260px, 38%) 1fr; } }
+.an-row:not(:disabled) { cursor: pointer; }
+.an-row:not(:disabled):hover { background: #eef1fb; }
+
+/* ── Periodic table ────────────────────────────────────── */
+.pt-scroll { overflow-x: auto; margin: 0 -8px; padding: 6px 8px 10px; }
+.pt-grid { display: grid; grid-template-columns: 18px repeat(18, minmax(47px, 1fr)); grid-template-rows: 18px repeat(3, 58px) repeat(4, 58px) 12px 0 repeat(2, 58px); gap: 4px; min-width: 1080px; }
+.pt-axis { align-self: center; text-align: center; font-size: 12px; font-weight: 600; color: #4d5078; }
+.pt-cell { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 0; border-radius: 8px; padding: 0 1px; color: #14143a; min-width: 0; transition: opacity .15s; }
+button.pt-cell { cursor: pointer; }
+.pt-cell b { font-size: 18px; line-height: 1.1; }
+.pt-z { font-size: 11px; line-height: 1.1; }
+.pt-name { max-width: 100%; overflow: hidden; font-size: 9.5px; line-height: 1.2; white-space: nowrap; }
+.pt-range { font-size: 12px; font-weight: 700; }
+.pt-side { align-self: center; text-align: right; padding-right: 8px; font-size: 13px; font-weight: 600; color: #14143a; }
+.pt-details { display: grid; grid-template-columns: 84px 1fr; gap: 14px; background: #fff; border-radius: 18px; padding: 10px 14px 10px 10px; color: #14143a; }
+.pt-inside { grid-column: 4 / 14; grid-row: 2 / 5; margin: 0 6px 8px; min-width: 0; }
+.pt-mobile { display: none; }
+@media (max-width: 999px) { .pt-inside { display: none; } .pt-mobile { display: grid; position: sticky; top: 0; z-index: 5; box-shadow: 0 4px 16px rgb(20 20 58 / .12); } }

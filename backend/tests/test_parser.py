@@ -92,3 +92,17 @@ def test_tesseract_is_found_in_program_files(monkeypatch, tmp_path):
     monkeypatch.setattr(config.shutil, "which", lambda _: None)
     monkeypatch.setenv("ProgramFiles", str(tmp_path))
     assert config._find_tesseract() == str(exe)
+
+
+def test_solutions_printed_with_each_question():
+    text = (
+        "Bank with Answers & Explanations\nQUESTION 1      +1.50\nThe vacuole does:\nA. Digestion\nB. Osmoregulation   (Correct answer)\n"
+        "C. Synthesis\nD. Division\n  EXPLANATION\n  Water enters\u2014it is pumped out.\n\nQUESTION 2      +1.50\n\nMCQs for LAB ASSISTANT     Page 1 of 2\n"
+        "Which order is right?\nA. Meiosis, fusion (Correct\n answer)\nB. Fusion, meiosis\nMCQs for LAB ASSISTANT     Page 2 of 2\nEXPLANATION\nMeiosis is first: 25 x 2 = 50.\n"
+    )
+    questions, key = parse_questions(text)
+    assert not key and [q["correct_option"] for q in questions] == ["B", "A"]
+    assert questions[0]["text"] == "The vacuole does:" and questions[0]["options"][1] == "Osmoregulation"
+    assert questions[0]["options"][3] == "Division" and questions[0]["explanation"] == "Water enters - it is pumped out."
+    assert questions[1]["text"] == "Which order is right?" and questions[1]["options"] == ["Meiosis, fusion", "Fusion, meiosis"]
+    assert questions[1]["explanation"] == "Meiosis is first: 25 x 2 = 50."

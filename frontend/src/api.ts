@@ -3,7 +3,10 @@
 export type Letter = 'A' | 'B' | 'C' | 'D' | 'E'
 export const LETTERS: Letter[] = ['A', 'B', 'C', 'D', 'E']
 
-export interface TestSummary { id: number; title: string; duration_minutes: number; question_count: number; max_marks: number }
+/** File types accepted for an attached answer key. */
+export const KEY_FILE_TYPES = '.pdf,.docx,.txt,.csv,.jpg,.jpeg,.png'
+
+export interface TestSummary { id: number; title: string; exam: string; duration_minutes: number; question_count: number; max_marks: number }
 
 export interface ExamQuestion { id: number; number: number; text: string; options: string[]; subject: string }
 
@@ -18,6 +21,7 @@ export interface AttemptState {
   server_time_ts: number
   answers: Record<string, Letter>
   marked: number[]
+  times: Record<string, number>
   questions: ExamQuestion[]
 }
 
@@ -25,10 +29,14 @@ export interface Stat { total: number; correct: number; wrong: number; unanswere
 export interface SubjectStat extends Stat { subject: string }
 export interface TopicStat extends Stat { subject: string; topic: string }
 
+export type Difficulty = '' | 'E' | 'M' | 'H'
+export const DIFFICULTY: Record<Difficulty, string> = { '': '', E: 'Easy', M: 'Moderate', H: 'Difficult' }
+
 export interface ReviewRow {
   question_id: number; number: number; text: string; options: string[]
   selected: Letter | null; correct_option: Letter | null
   outcome: 'correct' | 'wrong' | 'unanswered'; marks: number; subject: string; topic: string; marked: boolean
+  explanation: string; explained_by: string; difficulty: Difficulty; seconds: number | null
 }
 
 export interface Analysis {
@@ -43,13 +51,22 @@ export interface Analysis {
   exam_strategy: string[]
 }
 
+export interface SyllabusTopic { topic: string; total: number; correct: number; wrong: number; unanswered: number; mastery: number }
+export interface SyllabusUnit extends Omit<SyllabusTopic, 'topic'> {
+  unit: string; covers: string; marks_lost: number
+  status: 'focus' | 'improve' | 'strong' | 'not_tested'; topics: SyllabusTopic[]
+}
+export interface Syllabus { exam: string; matched: number; total_questions: number; units: SyllabusUnit[] }
+
 export interface Result {
   id: string; candidate_name: string
-  paper: { id: number; title: string; duration_minutes: number }
+  paper: { id: number; title: string; duration_minutes: number; kind: 'paper' | 'daily' | 'practice' }
+  previous: { id: string; title: string; submitted_at: string; percentage: number; accuracy: number } | null
   started_at: string; submitted_at: string; auto_submitted: boolean
   total_questions: number; correct: number; wrong: number; unanswered: number
   score: number; max_score: number; accuracy: number; percentage: number; time_taken_seconds: number
   subjects: SubjectStat[]; topics: TopicStat[]; review: ReviewRow[]
+  syllabus: Syllabus | null
   analysis: Analysis | null; analysis_source: string | null; analysis_created_at: string | null
 }
 
@@ -64,10 +81,24 @@ export interface HistoryRow {
 export interface AdminQuestion {
   id?: number; number?: number; text: string; options: string[]
   correct_option: Letter | null; subject: string; topic: string
+  explanation?: string; difficulty?: Difficulty
+}
+
+export interface DailyUnit {
+  unit: string; covers: string; revise: string; in_paper: number
+  total: number; correct: number; wrong: number; unanswered: number; mastery: number; status: SyllabusUnit['status']
+}
+export interface Daily {
+  exam: string; date: string; questions: number; duration_minutes: number; max_marks: number; streak: number
+  today: { status: 'new' | 'in_progress' | 'submitted'; attempt_id: string | null; sets: number }
+  bank: { facts: number; seen: number; to_retry: number }
+  tests: { id: string; title: string; submitted_at: string; score: number; max_score: number; accuracy: number; percentage: number }[]
+  units: DailyUnit[]; weak: string[]
+  plan: { day: string; focus: string; units: string[]; tasks: string[] }[]
 }
 
 export interface PaperSummary {
-  id: number; title: string; duration_minutes: number; status: 'draft' | 'published'
+  id: number; title: string; exam: string; duration_minutes: number; status: 'draft' | 'published'
   source_filename: string | null; created_at: string; question_count: number
   missing_answers: number; attempt_count: number
 }
@@ -114,30 +145,44 @@ async function request<T>(path: string, init: RequestInit = {}, admin = false): 
 
 const json = (body: unknown) => JSON.stringify(body)
 
+/** What the candidate has done so far: answers, marks for review and seconds spent on each question. */
+export interface Work { answers: Record<string, Letter>; marked: number[]; times: Record<string, number> }
+
 export const api = {
   health: () => request<Health>('/api/health'),
+  exams: () => request<string[]>('/api/exams'),
   tests: () => request<TestSummary[]>('/api/tests'),
   startAttempt: (paper_id: number, candidate_name: string) =>
     request<AttemptState>('/api/attempts', { method: 'POST', body: json({ paper_id, candidate_name }) }),
   attempt: (id: string) => request<AttemptState>(`/api/attempts/${id}`),
-  saveAnswers: (id: string, answers: Record<string, Letter>, marked: number[]) =>
-    request<{ saved_at: string; answered: number }>(`/api/attempts/${id}/answers`, { method: 'PUT', body: json({ answers, marked }) }),
-  submit: (id: string, answers: Record<string, Letter>, marked: number[], auto: boolean) =>
-    request<{ status: string; duplicate: boolean }>(`/api/attempts/${id}/submit`, { method: 'POST', body: json({ answers, marked, auto }), keepalive: true }),
+  saveAnswers: (id: string, body: Work) =>
+    request<{ saved_at: string; answered: number }>(`/api/attempts/${id}/answers`, { method: 'PUT', body: json(body) }),
+  submit: (id: string, body: Work, auto: boolean) =>
+    request<{ status: string; duplicate: boolean }>(`/api/attempts/${id}/submit`, { method: 'POST', body: json({ ...body, auto }), keepalive: true }),
+  daily: (name: string) => request<Daily>(`/api/daily?name=${encodeURIComponent(name)}`),
+  startDaily: (candidate_name: string, another = false) =>
+    request<AttemptState>('/api/daily/start', { method: 'POST', body: json({ candidate_name, another }) }),
+  /** 50 questions: one chapter, all chapters, or (nothing chosen) the weakest chapters. */
+  startPractice: (candidate_name: string, pick: { unit?: string; whole_syllabus?: boolean } = {}) =>
+    request<AttemptState>('/api/practice/start', { method: 'POST', body: json({ candidate_name, ...pick }) }),
   result: (id: string) => request<Result>(`/api/attempts/${id}/result`),
   analysis: (id: string, regenerate = false) =>
     request<{ analysis: Analysis; source: string; created_at: string }>(`/api/attempts/${id}/analysis?regenerate=${regenerate}`, { method: 'POST' }),
+  explain: (id: string, questionId: number) =>
+    request<{ explanation: string; explained_by: string }>(`/api/attempts/${id}/questions/${questionId}/explain`, { method: 'POST' }),
   history: (name: string) => request<HistoryRow[]>(`/api/history?name=${encodeURIComponent(name)}`),
 
   admin: {
     login: () => request<{ ok: boolean }>('/api/admin/login', { method: 'POST' }, true),
     papers: () => request<PaperSummary[]>('/api/admin/papers', {}, true),
     paper: (id: number) => request<PaperDetail>(`/api/admin/papers/${id}`, {}, true),
-    create: (title: string, duration_minutes: number) =>
-      request<PaperDetail>('/api/admin/papers', { method: 'POST', body: json({ title, duration_minutes }) }, true),
+    create: (title: string, duration_minutes: number, exam: string) =>
+      request<PaperDetail>('/api/admin/papers', { method: 'POST', body: json({ title, duration_minutes, exam }) }, true),
     upload: (form: FormData) => request<PaperDetail>('/api/admin/papers/upload', { method: 'POST', body: form }, true),
     update: (id: number, body: { title: string; duration_minutes: number; questions: AdminQuestion[] }) =>
       request<PaperDetail>(`/api/admin/papers/${id}`, { method: 'PUT', body: json(body) }, true),
+    moveToExam: (id: number, exam: string) =>
+      request<PaperSummary>(`/api/admin/papers/${id}/exam`, { method: 'PUT', body: json({ exam }) }, true),
     answerKeyText: (id: number, text: string) =>
       request<KeyReport>(`/api/admin/papers/${id}/answer-key/text`, { method: 'POST', body: json({ text }) }, true),
     answerKeyFile: (id: number, form: FormData) =>

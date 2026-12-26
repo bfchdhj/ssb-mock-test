@@ -7,11 +7,12 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from .ai_analysis import ollama_status
 from .config import ADMIN_TOKEN, CORS_ORIGINS
-from .database import Base, engine
+from .database import Base, engine, upgrade_database
 from .pdf_parser import tesseract_available
-from .routers import admin, exam
+from .routers import admin, daily, exam
 
 Base.metadata.create_all(bind=engine)
+upgrade_database()
 
 app = FastAPI(title="SSB Mock Test API", version="1.0.0")
 
@@ -34,6 +35,7 @@ async def security_headers(request, call_next):
 
 app.include_router(admin.router)
 app.include_router(exam.router)
+app.include_router(daily.router)
 
 
 @app.get("/api/health")
